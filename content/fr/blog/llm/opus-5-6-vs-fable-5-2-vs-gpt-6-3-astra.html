@@ -1,0 +1,505 @@
+---
+title: "Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra : benchmarks et coût"
+description: "Claude Opus 5.6, Fable 5.2, GPT-6.3 Astra et Sonnet 5.6 comparés : 23 lignes de benchmarks, coût par tâche à chaque effort, hallucinations et cas d'usage."
+date: 2026-12-22
+author: "Axentix Team"
+image: "/img/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra-fr.webp"
+categories: ["LLM"]
+summary: "Opus 5.6 mène l'Intelligence Index et égale Fable 5.2 en max pour 11 % du coût. GPT-6.3 Astra garde l'avantage sur les documents, les sciences, l'audio et la vidéo. Tous les niveaux d'effort et le meilleur choix par budget."
+---
+
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra&nbsp;: benchmarks, coût par tâche et meilleurs usages
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/fr/blog/llm/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      LLM
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-22" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      22/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s2-5">
+    Trois modèles phares sont sortis en six semaines&nbsp;: <strong>Claude Fable 5.2</strong> le 9 novembre,
+    <strong>GPT-6.3 Astra</strong> le 11 décembre et <strong>Claude Opus 5.6</strong> le 21 décembre, accompagné de
+    <strong>Sonnet 5.6</strong>, moins cher. Opus 5.6 prend la tête de l'Intelligence Index d'Artificial Analysis avec
+    65, contre 62 pour Fable 5.2 et 61 pour Astra, et il coûte deux fois moins cher au token que chacun d'eux. En
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>, il égale le
+    meilleur score de Fable <strong>pour 11&nbsp;% du coût par tâche</strong>. Ce n'est pas pour autant le bon choix
+    partout. Sur les 15 résultats indépendants que nous avons rassemblés, Opus 5.6 en gagne 6, Astra 5 et Fable 4. Au
+    programme&nbsp;: les deux tableaux de benchmarks, les 20 niveaux d'effort classés par coût, les taux
+    d'hallucination, et le modèle par lequel commencer pour chaque besoin.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra : intelligence et coût par tâche"
+      src='{{< link url="img/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra-fr.webp" >}}'
+      alt="Graphique de l'Intelligence Index v5.1 d'Artificial Analysis en fonction du coût par tâche pour Claude Opus 5.6, Claude Fable 5.2, GPT-6.3 Astra et Claude Sonnet 5.6 à chaque niveau d'effort" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">À partir de 1,44&nbsp;$ par tâche, Opus 5.6 est au-dessus de tous les autres. En dessous, Sonnet 5.6 et Astra n'ont pas de rival chez Opus</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <h2 class="exo mt-5" itemprop="subtitle">La réponse courte</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Opus 5.6 est le meilleur choix par défaut.</strong> Il a le score composite le plus élevé, il mène
+        sur le code et l'automatisation dans les tests des éditeurs comme dans les tests indépendants, et il invente
+        deux fois moins souvent que les deux autres modèles phares.</li>
+      <li><strong>GPT-6.3 Astra (Astra 6.3) est le deuxième à tester.</strong> Il gagne sur les documents denses, les
+        sciences et le juridique strict, c'est le seul à accepter l'audio et la vidéo, et en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> c'est la bonne
+        option la plus rapide.</li>
+      <li><strong>Fable 5.2 devient difficile à justifier.</strong> Pour chaque réglage de Fable, il existe un réglage
+        d'Opus 5.6 au moins aussi bon pour 8&nbsp;% à 39&nbsp;% du coût. Gardez-le pour les questions expertes et les
+        livrables soignés, où il mène encore.</li>
+      <li><strong>Sonnet 5.6 est le choix économique</strong>, avec le meilleur score possible sous 1&nbsp;$ par
+        tâche.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Caractéristiques et tarifs</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Date de sortie</strong></td><td>21 décembre 2026</td><td>9 novembre 2026</td><td>11 décembre 2026</td><td>21 décembre 2026</td></tr>
+          <tr><td><strong>Identifiant API</strong></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-opus-5-6</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-fable-5-2</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">gpt-6.3-astra</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-sonnet-5-6</code></td></tr>
+          <tr><td><strong>Entrée / sortie par million de tokens</strong></td><td>4&nbsp;$ / 20&nbsp;$</td><td>8&nbsp;$ / 40&nbsp;$</td><td>8&nbsp;$ / 40&nbsp;$</td><td>2&nbsp;$ / 10&nbsp;$</td></tr>
+          <tr><td><strong>Entrée en cache par million de tokens</strong></td><td>0,20&nbsp;$</td><td>0,20&nbsp;$</td><td>0,40&nbsp;$</td><td>0,10&nbsp;$</td></tr>
+          <tr><td><strong>Longs prompts</strong></td><td>Même prix jusqu'à 1M</td><td>Même prix jusqu'à 1M</td><td>16&nbsp;$ / 60&nbsp;$ au-delà de 272K tokens</td><td>Même prix jusqu'à 1M</td></tr>
+          <tr><td><strong>Fenêtre de contexte / sortie max</strong></td><td>1M / 128K</td><td>1M / 128K</td><td>1,05M / 128K</td><td>1M / 128K</td></tr>
+          <tr><td><strong>Types d'entrée</strong></td><td>Texte, image</td><td>Texte, image</td><td>Texte, image, audio, et vidéo via un outil</td><td>Texte, image</td></tr>
+          <tr><td><strong>Vitesse de sortie (AA)</strong></td><td>123 à 130 tokens/s</td><td>107 à 110 tokens/s</td><td>52 à 55 tokens/s</td><td>153 à 169 tokens/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Les quatre acceptent environ 1M de tokens de contexte, mais ne le facturent pas de la même façon. Nous y revenons
+      plus bas.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Benchmarks&nbsp;: ce que publient les éditeurs, ce que mesurent les autres</h2>
+
+    <p>
+      Nous avons séparé les résultats en deux tableaux, parce qu'ils ne racontent pas la même histoire.
+    </p>
+
+    <h3 class="exo mt-4">Les scores du tableau de lancement d'Anthropic</h3>
+
+    <p>
+      Anthropic les a publiés le 21 décembre. Les scores d'Astra viennent d'OpenAI ou de l'organisme qui gère le
+      benchmark, sauf RoboDojo Sim, qu'Anthropic a fait tourner lui-même.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Ce qui est testé</th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FrontierCode 2.0</td><td>Code agentique</td><td><strong>57,6&nbsp;%</strong></td><td>50,2&nbsp;%</td><td>44,1&nbsp;%</td><td>52,1&nbsp;%</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Agents shell et DevOps</td><td><strong>73,0&nbsp;%</strong></td><td>68,0&nbsp;%</td><td>67,3&nbsp;%</td><td>67,9&nbsp;%</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Science agentique</td><td><strong>79,3&nbsp;%</strong></td><td>74,6&nbsp;%</td><td>78,9&nbsp;%</td><td>74,9&nbsp;%</td></tr>
+          <tr><td>AutomationBench 1.5</td><td>Automatisation métier</td><td><strong>63,0&nbsp;%</strong></td><td>45,0&nbsp;%</td><td>45,0&nbsp;%</td><td>50,0&nbsp;%</td></tr>
+          <tr><td>Harvey LAB 2.0 (Elo)</td><td>Travail juridique</td><td><strong>2219</strong></td><td>2132</td><td>1996</td><td>2109</td></tr>
+          <tr><td>HealthBench Professional</td><td>Échanges avec des soignants</td><td><strong>76,7&nbsp;%</strong></td><td>71,1&nbsp;%</td><td>72,0&nbsp;%</td><td>76,1&nbsp;%</td></tr>
+          <tr><td>BenchCAD 2.1 (tools)</td><td>Modélisation CAO</td><td><strong>91,4&nbsp;%</strong></td><td>83,5&nbsp;%</td><td>n.c.</td><td>82,0&nbsp;%</td></tr>
+          <tr><td>RoboDojo Sim</td><td>Robotique</td><td><strong>82,2&nbsp;%</strong></td><td>64,9&nbsp;%</td><td>75,5&nbsp;%</td><td>59,6&nbsp;%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Opus 5.6 gagne toutes les lignes. Gardez en tête que c'est l'éditeur qui choisit les lignes de son tableau de
+      lancement. Dans celui d'OpenAI, dix jours plus tôt, Astra devançait Fable 5.2 sur sept lignes sur neuf.
+    </p>
+
+    <h3 class="exo mt-4">Les scores indépendants</h3>
+
+    <p>
+      Ils viennent d'Artificial Analysis (AA) et de Vals AI, qui font tourner les modèles eux-mêmes. Les scores AA sont
+      donnés au niveau d'effort le plus élevé de chaque modèle. Vals AI utilise ses propres réglages.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Ce qui est testé</th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Intelligence Index v5.1 (AA)</td><td>Composite de 9 tests</td><td><strong>65</strong></td><td>62</td><td>61</td><td>59</td></tr>
+          <tr><td>Terminal-Bench 4.1 (AA)</td><td>Agents shell</td><td><strong>73,2&nbsp;%</strong></td><td>61,6&nbsp;%</td><td>66,2&nbsp;%</td><td>62,6&nbsp;%</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td>Code agentique</td><td><strong>50,9&nbsp;%</strong></td><td>48,8&nbsp;%</td><td>48,4&nbsp;%</td><td>48,9&nbsp;%</td></tr>
+          <tr><td>AutomationBench-AA v1.5</td><td>Automatisation métier</td><td><strong>91,8&nbsp;%</strong></td><td>81,3&nbsp;%</td><td>82,4&nbsp;%</td><td>83,4&nbsp;%</td></tr>
+          <tr><td>ATLAS-Finance (AA)</td><td>Modélisation financière</td><td><strong>30,7&nbsp;%</strong></td><td>24,7&nbsp;%</td><td>29,3&nbsp;%</td><td>28,7&nbsp;%</td></tr>
+          <tr><td>AA-Omniscience</td><td>Taux d'hallucination (plus bas = mieux)</td><td><strong>31,0&nbsp;%</strong></td><td>59,3&nbsp;%</td><td>64,0&nbsp;%</td><td>34,6&nbsp;%</td></tr>
+          <tr><td>AA-Omniscience</td><td>Réponses factuelles correctes</td><td>76,2&nbsp;%</td><td><strong>79,1&nbsp;%</strong></td><td>65,4&nbsp;%</td><td>71,6&nbsp;%</td></tr>
+          <tr><td>HLE-Diamond (AA)</td><td>Questions de niveau expert</td><td>75,9&nbsp;%</td><td><strong>80,2&nbsp;%</strong></td><td>73,9&nbsp;%</td><td>65,7&nbsp;%</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Livrables de bureau</td><td>1757</td><td><strong>1778</strong></td><td>1748</td><td>1731</td></tr>
+          <tr><td>GDPval-AA v2.1 (Elo)</td><td>Tâches de bureau, 44 métiers</td><td>1769</td><td><strong>1833</strong></td><td>n.c.</td><td>1804</td></tr>
+          <tr><td>Terminal-Bench-Science (AA)</td><td>Science agentique</td><td>77,6&nbsp;%</td><td>73,3&nbsp;%</td><td><strong>82,9&nbsp;%</strong></td><td>70,5&nbsp;%</td></tr>
+          <tr><td>FrontierPhysics (AA)</td><td>Recherche en physique</td><td>34,4&nbsp;%</td><td>32,9&nbsp;%</td><td><strong>35,2&nbsp;%</strong></td><td>26,0&nbsp;%</td></tr>
+          <tr><td>GDP.pdf v1.1 (AA)</td><td>Documents professionnels</td><td>42,0&nbsp;%</td><td>43,6&nbsp;%</td><td><strong>47,6&nbsp;%</strong></td><td>39,2&nbsp;%</td></tr>
+          <tr><td>Harvey LAB-AA v1.1</td><td>Travail juridique, éliminatoire si hallucination</td><td>6,7&nbsp;%</td><td>7,2&nbsp;%</td><td><strong>17,5&nbsp;%</strong></td><td>6,4&nbsp;%</td></tr>
+          <tr><td>Vals Index v2.3</td><td>Finance, code, juridique, fiscalité</td><td>70,03&nbsp;%</td><td>70,35&nbsp;%</td><td><strong>71,74&nbsp;%</strong></td><td>n.c.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>Opus 5.6 en gagne 6, Astra 5, Fable 4.</strong> Ce que nous en retenons&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>Le code et l'automatisation vont à Opus 5.6</strong> dans les deux tableaux. C'est la conclusion la
+        plus solide de cette page.</li>
+      <li><strong>Le juridique dépend du test.</strong> Opus 5.6 devance Astra de 223 points Elo sur Harvey LAB 2.0.
+        Dans la version d'Artificial Analysis, qui élimine une réponse dès qu'elle contient une hallucination, Astra
+        obtient 17,5&nbsp;% et les modèles Claude environ 7&nbsp;%.</li>
+      <li><strong>Les sciences sont serrées.</strong> Astra mène de 5 points la mesure indépendante de
+        Terminal-Bench-Science, et Opus mène la version publiée de 0,4 point.</li>
+      <li><strong>Vals AI les classe dans l'ordre inverse</strong>, mais 1,7 point seulement sépare le premier du
+        troisième.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Coût par tâche à chaque niveau d'effort</h2>
+
+    <p>
+      Voici les 20 configurations mesurées par Artificial Analysis, de la moins chère à la plus chère&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Modèle (effort)</th>
+            <th>Coût par tâche</th>
+            <th>Intelligence Index v5.1</th>
+            <th>Temps par tâche</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GPT-6.3 Astra (low)</td><td>0,41&nbsp;$</td><td>39</td><td>1,2&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (low)</td><td>0,56&nbsp;$</td><td>46</td><td>2,7&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (medium)</td><td>0,74&nbsp;$</td><td>49</td><td>3,5&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (medium)</td><td>1,20&nbsp;$</td><td>54</td><td>3,0&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (high)</td><td>1,42&nbsp;$</td><td>54</td><td>5,9&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (low)</td><td>1,44&nbsp;$</td><td>59</td><td>4,2&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (medium)</td><td>1,62&nbsp;$</td><td>59</td><td>4,6&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (high)</td><td>2,20&nbsp;$</td><td>61</td><td>5,7&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (high)</td><td>2,39&nbsp;$</td><td>58</td><td>5,2&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (xhigh)</td><td>2,83&nbsp;$</td><td>57</td><td>10,3&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (xhigh)</td><td>3,37&nbsp;$</td><td>59</td><td>7,6&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (xhigh)</td><td>3,48&nbsp;$</td><td>62</td><td>8,8&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (low)</td><td>3,74&nbsp;$</td><td>51</td><td>7,0&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (medium)</td><td>4,61&nbsp;$</td><td>54</td><td>8,6&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (max)</td><td>7,89&nbsp;$</td><td>59</td><td>21,8&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (max)</td><td>8,06&nbsp;$</td><td>61</td><td>16,5&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (high)</td><td>11,00&nbsp;$</td><td>58</td><td>18,7&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (max)</td><td>11,56&nbsp;$</td><td>65</td><td>26,1&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (xhigh)</td><td>18,26&nbsp;$</td><td>59</td><td>30,2&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (max)</td><td>32,63&nbsp;$</td><td>62</td><td>51,3&nbsp;min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      À lire le prix au token, Fable et Astra coûtent la même chose. Par tâche, en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, Fable coûte quatre
+      fois plus qu'Astra. Astra écrit au moins deux fois moins vite que les modèles Claude, mais il lui faut beaucoup
+      moins de tokens pour finir, et c'est pour cela qu'il reste rapide au final.
+    </p>
+
+    <p>
+      Le meilleur réglage pour chaque budget&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Budget par tâche</th>
+            <th>Meilleur réglage</th>
+            <th>Coût, indice, temps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Moins de 0,60&nbsp;$</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>0,56&nbsp;$, 46, 2,7&nbsp;min</td></tr>
+          <tr><td>Moins de 1&nbsp;$</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>0,74&nbsp;$, 49, 3,5&nbsp;min</td></tr>
+          <tr><td>Environ 1,20&nbsp;$</td><td>GPT-6.3 Astra <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>1,20&nbsp;$, 54, 3,0&nbsp;min</td></tr>
+          <tr><td>1,40&nbsp;$ à 2&nbsp;$</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>1,44&nbsp;$, 59, 4,2&nbsp;min (low)</td></tr>
+          <tr><td>2&nbsp;$ à 3&nbsp;$</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>2,20&nbsp;$, 61, 5,7&nbsp;min</td></tr>
+          <tr><td>3&nbsp;$ à 10&nbsp;$</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td>3,48&nbsp;$, 62, 8,8&nbsp;min</td></tr>
+          <tr><td>Sans limite</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>11,56&nbsp;$, 65, 26,1&nbsp;min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Fable 5.2 n'apparaît pas dans ce tableau. Il y a six semaines, notre
+      <a href="/fr/blog/llm/fable-5-2-vs-opus-5-5/" class="text-blue text-underline">comparatif Fable 5.2 vs Opus
+      5.5</a> en faisait le meilleur rapport qualité-prix au-delà de 3&nbsp;$ par tâche. Opus 5.6 a pris cette place.
+    </p>
+
+    <h3 class="exo mt-4">Longs prompts&nbsp;: Astra a un palier de prix</h3>
+
+    <p>
+      Au-delà de 272K tokens en entrée, OpenAI facture toute la requête à 16&nbsp;$ par million de tokens en entrée et
+      60&nbsp;$ en sortie. Les modèles Claude gardent un prix unique jusqu'à 1M de tokens.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Une requête&nbsp;: 500K tokens en entrée, 5K en sortie</th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Coût sans cache</strong></td><td>2,10&nbsp;$</td><td>4,20&nbsp;$</td><td>8,30&nbsp;$</td><td>1,05&nbsp;$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Si vous chargez des dépôts de code entiers ou des dossiers complets dans le prompt, ce point compte plus que
+      n'importe quel benchmark de cette page.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Quel modèle hallucine le moins&nbsp;?</h2>
+
+    <figure class="mt-5 d-flex fx-col fit-content mx-0">
+      <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+        title="Taux d'hallucination : Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra"
+        src='{{< link url="img/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/hallucination-rate-ai-models-fr.webp" >}}'
+        alt="Graphique en barres des taux d'hallucination sur AA-Omniscience v1.1 : Gemini 4 Neon 14 %, Opus 5.6 31 %, Sonnet 5.6 35 %, Sonnet 5.5 43 %, Opus 5.5 50 %, Fable 5.2 59 %, GPT-6.3 Astra 64 %" />
+
+      <figcaption class="text-center text-grey mb-5 mt-2">Quand un modèle ne connaît pas la réponse, à quelle fréquence en invente-t-il une&nbsp;? Plus bas, c'est mieux</figcaption>
+    </figure>
+
+    <p>
+      Ce test mesure ce qui se passe quand un modèle ne sait pas. Astra invente une réponse dans 64&nbsp;% des cas et
+      Fable dans 59&nbsp;%, contre 31&nbsp;% pour Opus 5.6. Gemini 4 Neon, de Google, fait mieux que tout le monde avec
+      14&nbsp;%.
+    </p>
+
+    <p>
+      Ce n'est pas la même chose que d'en savoir plus. Fable 5.2 donne le plus de réponses correctes (79,1&nbsp;% contre
+      76,2&nbsp;% pour Opus 5.6). Il vous prévient simplement moins souvent quand il devine. Pour un bot de support, de
+      la conformité ou du contenu médical, nous prendrions le modèle qui admet ne pas savoir.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Opus 5.6 ou Fable 5.2&nbsp;?</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Même score, facture bien plus basse.</strong> Les deux atteignent 62. Opus 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> y arrive pour
+        3,48&nbsp;$ en 8,8 minutes. Fable 5.2
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> demande
+        32,63&nbsp;$ et 51,3 minutes.</li>
+      <li><strong>Code&nbsp;:</strong> Opus 5.6 mène FrontierCode, 57,6&nbsp;% contre 50,2&nbsp;%. Même en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>, il obtient
+        56,2&nbsp;%.</li>
+      <li><strong>Là où Fable mène encore&nbsp;:</strong> HLE-Diamond (+4,3 points), les réponses factuelles correctes
+        (+2,9) et les livrables de bureau (+64 points Elo sur GDPval-AA).</li>
+      <li><strong>API&nbsp;:</strong> les deux exigent 30 jours de rétention des données, sauf organisation autorisée
+        en zero data retention, et les deux refusent un historique modifié. Passer de Fable à Opus 5.6 conserve le
+        raisonnement, car Opus 5.6 sait lire les blocs de réflexion de Fable 5.2.</li>
+    </ul>
+
+    <p>
+      Si vous étiez passé à Fable 5.2 en novembre pour de longues sessions d'agent, essayez Opus 5.6 en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> sur les mêmes
+      tâches avant de reconduire quoi que ce soit.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Opus 5.6 ou GPT-6.3 Astra&nbsp;?</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>À score égal, Opus est moins cher.</strong> Les deux atteignent 61&nbsp;: 2,20&nbsp;$ pour Opus 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>, 8,06&nbsp;$
+        pour Astra <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>.</li>
+      <li><strong>En <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>,
+        Astra est moins cher et plus rapide</strong>, avec 8,06&nbsp;$ et 16,5 minutes contre 11,56&nbsp;$ et 26,1, pour
+        4 points de moins.</li>
+      <li><strong>Sous 1,40&nbsp;$ par tâche</strong>, Astra
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> n'a pas
+        d'équivalent chez Opus&nbsp;: 1,20&nbsp;$, un score de 54 et 3,0 minutes par tâche.</li>
+      <li><strong>Ce que seul Astra propose&nbsp;:</strong> l'entrée audio, la compréhension vidéo, et un mode
+        persistant qui laisse une requête tourner pendant des heures dans Codex et l'API Responses.</li>
+      <li><strong>Limites sur la recherche&nbsp;:</strong> Opus 5.6 bloque ou redirige l'essentiel des recherches en
+        cryptographie et du travail sur le préentraînement de LLM. Si c'est votre domaine, testez vos propres prompts
+        sur les deux.</li>
+    </ul>
+
+    <p>
+      Pour le comportement d'Opus 5.6 au quotidien, y compris le bruit en revue de code et les changements d'API, voir
+      <a href="/fr/blog/llm/opus-5-6-vs-opus-5-5/" class="text-blue text-underline">Opus 5.6 vs Opus 5.5</a>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Fable 5.2 ou GPT-6.3 Astra&nbsp;?</h2>
+
+    <p>
+      Les deux étaient presque à égalité avant la sortie d'Opus 5.6, et ils le sont toujours&nbsp;: 62 contre 61. Pas
+      leur facture. En <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>,
+      Astra coûte 8,06&nbsp;$ par tâche et Fable 32,63&nbsp;$. Dans les tests indépendants, Astra est meilleur en
+      sciences, sur les documents et dans le terminal. Fable en sait plus et produit des livrables légèrement préférés.
+      Si vous hésitez entre ces deux-là et que le coût compte un tant soit peu, prenez Astra.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Quel modèle pour quel besoin&nbsp;?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Besoin</th>
+            <th>Commencez par</th>
+            <th>Pourquoi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Code et refactoring au quotidien</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Meilleurs scores de code dans les deux sources, 1,62&nbsp;$ par tâche</td></tr>
+          <tr><td>Gros volume ou tâches simples</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Meilleur score sous 1&nbsp;$ par tâche</td></tr>
+          <tr><td>Agents entre plusieurs applis métier</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>AutomationBench-AA&nbsp;: 82,1&nbsp;% en medium, au niveau d'Astra en max</td></tr>
+          <tr><td>CAO, 3D, interfaces à partir de captures</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>BenchCAD 91,4&nbsp;% contre 83,5&nbsp;% pour Fable. Astra est aussi bien classé sur les scènes 3D&nbsp;: testez les deux</td></tr>
+          <tr><td>Compréhension audio et vidéo</td><td>GPT-6.3 Astra</td><td>Les modèles Claude ne lisent que le texte et les images</td></tr>
+          <tr><td>PDF denses et tableaux</td><td>GPT-6.3 Astra, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>GDP.pdf&nbsp;: 45,8&nbsp;% en high, au-dessus de tous les réglages Claude</td></tr>
+          <tr><td>Réponses rapides et correctes</td><td>GPT-6.3 Astra, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>3,0 minutes par tâche, 3 secondes avant le premier token</td></tr>
+          <tr><td>Réponses factuelles où l'erreur coûte cher</td><td>Opus 5.6</td><td>Moitié moins d'hallucinations que Fable et Astra en effort max</td></tr>
+          <tr><td>Questions expertes très difficiles</td><td>Fable 5.2, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>HLE-Diamond 80,2&nbsp;%, le meilleur des quatre, à 32,63&nbsp;$ par tâche</td></tr>
+          <tr><td>Présentations et rapports clients</td><td>Fable 5.2 ou Opus 5.6, côte à côte</td><td>Fable mène GDPval-AA de 64 points Elo, pour environ 3x le coût</td></tr>
+          <tr><td>Tâches de plusieurs heures</td><td>Opus 5.6, ou Astra en mode persistant</td><td>Aucun test indépendant ne les compare encore là-dessus</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Ce sont des points de départ fondés sur des données publiées. Passez 20 à 50 de vos vraies tâches dans deux
+      candidats et comparez le coût par tâche réussie, pas par requête.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">FAQ</h2>
+
+    <h3 class="exo mt-4">Opus 5.6 est-il meilleur que Fable 5.2&nbsp;?</h3>
+
+    <p>
+      Pour l'essentiel du travail, oui. Il obtient 65 contre 62 sur l'Intelligence Index, mène sur le code et
+      l'automatisation, et coûte deux fois moins cher au token. Fable 5.2 reste devant sur les questions de niveau
+      expert et les livrables de bureau.
+    </p>
+
+    <h3 class="exo mt-4">Opus 5.6 est-il meilleur que GPT-6.3 Astra&nbsp;?</h3>
+
+    <p>
+      Sur le code, l'automatisation et les hallucinations, oui. Astra est meilleur sur les documents denses et les tests
+      juridiques stricts, il lit l'audio et la vidéo, et il est plus rapide en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>. Vals AI le
+      place aussi en tête, de 1,7 point.
+    </p>
+
+    <h3 class="exo mt-4">Quel est le meilleur modèle pour coder en ce moment&nbsp;?</h3>
+
+    <p>
+      Opus 5.6. Il a les meilleurs scores FrontierCode et Terminal-Bench, dans les résultats publiés comme dans les
+      résultats indépendants. Sonnet 5.6 est la meilleure option sous 1&nbsp;$ par tâche.
+    </p>
+
+    <h3 class="exo mt-4">GPT-6.3 Astra est-il moins cher qu'Opus 5.6&nbsp;?</h3>
+
+    <p>
+      Au token, non&nbsp;: 8&nbsp;$ / 40&nbsp;$ contre 4&nbsp;$ / 20&nbsp;$. Par tâche, cela dépend du réglage. Astra
+      est moins cher en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> et
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, mais à score égal
+      Opus 5.6 coûte moins à partir de 58 points.
+    </p>
+
+    <h3 class="exo mt-4">Faut-il encore utiliser Fable 5.2&nbsp;?</h3>
+
+    <p>
+      Seulement si vous avez mesuré un gain sur vos propres tâches. Ses dernières avances sont faibles, et en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> il coûte environ 3x
+      plus qu'Opus 5.6.
+    </p>
+
+    <h3 class="exo mt-4">Et Gemini 4 Neon&nbsp;?</h3>
+
+    <p>
+      Il obtient 59 sur l'Intelligence Index pour 7,52&nbsp;$ par tâche, soit le score d'Opus 5.6 en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> à 1,44&nbsp;$. Il a
+      le taux d'hallucination le plus bas du groupe et bat Opus 5.6 sur AutomationBench 1.5 (71&nbsp;% contre
+      63&nbsp;%)&nbsp;: il mérite un test pour l'automatisation métier.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">En résumé</h2>
+
+    <p>
+      Commencez par Opus 5.6 en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>. Prenez Sonnet
+      5.6 quand il faut du volume. Essayez GPT-6.3 Astra pour l'audio, la vidéo, les documents denses ou les réponses
+      rapides. Ne gardez Fable 5.2 que là où vous pouvez prouver qu'il fait mieux. La première place vient encore de
+      changer de mains&nbsp;: mettez le nom du modèle dans un fichier de configuration et relancez vos tests à chaque
+      sortie. Pour les modèles moins chers, voir
+      <a href="/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/" class="text-blue text-underline">Sonnet 5.6 vs Sonnet 5.5</a>.
+    </p>
+
+    <p>
+      Sources, consultées le 22 décembre 2026&nbsp;:
+      <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">annonce
+      d'Anthropic</a>,
+      <a href="https://openai.com/index/introducing-gpt-6-3-astra/" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">annonce
+      d'OpenAI</a>,
+      <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">page
+      du modèle GPT-6.3 Astra</a>,
+      <a href="https://platform.claude.com/docs/en/about-claude/pricing" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">tarifs
+      Claude</a>,
+      <a href="https://artificialanalysis.ai/leaderboards/models" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Artificial
+      Analysis</a>,
+      <a href="https://www.vals.ai/benchmarks/vals_index" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Vals
+      AI</a>.
+    </p>
+  </article>
+</div>

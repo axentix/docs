@@ -8,10 +8,8 @@
         <meta property="og:description" content="{{ if .IsHome }}{{ $homeDesc }}{{ else }}{{ .Page.Params.description | default $homeDesc }}{{ end }}" />
         <meta property="og:title" content="{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Page.Title | default $homeTitle }}{{ end }}" />
 
-        {{ if or (eq .Page.RelPermalink "/") (eq .Page.RelPermalink "/fr/") }}
-        <link rel="alternate" href='{{ .Site.BaseURL }}{{ .Page.RelPermalink }}' hreflang="x-default">
-        <link rel="alternate" href='{{ .Site.BaseURL }}{{ .Page.RelPermalink }}' hreflang="en">
-        <link rel="alternate" href='{{ .Site.BaseURL }}fr/{{ .Page.RelPermalink }}' hreflang="fr">
+        {{ if .IsHome }}
+        {{- partial "hreflang.html" . }}
         {{ end }}
 
         {{- partial "head.html" . -}}

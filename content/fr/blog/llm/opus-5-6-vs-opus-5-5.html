@@ -1,0 +1,601 @@
+---
+title: "Opus 5.6 vs Opus 5.5 : benchmarks, coût par tâche et usage"
+description: "Claude Opus 5.6 vs Opus 5.5 : 24 benchmarks, coût et tokens à chaque niveau d'effort. 44 % moins cher par tâche en medium, et 4 tests que 5.5 gagne encore."
+date: 2026-12-22
+author: "Axentix Team"
+image: "/img/blog/llm/opus-5-6-vs-opus-5-5/opus-5-6-vs-opus-5-5-fr.webp"
+categories: ["LLM"]
+summary: "Même prix au token, mais Opus 5.6 coûte 44 % de moins par tâche à l'effort par défaut et dépasse Opus 5.5 max dès son réglage le plus bas. Tableau complet, usage par effort, régressions et changements d'API."
+---
+
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    Opus 5.6 vs Opus 5.5&nbsp;: benchmarks, coût par tâche et ce qui casse
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/fr/blog/llm/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      LLM
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-22" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      22/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s2-5">
+    Anthropic a sorti <strong>Claude Opus 5.6</strong> le 21 décembre 2026, trois mois après <strong>Claude Opus
+    5.5</strong>, au même prix de 4&nbsp;$ / 20&nbsp;$ par million de tokens. Opus 5.6 remporte 20 des 24 benchmarks que
+    nous avons rassemblés, mais le plus gros changement se voit sur la facture. À l'effort
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, celui par défaut,
+    il coûte <strong>44&nbsp;% de moins par tâche et termine 43&nbsp;% plus vite</strong>. En
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>, il dépasse déjà Opus
+    5.5 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, pour
+    12&nbsp;% du coût. Il n'est pas meilleur partout&nbsp;: les livrables de bureau en effort max, la saisie
+    d'ordonnances et quelques sujets de recherche ont régressé, et huit changements d'API peuvent casser du code écrit
+    pour Opus 5.5. Au programme&nbsp;: le tableau complet des benchmarks, le coût et les tokens à chaque niveau
+    d'effort, l'effort à choisir, et ce qu'il faut vérifier avant de basculer.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="Opus 5.6 vs Opus 5.5 : intelligence et coût par tâche"
+      src='{{< link url="img/blog/llm/opus-5-6-vs-opus-5-5/opus-5-6-vs-opus-5-5-fr.webp" >}}'
+      alt="Graphique de l'Intelligence Index v5.1 d'Artificial Analysis en fonction du coût par tâche pour Claude Opus 5.6 et Claude Opus 5.5, aux efforts low, medium, high, xhigh et max" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Opus 5.6 en effort low (59) passe au-dessus d'Opus 5.5 en effort max (55), pour environ un huitième du coût</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <h2 class="exo mt-5" itemprop="subtitle">La réponse courte</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Passez à Opus 5.6</strong> pour le code, les agents, la recherche, les graphiques, la 3D et le
+        pilotage d'ordinateur. Le prix au token est le même, les résultats sont meilleurs, et la plupart des niveaux
+        d'effort consomment moins de tokens.</li>
+      <li><strong>Descendez d'un niveau d'effort en migrant.</strong> Opus 5.6 un cran plus bas bat encore Opus 5.5,
+        pour 51&nbsp;% à 72&nbsp;% de moins par tâche.</li>
+      <li><strong>Restez sur Opus 5.5 pour l'instant</strong> si vous ne pouvez pas accepter 30 jours de rétention des
+        données, si vous avez besoin de sorties batch au-delà de 128K tokens, ou si vous travaillez sur la
+        cryptographie, la théorie des nombres ou le préentraînement de LLM. Opus 5.6 bloque l'essentiel de ces
+        recherches ou les renvoie à Opus 5.5.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Opus 5.6 vs Opus 5.5&nbsp;: caractéristiques et tarifs</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Claude Opus 5.6</th>
+            <th>Claude Opus 5.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Date de sortie</strong></td><td>21 décembre 2026</td><td>22 septembre 2026</td></tr>
+          <tr><td><strong>Identifiant API</strong></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-opus-5-6</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-opus-5-5</code></td></tr>
+          <tr><td><strong>Prix entrée / sortie</strong></td><td>4&nbsp;$ / 20&nbsp;$ par million de tokens</td><td>4&nbsp;$ / 20&nbsp;$ par million de tokens</td></tr>
+          <tr><td><strong>Lecture / écriture du cache</strong></td><td>0,20&nbsp;$ / 5&nbsp;$ par million de tokens</td><td>0,20&nbsp;$ / 5&nbsp;$ par million de tokens</td></tr>
+          <tr><td><strong>Fenêtre de contexte / sortie max</strong></td><td>1M / 128K tokens</td><td>1M / 128K tokens</td></tr>
+          <tr><td><strong>Sortie batch au-delà de 128K</strong></td><td>Indisponible</td><td>Jusqu'à 300K (en-tête bêta)</td></tr>
+          <tr><td><strong>Effort par défaut</strong></td><td>medium</td><td>medium</td></tr>
+          <tr><td><strong>Vitesse de sortie (Artificial Analysis)</strong></td><td>123 à 130 tokens/s</td><td>109 à 119 tokens/s</td></tr>
+          <tr><td><strong>Fast mode</strong></td><td>Google Cloud uniquement au lancement, 8&nbsp;$ / 40&nbsp;$</td><td>8&nbsp;$ / 40&nbsp;$</td></tr>
+          <tr><td><strong>Outils stricts par requête</strong></td><td>256</td><td>20</td></tr>
+          <tr><td><strong>Rétention des données</strong></td><td>30 jours obligatoires, sauf organisation éligible au zero data retention</td><td>Pas cette obligation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Côté tarifs, c'est l'égalité parfaite. Le prix au token ne dit donc pas lequel coûte le moins cher à
+      l'usage&nbsp;: pour cela, il faut le coût par tâche, détaillé plus bas.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Benchmarks Opus 5.6 vs Opus 5.5&nbsp;: le tableau complet</h2>
+
+    <p>
+      Trois sources réunies dans un seul tableau. "Anthropic" désigne le tableau de lancement, "System card" le rapport
+      technique publié le même jour, et "AA" Artificial Analysis, qui fait tourner ses propres tests. Les scores sont
+      donnés au niveau d'effort le plus élevé publié. Les lignes gagnées par Opus 5.5 sont en gras dans sa colonne.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Ce qui est testé</th>
+            <th>Opus 5.6</th>
+            <th>Opus 5.5</th>
+            <th>Évolution</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FrontierCode 2.0</td><td>Code agentique</td><td><strong>57,6&nbsp;%</strong></td><td>47,3&nbsp;%</td><td>+10,3</td><td>Anthropic</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Agents shell et DevOps</td><td><strong>73,0&nbsp;%</strong></td><td>69,2&nbsp;%</td><td>+3,8</td><td>Anthropic</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Science agentique</td><td><strong>79,3&nbsp;%</strong></td><td>58,7&nbsp;%</td><td>+20,6</td><td>Anthropic</td></tr>
+          <tr><td>AutomationBench 1.5</td><td>Automatisation métier</td><td><strong>63,0&nbsp;%</strong></td><td>27,0&nbsp;%</td><td>+36,0</td><td>Anthropic</td></tr>
+          <tr><td>Harvey LAB 2.0 (Elo)</td><td>Travail juridique</td><td><strong>2219</strong></td><td>2031</td><td>+188</td><td>Anthropic</td></tr>
+          <tr><td>HealthBench Professional</td><td>Échanges avec des soignants</td><td><strong>76,7&nbsp;%</strong></td><td>71,4&nbsp;%</td><td>+5,3</td><td>Anthropic</td></tr>
+          <tr><td>BenchCAD 2.1 (tools)</td><td>Modélisation CAO</td><td><strong>91,4&nbsp;%</strong></td><td>65,3&nbsp;%</td><td>+26,1</td><td>Anthropic</td></tr>
+          <tr><td>BenchCAD 2.1 (no tools)</td><td>Modélisation CAO</td><td><strong>89,5&nbsp;%</strong></td><td>49,0&nbsp;%</td><td>+40,5</td><td>System card</td></tr>
+          <tr><td>RoboDojo Sim</td><td>Robotique</td><td><strong>82,2&nbsp;%</strong></td><td>39,4&nbsp;%</td><td>+42,8</td><td>Anthropic</td></tr>
+          <tr><td>CVE Rediscovery</td><td>Recherche de failles connues</td><td><strong>91,2&nbsp;%</strong></td><td>81,2&nbsp;%</td><td>+10,0</td><td>Anthropic</td></tr>
+          <tr><td>OSWorld 2.1 (offline)</td><td>Pilotage d'ordinateur</td><td><strong>89,9&nbsp;%</strong></td><td>87,2&nbsp;%</td><td>+2,7</td><td>System card</td></tr>
+          <tr><td>Chartography (no tools)</td><td>Lecture de graphiques</td><td><strong>77,8&nbsp;%</strong></td><td>64,4&nbsp;%</td><td>+13,4</td><td>System card</td></tr>
+          <tr><td>HLE-Diamond (tools)</td><td>Questions de niveau expert</td><td><strong>90,2&nbsp;%</strong></td><td>83,4&nbsp;%</td><td>+6,8</td><td>System card</td></tr>
+          <tr><td>ArXivMath (no tools)</td><td>Mathématiques de recherche</td><td><strong>92,9&nbsp;%</strong></td><td>74,0&nbsp;%</td><td>+18,9</td><td>System card</td></tr>
+          <tr><td>Intelligence Index v5.1</td><td>Indice composite AA</td><td><strong>65</strong></td><td>55</td><td>+10</td><td>AA</td></tr>
+          <tr><td>AA-Omniscience accuracy</td><td>Rappel factuel</td><td><strong>76,2&nbsp;%</strong></td><td>65,5&nbsp;%</td><td>+10,7</td><td>AA</td></tr>
+          <tr><td>AA-Omniscience hallucination rate</td><td>Réponses inventées (plus bas = mieux)</td><td><strong>31,0&nbsp;%</strong></td><td>50,3&nbsp;%</td><td>−19,3</td><td>AA</td></tr>
+          <tr><td>FrontierPhysics</td><td>Recherche en physique</td><td><strong>34,4&nbsp;%</strong></td><td>23,9&nbsp;%</td><td>+10,5</td><td>AA</td></tr>
+          <tr><td>ATLAS-Finance</td><td>Modélisation financière</td><td><strong>30,7&nbsp;%</strong></td><td>24,0&nbsp;%</td><td>+6,7</td><td>AA</td></tr>
+          <tr><td>GDP.pdf v1.1</td><td>Documents professionnels</td><td><strong>42,0&nbsp;%</strong></td><td>39,4&nbsp;%</td><td>+2,6</td><td>AA</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Livrables de bureau</td><td>1757</td><td><strong>1787</strong></td><td><strong>−30</strong></td><td>AA</td></tr>
+          <tr><td>GDPval-AA v2.1 (Elo)</td><td>Tâches de bureau, 44 métiers</td><td>1769</td><td><strong>1866</strong></td><td><strong>−97</strong></td><td>AA</td></tr>
+          <tr><td>PhysicianBench</td><td>Actions dans un dossier patient</td><td>57,8&nbsp;%</td><td><strong>68,8&nbsp;%</strong></td><td><strong>−11,0</strong></td><td>System card</td></tr>
+          <tr><td>ProgramBench</td><td>Synthèse de programmes</td><td>78,6&nbsp;%</td><td><strong>91,2&nbsp;%</strong></td><td><strong>−12,6</strong></td><td>System card</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Bilan&nbsp;: <strong>Opus 5.6 gagne 20 lignes, Opus 5.5 en gagne 4</strong>. Trois points ressortent&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>C'est le travail spatial qui progresse le plus.</strong> RoboDojo Sim gagne 43 points, BenchCAD sans
+        outils en gagne 40. Si vous aviez renoncé à Opus 5.5 pour la CAO, les scènes three.js ou la lecture de
+        graphiques denses, réessayez.</li>
+      <li><strong>L'automatisation métier fait plus que doubler.</strong> AutomationBench passe de 27&nbsp;% à
+        63&nbsp;%. C'est la ligne à regarder si vos agents touchent un CRM, une boîte mail et un tableur dans la même
+        exécution.</li>
+      <li><strong>Il invente moins.</strong> Quand Opus 5.5 ne connaissait pas la réponse, il en inventait une environ
+        une fois sur deux. Opus 5.6 le fait dans 31&nbsp;% des cas, et il en sait davantage au départ.</li>
+    </ul>
+
+    <p>
+      Si vous avez lu notre <a href="/fr/blog/llm/fable-5-2-vs-opus-5-5/" class="text-blue text-underline">comparatif
+      Fable 5.2 vs Opus 5.5</a>, Opus 5.5 y obtenait 59 et il est ici à 55. Le modèle n'a pas changé&nbsp;: Artificial
+      Analysis est passé de la v5.0 à la v5.1 de son indice. Ne comparez que des scores issus de la même version.
+    </p>
+
+    <h3 class="exo mt-4">À l'effort par défaut, Opus 5.6 gagne tous les tests</h3>
+
+    <p>
+      La plupart des gens ne touchent jamais au réglage d'effort. Le tableau ci-dessus, en effort max, décrit donc une
+      configuration qu'ils n'utilisent pas. Voici les résultats indépendants d'Artificial Analysis avec les deux modèles
+      en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, la valeur
+      par défaut&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Ce qui est testé</th>
+            <th>Opus 5.6</th>
+            <th>Opus 5.5</th>
+            <th>Évolution</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AutomationBench-AA v1.5</td><td>Automatisation métier</td><td><strong>82,1&nbsp;%</strong></td><td>52,9&nbsp;%</td><td>+29,2</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Agents shell</td><td><strong>66,2&nbsp;%</strong></td><td>53,0&nbsp;%</td><td>+13,2</td><td>AA</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td>Code agentique</td><td><strong>52,9&nbsp;%</strong></td><td>33,1&nbsp;%</td><td>+19,8</td><td>AA</td></tr>
+          <tr><td>HLE-Diamond</td><td>Questions expertes</td><td><strong>70,9&nbsp;%</strong></td><td>51,4&nbsp;%</td><td>+19,5</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Science agentique</td><td><strong>62,4&nbsp;%</strong></td><td>43,3&nbsp;%</td><td>+19,1</td><td>AA</td></tr>
+          <tr><td>FrontierPhysics</td><td>Recherche en physique</td><td><strong>25,0&nbsp;%</strong></td><td>15,5&nbsp;%</td><td>+9,5</td><td>AA</td></tr>
+          <tr><td>GDP.pdf v1.1</td><td>Documents professionnels</td><td><strong>41,0&nbsp;%</strong></td><td>39,8&nbsp;%</td><td>+1,2</td><td>AA</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Livrables de bureau</td><td><strong>1646</strong></td><td>1609</td><td>+37</td><td>AA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Les écarts sont plus larges qu'en effort max, et la régression sur AA-Briefcase disparaît&nbsp;: Opus 5.6 mène de
+      37 points Elo en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>
+      et perd de 30 points en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Coût par tâche et tokens consommés par niveau d'effort</h2>
+
+    <p>
+      Artificial Analysis publie le coût et le temps par tâche pour chaque niveau d'effort. La dernière colonne est
+      notre calcul (temps par tâche multiplié par vitesse de sortie), arrondi au millier.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Modèle (effort)</th>
+            <th>Coût par tâche</th>
+            <th>Intelligence Index v5.1</th>
+            <th>Temps par tâche</th>
+            <th>Tokens de sortie par tâche</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Opus 5.5 (low)</td><td>1,16&nbsp;$</td><td>32</td><td>3,6&nbsp;min</td><td>≈ 24K</td></tr>
+          <tr><td>Opus 5.6 (low)</td><td>1,44&nbsp;$</td><td>59</td><td>4,2&nbsp;min</td><td>≈ 31K</td></tr>
+          <tr><td>Opus 5.6 (medium)</td><td>1,62&nbsp;$</td><td>59</td><td>4,6&nbsp;min</td><td>≈ 34K</td></tr>
+          <tr><td>Opus 5.6 (high)</td><td>2,20&nbsp;$</td><td>61</td><td>5,7&nbsp;min</td><td>≈ 44K</td></tr>
+          <tr><td>Opus 5.5 (medium)</td><td>2,91&nbsp;$</td><td>45</td><td>8,1&nbsp;min</td><td>≈ 53K</td></tr>
+          <tr><td>Opus 5.6 (xhigh)</td><td>3,48&nbsp;$</td><td>62</td><td>8,8&nbsp;min</td><td>≈ 69K</td></tr>
+          <tr><td>Opus 5.5 (high)</td><td>4,17&nbsp;$</td><td>48</td><td>11,1&nbsp;min</td><td>≈ 73K</td></tr>
+          <tr><td>Opus 5.5 (xhigh)</td><td>7,40&nbsp;$</td><td>54</td><td>18,7&nbsp;min</td><td>≈ 125K</td></tr>
+          <tr><td>Opus 5.6 (max)</td><td>11,56&nbsp;$</td><td>65</td><td>26,1&nbsp;min</td><td>≈ 199K</td></tr>
+          <tr><td>Opus 5.5 (max)</td><td>12,22&nbsp;$</td><td>55</td><td>28,3&nbsp;min</td><td>≈ 202K</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="lh-rem-4">
+      <li><strong>Low contre max&nbsp;:</strong> Opus 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> coûte 1,44&nbsp;$
+        et obtient 59. Opus 5.5
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> coûte
+        12,22&nbsp;$ et obtient 55.</li>
+      <li><strong>Défaut contre défaut&nbsp;:</strong> 1,62&nbsp;$ contre 2,91&nbsp;$, 59 contre 45, 4,6 minutes
+        contre 8,1.</li>
+      <li><strong>Le max reste cher.</strong> Il coûte 3,3 fois le prix de
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> pour 3 points
+        de mieux, et à peine moins qu'Opus 5.5 en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>.</li>
+      <li><strong>Le low fait exception.</strong> Opus 5.6 y coûte 24&nbsp;% de plus qu'Opus 5.5. Si vous utilisiez
+        Opus 5.5 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> pour
+        du volume bon marché, regardez plutôt
+        <a href="/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/" class="text-blue text-underline">Sonnet 5.6</a>&nbsp;:
+        0,56&nbsp;$ par tâche pour un score de 46, contre 1,16&nbsp;$ et 32.</li>
+    </ul>
+
+    <h3 class="exo mt-4">Opus 5.6 consomme-t-il plus de tokens qu'Opus 5.5&nbsp;?</h3>
+
+    <p>
+      En général, moins. En
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, il écrit
+      environ 34K tokens de sortie par tâche contre 53K, soit 36&nbsp;% de moins. En
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>, l'écart atteint
+      45&nbsp;%. En <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>, il
+      en écrit environ 30&nbsp;% de plus, et en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> les deux modèles
+      tournent autour de 200K.
+    </p>
+
+    <p>
+      Un bémol toutefois. Anthropic prévient qu'Opus 5.6 lit plus qu'Opus 5.5 quand il dispose d'outils de recherche ou
+      de documents, parfois plus que nécessaire. Si votre agent a accès au web ou à une grosse base documentaire,
+      surveillez les tokens d'entrée les premiers jours et dites-lui quand arrêter de chercher.
+    </p>
+
+    <p>
+      Avec un abonnement, les tokens de sortie donnent une idée de la vitesse à laquelle vous atteignez vos limites, pas
+      une conversion exacte. Anthropic a aussi relevé les limites jusqu'à 2x sur les forfaits payants éligibles jusqu'au
+      3 janvier 2027&nbsp;: toute comparaison d'usage faite cette semaine paraîtra donc plus flatteuse que la normale.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Quel niveau d'effort choisir avec Opus 5.6&nbsp;?</h2>
+
+    <p>
+      Les niveaux portent le même nom sur les deux modèles, mais ne correspondent pas à la même quantité de réflexion.
+      Voici la correspondance dont nous partirions&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Si vous utilisiez…</th>
+            <th>Passez à…</th>
+            <th>Coût par tâche</th>
+            <th>Index</th>
+            <th>Temps par tâche</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Opus 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>1,16&nbsp;$ → 1,44&nbsp;$ (<strong>+24&nbsp;%</strong>)</td><td>32 → 59</td><td>3,6&nbsp;min → 4,2&nbsp;min (+17&nbsp;%)</td></tr>
+          <tr><td>Opus 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>2,91&nbsp;$ → 1,44&nbsp;$ (<strong>−51&nbsp;%</strong>)</td><td>45 → 59</td><td>8,1&nbsp;min → 4,2&nbsp;min (−48&nbsp;%)</td></tr>
+          <tr><td>Opus 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>4,17&nbsp;$ → 1,62&nbsp;$ (<strong>−61&nbsp;%</strong>)</td><td>48 → 59</td><td>11,1&nbsp;min → 4,6&nbsp;min (−59&nbsp;%)</td></tr>
+          <tr><td>Opus 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>7,40&nbsp;$ → 2,20&nbsp;$ (<strong>−70&nbsp;%</strong>)</td><td>54 → 61</td><td>18,7&nbsp;min → 5,7&nbsp;min (−70&nbsp;%)</td></tr>
+          <tr><td>Opus 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td>12,22&nbsp;$ → 3,48&nbsp;$ (<strong>−72&nbsp;%</strong>)</td><td>55 → 62</td><td>28,3&nbsp;min → 8,8&nbsp;min (−69&nbsp;%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Si vous ne voulez pas vous poser la question, gardez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>. Il coûte 18
+      centimes de plus par tâche que
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> pour le même score
+      à l'indice, et fait un peu mieux sur les tâches de terminal et de bureau. Montez en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> pour les
+      problèmes difficiles, et réservez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> aux cas où vous
+      avez mesuré un gain sur votre propre travail.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Opus 5.6 ou Opus 5.5 pour coder&nbsp;?</h2>
+
+    <figure class="mt-5 d-flex fx-col fit-content mx-0">
+      <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+        title="Benchmark de code Opus 5.6 vs Opus 5.5 : score FrontierCode 2.0 et coût"
+        src='{{< link url="img/blog/llm/opus-5-6-vs-opus-5-5/opus-5-6-vs-opus-5-5-coding-benchmark-fr.webp" >}}'
+        alt="Graphique du score de code FrontierCode 2.0 en fonction du coût par exécution pour Claude Opus 5.6 et Claude Opus 5.5 aux cinq niveaux d'effort" />
+
+      <figcaption class="text-center text-grey mb-5 mt-2">Sur FrontierCode 2.0, Opus 5.6 reste entre 55,7&nbsp;% et 57,6&nbsp;% à tous les niveaux d'effort. Opus 5.5 avait besoin du max pour atteindre 47,3&nbsp;%</figcaption>
+    </figure>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Effort</th>
+            <th>Score Opus 5.5</th>
+            <th>Coût Opus 5.5</th>
+            <th>Score Opus 5.6</th>
+            <th>Coût Opus 5.6</th>
+            <th>Évolution du coût</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>14,8&nbsp;%</td><td>0,75&nbsp;$</td><td><strong>56,2&nbsp;%</strong></td><td>1,28&nbsp;$</td><td>+71&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>31,4&nbsp;%</td><td>1,70&nbsp;$</td><td><strong>56,0&nbsp;%</strong></td><td>1,35&nbsp;$</td><td>−21&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>36,3&nbsp;%</td><td>2,42&nbsp;$</td><td><strong>55,7&nbsp;%</strong></td><td>1,82&nbsp;$</td><td>−25&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td>44,7&nbsp;%</td><td>5,18&nbsp;$</td><td><strong>57,6&nbsp;%</strong></td><td>3,12&nbsp;$</td><td>−40&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>47,3&nbsp;%</td><td>12,87&nbsp;$</td><td><strong>56,0&nbsp;%</strong></td><td>12,68&nbsp;$</td><td>−1&nbsp;%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Payer pour plus de réflexion ne change presque rien au score de code d'Opus 5.6&nbsp;: 56,2&nbsp;% en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>, 57,6&nbsp;% en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>, pour 2,4x le
+      coût. Sur Opus 5.5, l'effort faisait la différence entre 15&nbsp;% et 47&nbsp;%.
+    </p>
+
+    <p>
+      Deux tests indépendants nuancent ce tableau, et mieux vaut les connaître avant de faire basculer une équipe&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>Bito</strong> a fait tourner les deux modèles dans Claude Code en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, sur de vrais
+        services en production. La qualité est équivalente (87,3&nbsp;% contre 87,0&nbsp;%) et le coût moyen par mission
+        passe de 18,39&nbsp;$ à 12,86&nbsp;$. En revanche, Opus 5.6 est plus faible à l'étape où il écrit la
+        modification (77,5&nbsp;% contre 83,5&nbsp;%), avec des nettoyages que personne n'avait demandés.</li>
+      <li><strong>CodeRabbit</strong> a mesuré la revue de code. En
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, Opus 5.6
+        repère 73,8&nbsp;% des problèmes connus contre 57,0&nbsp;%. En
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>, il laisse aussi
+        20,3 commentaires par pull request contre 12,3, et une plus petite part d'entre eux est juste (38,5&nbsp;%
+        contre 54,7&nbsp;%).</li>
+    </ul>
+
+    <p>
+      Opus 5.6 trouve donc plus de choses pour moins cher, mais il est plus bavard. Demandez des diffs courts dans votre
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">CLAUDE.md</code>, et fixez un
+      seuil de gravité si vous l'utilisez pour relire des pull requests. Si vous utilisez Claude dans un éditeur, notre
+      guide pour <a href="/fr/blog/cursor/how-to-use-claude-with-cursor/" class="text-blue text-underline">utiliser
+      Claude avec Cursor</a> explique comment choisir le modèle.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Là où Opus 5.6 fait moins bien qu'Opus 5.5</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Les livrables de bureau en effort max.</strong> GDPval-AA perd 97 points Elo et AA-Briefcase en perd
+        30. Les deux classent des documents, des présentations et des tableurs en comparant les rendus côte à côte. Opus
+        5.6 écrit aussi de façon plus concise&nbsp;: demandez explicitement le détail complet pour du juridique ou de
+        l'audit.</li>
+      <li><strong>La saisie d'ordonnances.</strong> PhysicianBench perd 11 points. Selon Anthropic, le nouveau modèle
+        recommande plus souvent une prescription au lieu de la passer.</li>
+      <li><strong>ProgramBench.</strong> Le score tombe de 91,2&nbsp;% à 78,6&nbsp;%, mais Anthropic explique que le
+        modèle épuisait son contexte avant de rendre sa réponse. Quand on lui affiche le contexte restant, Opus 5.6
+        atteint 95,4&nbsp;%. Si vos agents remplissent la fenêtre de contexte, montrez-leur ce qu'il en reste.</li>
+      <li><strong>La prudence.</strong> La system card cite l'excès de prudence comme principal problème
+        d'alignement&nbsp;: Opus 5.6 réduit ou retarde parfois un travail sans risque, sans toujours le signaler. Après
+        une longue exécution sans surveillance, vérifiez que tout ce que vous aviez demandé a été fait.</li>
+      <li><strong>Les sujets bloqués.</strong> De nouveaux classifieurs couvrent la cryptographie, une partie des
+        mathématiques pures et le préentraînement de LLM, et ceux de biologie sont plus stricts. Le code courant, le
+        fine-tuning et le machine learning classique ne sont pas visés.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Ce qui casse en passant d'Opus 5.5 à Opus 5.6</h2>
+
+    <p>
+      Pour des appels simples, changer l'identifiant du modèle suffit. Si vous faites tourner des agents ou des sorties
+      structurées, vérifiez d'abord ces points&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>Rétention des données.</strong> Sans rétention de 30 jours, ou sans accord de zero data retention,
+        les requêtes renvoient une erreur 400 sur l'API Claude.</li>
+      <li><strong>Historique modifié.</strong> Changer
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">system</code>,
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">tools</code> ou un message
+        précédent en cours de conversation renvoie désormais une erreur 400 par défaut quand vous renvoyez les blocs de
+        réflexion.</li>
+      <li><strong>Les sorties structurées peuvent échouer avec un code 200.</strong> Vérifiez
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">stop_reason:
+        "schema_enforcement_failed"</code> avant de parser le JSON.</li>
+      <li><strong>Mots-clés JSON Schema.</strong> La plupart des mots-clés non standard, comme
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">nullable</code>, sont
+        refusés.</li>
+      <li><strong>Noms de serveurs MCP.</strong> Les noms contenant deux-points, comme
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">localhost:8080</code>,
+        renvoient une erreur 400.</li>
+      <li><strong>Le pilotage d'ordinateur sur Amazon Bedrock</strong> exige
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">computer_toolset_20260801</code>.
+        L'ancien
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">computer_20251124</code> n'y
+        fonctionne plus.</li>
+      <li><strong>Le fast mode</strong> renvoie une erreur partout où il n'est pas encore disponible. Au lancement,
+        c'est le cas de l'API d'Anthropic elle-même.</li>
+      <li><strong>Longues sorties batch.</strong> L'en-tête
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">output-300k-2026-03-24</code>
+        n'a plus d'effet&nbsp;: gardez
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max_tokens</code> à 128 000
+        au maximum.</li>
+    </ul>
+
+    <p>
+      Deux changements sont silencieux. Les résumés de réflexion arrivent maintenant à la fin du raisonnement au lieu
+      d'être diffusés au fil de l'eau, ce qui peut déclencher un timeout d'inactivité. Et les blocs de réflexion d'Opus
+      5.6 ne sont pas lisibles par les autres modèles&nbsp;: routez par tâche, pas par message.
+    </p>
+
+    <p>
+      Un appel minimal qui gère les nouveaux cas d'échec&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+const response = await client.beta.messages.create({
+  model: "claude-opus-5-6",
+  max_tokens: 16000,
+  output_config: { effort: "medium" },
+  betas: ["server-side-fallback-2026-07-01"],
+  fallbacks: "default",
+  messages: [{ role: "user", content: "Trouve la cause du test de paiement qui échoue." }],
+});
+
+switch (response.stop_reason) {
+  case "refusal":
+    console.warn("Bloqué :", response.stop_details);
+    break;
+  case "schema_enforcement_failed":
+    console.warn("Sortie structurée invalide, on relance");
+    break;
+  default:
+    console.log(response.content);
+}</code></pre>
+    </div>
+
+    <p>
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">fallbacks: "default"</code>
+      relance une requête bloquée sur un modèle choisi selon la catégorie du refus. Certaines catégories n'ont pas de
+      modèle de secours&nbsp;: gardez donc la branche
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">refusal</code>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Faut-il passer à Opus 5.6&nbsp;?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Votre situation</th>
+            <th>Que faire</th>
+            <th>Pourquoi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Code quotidien dans Claude Code</td><td>Migrer, garder <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Même qualité pour 30&nbsp;% de moins dans le test de Bito, et plus rapide</td></tr>
+          <tr><td>Agents et automatisation métier</td><td>Migrer, en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>AutomationBench-AA en medium&nbsp;: 82,1&nbsp;% contre 52,9&nbsp;%</td></tr>
+          <tr><td>Bot de revue de code</td><td>Migrer, puis régler</td><td>Repère plus de problèmes, mais laisse environ 65&nbsp;% de commentaires en plus</td></tr>
+          <tr><td>CAO, 3D, lecture de graphiques et de captures d'écran</td><td>Migrer</td><td>BenchCAD +26 à +40 points, Chartography +13</td></tr>
+          <tr><td>Gros volume bon marché en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>Essayer Sonnet 5.6</td><td>Deux fois moins cher qu'Opus 5.5 low, avec un meilleur score</td></tr>
+          <tr><td>Présentations, rapports et tableurs clients</td><td>Tester les deux d'abord</td><td>GDPval-AA et AA-Briefcase reculent en effort max</td></tr>
+          <tr><td>Cryptographie, théorie des nombres, préentraînement de LLM</td><td>Rester sur Opus 5.5</td><td>Les nouveaux classifieurs y renvoient presque tout de toute façon</td></tr>
+          <tr><td>Pas de rétention 30 jours, ou sorties batch de 300K</td><td>Rester sur Opus 5.5</td><td>Opus 5.6 renvoie une erreur</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">FAQ</h2>
+
+    <h3 class="exo mt-4">Opus 5.6 est-il meilleur qu'Opus 5.5&nbsp;?</h3>
+
+    <p>
+      Oui, pour l'essentiel du travail. Il gagne 20 benchmarks sur 24 en effort max, et les 8 tests indépendants que
+      nous avons vérifiés à l'effort par défaut. Opus 5.5 garde l'avantage sur les livrables de bureau en effort max, la
+      saisie d'ordonnances et ProgramBench.
+    </p>
+
+    <h3 class="exo mt-4">Opus 5.6 est-il plus cher qu'Opus 5.5&nbsp;?</h3>
+
+    <p>
+      Non. Les deux coûtent 4&nbsp;$ par million de tokens en entrée et 20&nbsp;$ en sortie. Par tâche, Opus 5.6 est
+      44&nbsp;% moins cher en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, 53&nbsp;% moins
+      cher en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> et
+      24&nbsp;% plus cher en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>.
+    </p>
+
+    <h3 class="exo mt-4">Opus 5.6 est-il plus rapide qu'Opus 5.5&nbsp;?</h3>
+
+    <p>
+      Oui. Il génère 123 à 130 tokens par seconde contre 109 à 119, et il lui en faut moins. En
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, une tâche prend
+      en moyenne 4,6 minutes au lieu de 8,1.
+    </p>
+
+    <h3 class="exo mt-4">Peut-on utiliser Opus 5.6 gratuitement&nbsp;?</h3>
+
+    <p>
+      Non. Opus 5.6 demande un forfait Claude payant. Les comptes gratuits ont Sonnet 5.6 par défaut, dont le niveau est
+      proche d'Opus 5.5.
+    </p>
+
+    <h3 class="exo mt-4">Peut-on encore utiliser Opus 5.5&nbsp;?</h3>
+
+    <p>
+      Oui. Opus 5.5 reste disponible avec ses garde-fous actuels, et Opus 5.6 lui renvoie les requêtes bloquées sur la
+      cryptographie et le préentraînement.
+    </p>
+
+    <h3 class="exo mt-4">Que vaut Opus 5.6 face à Fable 5.2 et GPT-6.3 Astra&nbsp;?</h3>
+
+    <p>
+      Il les devance tous les deux sur l'Intelligence Index (65 contre 62 et 61). Le détail dépend de la tâche, et nous
+      y avons consacré un comparatif&nbsp;:
+      <a href="/fr/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" class="text-blue text-underline">Opus 5.6 vs Fable
+      5.2 vs GPT-6.3 Astra</a>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">En résumé</h2>
+
+    <p>
+      Opus 5.6 coûte le même prix au token qu'Opus 5.5, et moins par tâche terminée à tous les niveaux d'effort sauf
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>. Il est nettement
+      plus fort sur le code, l'automatisation, les graphiques et la 3D. Démarrez en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, ou un cran en
+      dessous de votre réglage habituel. Gardez Opus 5.5 pour les sujets de recherche restreints, les longues sorties
+      batch et les règles strictes de rétention, et testez vos propres documents dans les deux avant de basculer des
+      livrables clients.
+    </p>
+
+    <p>
+      Sources, consultées le 22 décembre 2026&nbsp;:
+      <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">annonce
+      d'Anthropic</a>,
+      <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">system
+      card</a>,
+      <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">nouveautés
+      d'Opus 5.6</a>,
+      <a href="https://artificialanalysis.ai/leaderboards/models" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Artificial
+      Analysis</a>,
+      <a href="https://bito.ai/blog/claude-opus-5-6-sonnet-5-6-vs-opus-5-5-sonnet-5-5/" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Bito</a>,
+      <a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">CodeRabbit</a>.
+    </p>
+  </article>
+</div>
