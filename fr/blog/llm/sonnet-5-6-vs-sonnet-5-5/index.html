@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    
+    
+    
+    <title>Sonnet 5.6 vs Sonnet 5.5 : benchmarks, coût, ou Opus 5.6 ?</title>
+    <meta name="description" content="Claude Sonnet 5.6 vs Sonnet 5.5 : 24 benchmarks, coût par tâche à chaque niveau d&#39;effort, ce que change le nouveau réglage par défaut, et quand préférer Opus 5.6." />
+    <meta property="og:description" content="Claude Sonnet 5.6 vs Sonnet 5.5 : 24 benchmarks, coût par tâche à chaque niveau d&#39;effort, ce que change le nouveau réglage par défaut, et quand préférer Opus 5.6." />
+    <meta property="og:title" content="Sonnet 5.6 vs Sonnet 5.5 : benchmarks, coût, ou Opus 5.6 ?" />
+    <link rel="alternate" hreflang="en" href="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+    <link rel="alternate" hreflang="x-default" href="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+    <link rel="alternate" hreflang="fr" href="https://useaxentix.com/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+
+
+    <!-- f7909df766e4c1194f88a6264e4d2f47 --><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="author" content="Axentix Team" />
+<meta name="copyright" content="axentix team" />
+
+<meta property="og:type" content="article" />
+
+<meta property="og:url" content="https://useaxentix.com/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+<link rel="canonical" href="https://useaxentix.com/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+
+
+
+
+<meta property="og:image" content="https://useaxentix.com/img/blog/llm/sonnet-5-6-vs-sonnet-5-5/sonnet-5-6-vs-sonnet-5-5-fr.webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://useaxentix.com/apple-touch-icon.png?v=2" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://useaxentix.com/favicon-32x32.png?v=2" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://useaxentix.com/favicon-16x16.png?v=2" />
+
+<link rel="mask-icon" href="https://useaxentix.com/safari-pinned-tab.svg?v=2" color="#2196f3" />
+<meta name="msapplication-TileColor" content="#2d89ef" />
+<meta name="theme-color" content="#1e1f33" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet" />
+<meta name="linkavista" content="link-2195-5022"> 
+    
+    
+    
+    
+
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/neu-axentix@1.6.1/dist/css/neu-axentix.min.css">
+    <link rel="stylesheet" href="/axentix/axentix.min.c534d79b468fead82242280f6f395c89e2e3ffd6fc077c006fe9d180079709ef.css" />
+    <link rel="stylesheet" href="/blog.min.5d044974b1e4523b0bed85500d732df56b8573c3ad8b8f853056c7669438cf00.css" />
+</head>
+
+<body class="layout relative-pos"><header>
+  <div class="navbar-fixed">
+    <nav class="navbar lh-normal" id="main-navbar">
+      <button
+        data-target="main-sidenav"
+        class="btn hide-md-up font-s5"
+        aria-label="Menu button"
+      >
+        <span class="iconify-inline" data-icon="mdi:menu"></span> 
+      </button>
+
+      <a href="https://useaxentix.com/" class="navbar-brand font-w600 z-index-2 d-flex lh-normal mr-2">
+        <img src="https://useaxentix.com//img/axentix.svg" alt="Axentix logo" class="navbar-logo mr-1" />
+        <span class="brand-name">Axentix</span>
+      </a>
+
+      <div class="navbar-menu hide-sm-down navbar-centered">
+        <a class="navbar-link font-w600" href="https://useaxentix.com/">Accueil</a>
+
+        <a class="navbar-link font-w600" href="/docs/getting-started/">Documentation</a>
+
+        <a class="navbar-link font-w600" href="/fr/blog/">Blog</a>
+
+        <a class="navbar-link font-w600" href="https://neu.useaxentix.com/" target="_blank" rel="noopener">
+          Neumorphisme
+        </a>
+      </div>
+      <div class="navbar-menu ml-auto font-s5">
+        <a class="navbar-link font-w600 px-1 hide-xs" href="https://github.com/axentix/axentix" target="_blank" rel="noopener" aria-label="Github">
+          <span class="iconify-inline" data-icon="mdi:github"></span>
+        </a>
+
+        <a
+          class="navbar-link px-1 hide-xs"
+          aria-label="Twitter"
+          href="https://twitter.com/UseAxentix"
+          target="_blank"
+          rel="noopener"
+          >
+          <span class="iconify-inline" data-icon="mdi:twitter"></span> 
+        </a>
+
+        <a class="navbar-link font-w600 px-1 hide-xs" href="https://discord.useaxentix.com/" target="_blank" rel="noopener" aria-label="Discord">
+          <span class="iconify-inline" data-icon="mdi:discord"></span>
+        </a><div class="dropdown my-auto" id="language-dropdown" data-ax="dropdown">
+  <button type="button" aria-label="Langue"
+    class="btn d-flex vcenter rounded-1 navbar-link font-w600 px-1" data-target="language-dropdown">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+        <path d="M2 12h20" />
+      </g>
+    </svg>
+    &nbsp;FR
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48" class="ml-1">
+      <path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="4" d="M36 19L24 31L12 19z" />
+    </svg>
+  </button>
+
+  <div class="dropdown-content dropdown-right font-s2 rounded-2 light-shadow-1 mt-4 airforce dark-5"><a class="dropdown-item d-flex vcenter" href="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 36 36" class="icon mr-1">
+        <path fill="#00247d" d="M0 9.059V13h5.628zM4.664 31H13v-5.837zM23 25.164V31h8.335zM0 23v3.941L5.63 23zM31.337 5H23v5.837zM36 26.942V23h-5.631zM36 13V9.059L30.371 13zM13 5H4.664L13 10.837z" />
+        <path fill="#cf1b2b" d="m25.14 23l9.712 6.801a3.977 3.977 0 0 0 .99-1.749L28.627 23zM13 23h-2.141l-9.711 6.8c.521.53 1.189.909 1.938 1.085L13 23.943zm10-10h2.141l9.711-6.8a3.988 3.988 0 0 0-1.937-1.085L23 12.057zm-12.141 0L1.148 6.2a3.994 3.994 0 0 0-.991 1.749L7.372 13z" />
+        <path fill="#eee" d="M36 21H21v10h2v-5.836L31.335 31H32a3.99 3.99 0 0 0 2.852-1.199L25.14 23h3.487l7.215 5.052c.093-.337.158-.686.158-1.052v-.058L30.369 23H36zM0 21v2h5.63L0 26.941V27c0 1.091.439 2.078 1.148 2.8l9.711-6.8H13v.943l-9.914 6.941c.294.07.598.116.914.116h.664L13 25.163V31h2V21zM36 9a3.983 3.983 0 0 0-1.148-2.8L25.141 13H23v-.943l9.915-6.942A4.001 4.001 0 0 0 32 5h-.663L23 10.837V5h-2v10h15v-2h-5.629L36 9.059zM13 5v5.837L4.664 5H4a3.985 3.985 0 0 0-2.852 1.2l9.711 6.8H7.372L.157 7.949A3.968 3.968 0 0 0 0 9v.059L5.628 13H0v2h15V5z" />
+        <path fill="#cf1b2b" d="M21 15V5h-6v10H0v6h15v10h6V21h15v-6z" />
+      </svg>
+      English
+    </a></div>
+</div>
+<div class="dropdown site-dropdown" id="toggle-dropdown" data-ax="dropdown">
+          <span class="navbar-link font-w600 px-1 ml-2" data-target="toggle-dropdown" aria-label="Toggle dark mode">
+            <span class="iconify-inline" data-icon="ic:round-wb-sunny"></span>
+            <span class="iconify-inline" data-icon="fa-regular:moon"></span>
+          </span>
+
+          <div class="dropdown-content dropdown-right font-s2 rounded-2 light-shadow-1 mt-4">
+            <span class="dropdown-item cursor-pointer" id="toggle-light"><span class="iconify-inline mr-1" data-icon="ic:round-wb-sunny"></span> Clair</span>
+            <span class="dropdown-item cursor-pointer" id="toggle-dark"><span class="iconify-inline mr-1" data-icon="fa-regular:moon"></span> Sombre</span>
+            <span class="dropdown-item cursor-pointer" id="toggle-system"><span class="iconify-inline mr-1" data-icon="mdi:cog"></span> Système</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div id="main-sidenav" class="sidenav light-shadow-2"><div class="sidenav-header">
+  <button data-target="main-sidenav" aria-label="Close sidenav" class="btn btn-circle btn-small hide-md-up sidenav-cross"><span class="iconify-inline font-s4" data-icon="mdi:close"></span></button>
+  <img class="docs-logo sidenav-logo hide-md-up" src="https://useaxentix.com//img/axentix.svg" alt="Axentix Logo" />
+
+  
+  <div class="dropdown site-dropdown" id="selector-dropdown" data-ax="dropdown" >
+    <div data-target="selector-dropdown" class="d-flex py-2 px-5 mt-2 bd-1 bd-b-solid bd-grey bd-light-2 cursor-pointer">
+      2.4.x <span class="iconify-inline font-s3" data-icon="mdi:chevron-down"></span>
+    </div>
+
+    
+    
+    
+
+    
+    <div class="version-selector dropdown-content dropdown-constrain-width light-shadow-2">
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 font-w600">
+           Latest  2.4.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//2.3.xfr/blog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 ">
+           2.3.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//2.2.xfr/blog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 ">
+           2.2.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//1.3.xfr/blog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 ">
+           1.3.x
+        </a>
+      
+    </div>
+  </div>
+</div>
+
+<div class="sidenav-content">
+  <div class="hide-md-up">
+    <a href="https://useaxentix.com/" class="sidenav-link">Home</a>
+    <a href="/docs/getting-started/" class="sidenav-link">Documentation</a>
+    <a href="/fr/blog/" class="sidenav-link">Blog</a>
+    <div class="divider"></div>
+  </div>
+  
+  <a href="/docs/getting-started/" class="sidenav-link ">
+    Getting started
+  </a>
+  
+  <span class="sidenav-link" data-target="general-menu">General</span>
+  <div>
+    <div class="collapsible" id="general-menu">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    </div>
+  </div>
+  <span class="sidenav-link" data-target="components-menu">Components</span>
+  <div>
+    <div class="collapsible" id="components-menu">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="forms-menu">Forms</span>
+  <div>
+    <div class="collapsible" id="forms-menu">
+      <a class="sidenav-link " href="/docs/forms/material/">Material forms</a>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="trends-menu">Trends</span>
+  <div>
+    <div class="collapsible" id="trends-menu">
+      <a class="sidenav-link" target="_blank" rel="noopener" href="https://neu.useaxentix.com/">Neumorphism</a>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="utilities-menu">Utilities</span>
+  <div>
+    <div class="collapsible" id="utilities-menu">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+  <a href="/docs/migration/" class="sidenav-link ">
+    Migrate from v1
+  </a>
+</div>
+
+<a id="discord-footer" href="https://discord.useaxentix.com/" target="_blank" rel="noopener" class="sidenav-footer text-center grey dark-5">
+  <span class="iconify-inline" data-icon="mdi:discord"></span> &nbsp;
+  Join us
+</a>
+</div>
+
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <linearGradient id="svg-gradient" x1=".5" y1="1" x2=".5">
+            <stop stop-color="#ff7600"></stop>
+            <stop offset="1" stop-color="#ffd526"></stop>
+        </linearGradient>
+    </svg>
+
+    <div class="overflow-hidden w100 bg-blur-wrapper absolute-pos">
+        <div class="bg-blur bg-blur-top-right orange rounded-full"></div>
+        <div class="bg-blur bg-blur-top-left blue rounded-full"></div>
+        <div class="bg-blur bg-blur-bottom-left orange rounded-full"></div>
+    </div>
+
+    <main>
+<div class="container blog-article mt-5">
+  <a class="btn d-flex rounded-2 bd-3 bd-solid bd-dark-3 capitalize"
+    href='/fr/blog/llm/'>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="my-auto">
+      <g fill="none">
+        <path
+          d="M24 0v24H0V0zM12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.019-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+        <path fill="currentColor"
+          d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414z" />
+      </g>
+    </svg>&nbsp;
+    LLM Articles
+  </a>
+</div>
+
+<section id="article" class="container blog-article grix xs1 md7 gutter-md7 fit-content-height">
+  
+
+  
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    Sonnet 5.6 vs Sonnet 5.5&nbsp;: benchmarks, coût par tâche et quand passer à Opus
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/fr/blog/llm/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      LLM
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-22" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      22/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s2-5">
+    <strong>Claude Sonnet 5.6</strong> est sorti le 21 décembre 2026 au même prix que <strong>Sonnet 5.5</strong>
+    (2&nbsp;$ / 10&nbsp;$ par million de tokens), et c'est désormais le modèle par défaut de l'offre gratuite de Claude.
+    Il remporte 18 des 24 benchmarks que nous avons rassemblés. Selon Artificial Analysis, Sonnet 5.6 en effort
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> obtient le même score
+    que Sonnet 5.5 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>,
+    <strong>pour 11&nbsp;% du coût et en 15&nbsp;% du temps</strong>. Deux choses à savoir avant de migrer. L'effort par
+    défaut passe de <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> à
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>&nbsp;: changer
+    l'identifiant du modèle change donc aussi la quantité de réflexion. Et au-delà de
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, Opus 5.6 en
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> donne plus pour le
+    même prix. Au programme&nbsp;: le tableau des benchmarks, le coût par tâche à chaque niveau d'effort, les six tests
+    que Sonnet 5.5 gagne encore, et la frontière avec Opus.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="Sonnet 5.6 vs Sonnet 5.5 : intelligence et coût par tâche"
+      src='https://useaxentix.com//img/blog/llm/sonnet-5-6-vs-sonnet-5-5/sonnet-5-6-vs-sonnet-5-5-fr.webp'
+      alt="Graphique de l'Intelligence Index v5.1 d'Artificial Analysis en fonction du coût par tâche pour Claude Sonnet 5.6 et Claude Sonnet 5.5, aux efforts low, medium, high, xhigh et max" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Sonnet 5.6 en effort low obtient 46 pour 0,56&nbsp;$. Sonnet 5.5 avait besoin de l'effort xhigh et de 4,96&nbsp;$ pour y arriver</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <h2 class="exo mt-5" itemprop="subtitle">La réponse courte</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Passez à Sonnet 5.6</strong> pour le code, l'automatisation, le contrôle de données et le pilotage
+        d'ordinateur. Il est meilleur à tous les niveaux d'effort sur l'Intelligence Index, et il écrit ses tokens plus
+        vite.</li>
+      <li><strong>Utilisez-le en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> ou en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>.</strong>
+        C'est là qu'Opus ne peut pas le concurrencer. À partir de
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>, Opus 5.6 en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> fait mieux pour à
+        peu près le même prix.</li>
+      <li><strong>Testez avant de migrer</strong> les documents de bureau, les présentations et les usages cliniques.
+        Ces scores-là ont baissé.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 vs Sonnet 5.5&nbsp;: caractéristiques et tarifs</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Claude Sonnet 5.6</th>
+            <th>Claude Sonnet 5.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Date de sortie</strong></td><td>21 décembre 2026</td><td>Septembre 2026</td></tr>
+          <tr><td><strong>Identifiant API</strong></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-sonnet-5-6</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-sonnet-5-5</code></td></tr>
+          <tr><td><strong>Prix entrée / sortie</strong></td><td>2&nbsp;$ / 10&nbsp;$ par million de tokens</td><td>2&nbsp;$ / 10&nbsp;$ par million de tokens</td></tr>
+          <tr><td><strong>Lecture / écriture du cache</strong></td><td>0,10&nbsp;$ / 2,50&nbsp;$ par million de tokens</td><td>0,10&nbsp;$ / 2,50&nbsp;$ par million de tokens</td></tr>
+          <tr><td><strong>Prix en batch</strong></td><td>1&nbsp;$ / 5&nbsp;$ par million de tokens</td><td>1&nbsp;$ / 5&nbsp;$ par million de tokens</td></tr>
+          <tr><td><strong>Fenêtre de contexte / sortie max</strong></td><td>1M / 128K tokens</td><td>1M / 128K tokens</td></tr>
+          <tr><td><strong>Effort par défaut (API)</strong></td><td><strong>medium</strong></td><td>high</td></tr>
+          <tr><td><strong>Réflexion</strong></td><td>Toujours active</td><td>Désactivable</td></tr>
+          <tr><td><strong>Vitesse de sortie (Artificial Analysis)</strong></td><td>153 à 169 tokens/s</td><td>132 à 153 tokens/s</td></tr>
+          <tr><td><strong>Outils stricts par requête</strong></td><td>256</td><td>20</td></tr>
+          <tr><td><strong>Offre gratuite de Claude</strong></td><td>Modèle par défaut</td><td>Remplacé par 5.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Deux lignes comptent plus que les autres&nbsp;: l'effort par défaut descend d'un cran, et la réflexion ne peut
+      plus être désactivée. Les deux modifient votre coût et votre latence, même si vous ne touchez à rien d'autre.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Benchmarks Sonnet 5.6 vs Sonnet 5.5&nbsp;: le tableau complet</h2>
+
+    <p>
+      Les scores sont donnés au niveau d'effort le plus élevé publié. "Anthropic" désigne le tableau de lancement,
+      "System card" le rapport technique, et "AA" Artificial Analysis, qui fait tourner ses propres tests. Les lignes
+      gagnées par Sonnet 5.5 sont en gras dans sa colonne.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Ce qui est testé</th>
+            <th>Sonnet 5.6</th>
+            <th>Sonnet 5.5</th>
+            <th>Évolution</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FrontierCode 2.0</td><td>Code agentique</td><td><strong>52,1&nbsp;%</strong></td><td>42,2&nbsp;%</td><td>+9,9</td><td>Anthropic</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Science agentique</td><td><strong>74,9&nbsp;%</strong></td><td>59,9&nbsp;%</td><td>+15,0</td><td>Anthropic</td></tr>
+          <tr><td>AutomationBench 1.5</td><td>Automatisation métier</td><td><strong>50,0&nbsp;%</strong></td><td>35,0&nbsp;%</td><td>+15,0</td><td>Anthropic</td></tr>
+          <tr><td>Harvey LAB 2.0 (Elo)</td><td>Travail juridique</td><td><strong>2109</strong></td><td>2029</td><td>+80</td><td>Anthropic</td></tr>
+          <tr><td>HealthBench Professional</td><td>Échanges avec des soignants</td><td><strong>76,1&nbsp;%</strong></td><td>70,8&nbsp;%</td><td>+5,3</td><td>Anthropic</td></tr>
+          <tr><td>BenchCAD 2.1 (tools)</td><td>Modélisation CAO</td><td><strong>82,0&nbsp;%</strong></td><td>60,9&nbsp;%</td><td>+21,1</td><td>Anthropic</td></tr>
+          <tr><td>BenchCAD 2.1 (no tools)</td><td>Modélisation CAO</td><td><strong>64,5&nbsp;%</strong></td><td>46,8&nbsp;%</td><td>+17,7</td><td>System card</td></tr>
+          <tr><td>RoboDojo Sim</td><td>Robotique</td><td><strong>59,6&nbsp;%</strong></td><td>37,6&nbsp;%</td><td>+22,0</td><td>Anthropic</td></tr>
+          <tr><td>CVE Rediscovery</td><td>Recherche de failles connues</td><td><strong>85,6&nbsp;%</strong></td><td>82,5&nbsp;%</td><td>+3,1</td><td>Anthropic</td></tr>
+          <tr><td>OSWorld 2.1 (offline)</td><td>Pilotage d'ordinateur</td><td><strong>89,1&nbsp;%</strong></td><td>84,0&nbsp;%</td><td>+5,1</td><td>System card</td></tr>
+          <tr><td>Chartography (no tools)</td><td>Lecture de graphiques</td><td><strong>78,2&nbsp;%</strong></td><td>61,6&nbsp;%</td><td>+16,6</td><td>System card</td></tr>
+          <tr><td>HLE-Diamond (tools)</td><td>Questions de niveau expert</td><td><strong>84,3&nbsp;%</strong></td><td>77,9&nbsp;%</td><td>+6,4</td><td>System card</td></tr>
+          <tr><td>ArXivMath (no tools)</td><td>Mathématiques de recherche</td><td><strong>86,7&nbsp;%</strong></td><td>64,8&nbsp;%</td><td>+21,9</td><td>System card</td></tr>
+          <tr><td>ProgramBench</td><td>Synthèse de programmes</td><td><strong>80,5&nbsp;%</strong></td><td>79,7&nbsp;%</td><td>+0,8</td><td>System card</td></tr>
+          <tr><td>Intelligence Index v5.1</td><td>Indice composite AA</td><td><strong>59</strong></td><td>52</td><td>+7</td><td>AA</td></tr>
+          <tr><td>AA-Omniscience accuracy</td><td>Rappel factuel</td><td><strong>71,6&nbsp;%</strong></td><td>51,5&nbsp;%</td><td>+20,1</td><td>AA</td></tr>
+          <tr><td>AA-Omniscience hallucination rate</td><td>Réponses inventées (plus bas = mieux)</td><td><strong>34,6&nbsp;%</strong></td><td>43,3&nbsp;%</td><td>−8,7</td><td>AA</td></tr>
+          <tr><td>FrontierPhysics</td><td>Recherche en physique</td><td><strong>26,0&nbsp;%</strong></td><td>23,4&nbsp;%</td><td>+2,6</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Agents shell et DevOps</td><td>67,9&nbsp;%</td><td><strong>68,8&nbsp;%</strong></td><td><strong>−0,9</strong></td><td>Anthropic</td></tr>
+          <tr><td>Chartography (tools)</td><td>Lecture de graphiques</td><td>89,4&nbsp;%</td><td><strong>90,2&nbsp;%</strong></td><td><strong>−0,8</strong></td><td>System card</td></tr>
+          <tr><td>GDP.pdf v1.1</td><td>Documents professionnels</td><td>39,2&nbsp;%</td><td><strong>44,0&nbsp;%</strong></td><td><strong>−4,8</strong></td><td>AA</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Livrables de bureau</td><td>1731</td><td><strong>1804</strong></td><td><strong>−73</strong></td><td>AA</td></tr>
+          <tr><td>GDPval-AA v2.1 (Elo)</td><td>Tâches de bureau, 44 métiers</td><td>1804</td><td><strong>1838</strong></td><td><strong>−34</strong></td><td>AA</td></tr>
+          <tr><td>PhysicianBench</td><td>Actions dans un dossier patient</td><td>53,9&nbsp;%</td><td><strong>63,5&nbsp;%</strong></td><td><strong>−9,6</strong></td><td>System card</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Bilan&nbsp;: <strong>Sonnet 5.6 gagne 18 lignes, Sonnet 5.5 en gagne 6</strong>. Deux des six défaites,
+      Terminal-Bench et Chartography avec outils, se jouent à moins d'un point&nbsp;: trop peu pour compter. Les quatre
+      autres concernent les documents et le travail clinique, et elles sont bien réelles.
+    </p>
+
+    <p>
+      Les plus gros gains portent sur la vision et la géométrie (BenchCAD, Chartography, RoboDojo) et sur les
+      connaissances. Sonnet 5.6 répond correctement à 72&nbsp;% des questions factuelles contre 51&nbsp;%, et invente
+      moins souvent une réponse quand il ne sait pas.
+    </p>
+
+    <h3 class="exo mt-4">Ce que vous obtenez en changeant seulement l'identifiant</h3>
+
+    <p>
+      Ce tableau compare les deux modèles à plein effort. En pratique, si vous ne réglez jamais
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code>, vous passez de
+      Sonnet 5.5 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> à
+      Sonnet 5.6 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>.
+      Voici exactement cette bascule sur les tests indépendants d'Artificial Analysis&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Ce qui est testé</th>
+            <th>Sonnet 5.6 (medium)</th>
+            <th>Sonnet 5.5 (high)</th>
+            <th>Évolution</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AutomationBench-AA v1.5</td><td>Automatisation métier</td><td><strong>74,1&nbsp;%</strong></td><td>49,6&nbsp;%</td><td>+24,5</td><td>AA</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td>Code agentique</td><td><strong>48,2&nbsp;%</strong></td><td>25,5&nbsp;%</td><td>+22,7</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Agents shell</td><td><strong>52,0&nbsp;%</strong></td><td>43,9&nbsp;%</td><td>+8,1</td><td>AA</td></tr>
+          <tr><td>HLE-Diamond</td><td>Questions expertes</td><td><strong>53,8&nbsp;%</strong></td><td>33,8&nbsp;%</td><td>+20,0</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Science agentique</td><td><strong>43,3&nbsp;%</strong></td><td>34,3&nbsp;%</td><td>+9,0</td><td>AA</td></tr>
+          <tr><td>FrontierPhysics</td><td>Recherche en physique</td><td><strong>17,2&nbsp;%</strong></td><td>13,4&nbsp;%</td><td>+3,8</td><td>AA</td></tr>
+          <tr><td>GDP.pdf v1.1</td><td>Documents professionnels</td><td><strong>40,2&nbsp;%</strong></td><td>34,8&nbsp;%</td><td>+5,4</td><td>AA</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Livrables de bureau</td><td>1496</td><td><strong>1626</strong></td><td><strong>−130</strong></td><td>AA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Moins de réflexion, de meilleurs résultats sur 7 tests sur 8, pour <strong>63&nbsp;% de moins par tâche</strong>
+      (0,74&nbsp;$ contre 1,98&nbsp;$). L'exception est AA-Briefcase, qui note des livrables de bureau&nbsp;: Sonnet 5.6
+      y perd 130 points Elo dans cette bascule. Si Sonnet rédige vos rapports, réglez vous-même
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code> sur
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Coût par tâche et tokens consommés par niveau d'effort</h2>
+
+    <p>
+      La dernière colonne est notre calcul à partir des données d'Artificial Analysis (temps par tâche multiplié par
+      vitesse de sortie), arrondi au millier.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Modèle (effort)</th>
+            <th>Coût par tâche</th>
+            <th>Intelligence Index v5.1</th>
+            <th>Temps par tâche</th>
+            <th>Tokens de sortie par tâche</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sonnet 5.6 (low)</td><td>0,56&nbsp;$</td><td>46</td><td>2,7&nbsp;min</td><td>≈ 25K</td></tr>
+          <tr><td>Sonnet 5.5 (low)</td><td>0,63&nbsp;$</td><td>23</td><td>3,4&nbsp;min</td><td>≈ 27K</td></tr>
+          <tr><td>Sonnet 5.6 (medium)</td><td>0,74&nbsp;$</td><td>49</td><td>3,5&nbsp;min</td><td>≈ 33K</td></tr>
+          <tr><td>Sonnet 5.5 (medium)</td><td>0,94&nbsp;$</td><td>28</td><td>4,7&nbsp;min</td><td>≈ 39K</td></tr>
+          <tr><td>Sonnet 5.6 (high)</td><td>1,42&nbsp;$</td><td>54</td><td>5,9&nbsp;min</td><td>≈ 56K</td></tr>
+          <tr><td>Sonnet 5.5 (high)</td><td>1,98&nbsp;$</td><td>38</td><td>8,8&nbsp;min</td><td>≈ 73K</td></tr>
+          <tr><td>Sonnet 5.6 (xhigh)</td><td>2,83&nbsp;$</td><td>57</td><td>10,3&nbsp;min</td><td>≈ 99K</td></tr>
+          <tr><td>Sonnet 5.5 (xhigh)</td><td>4,96&nbsp;$</td><td>46</td><td>18,4&nbsp;min</td><td>≈ 152K</td></tr>
+          <tr><td>Sonnet 5.6 (max)</td><td>7,89&nbsp;$</td><td>59</td><td>21,8&nbsp;min</td><td>≈ 221K</td></tr>
+          <tr><td>Sonnet 5.5 (max)</td><td>12,25&nbsp;$</td><td>52</td><td>38,0&nbsp;min</td><td>≈ 349K</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Chaque niveau est moins cher, plus rapide et meilleur que le même niveau sur Sonnet 5.5. Par paires
+      équivalentes&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Si vous utilisiez…</th>
+            <th>Passez à…</th>
+            <th>Coût par tâche</th>
+            <th>Index</th>
+            <th>Temps par tâche</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>0,94&nbsp;$ → 0,56&nbsp;$ (<strong>−40&nbsp;%</strong>)</td><td>28 → 46</td><td>4,7&nbsp;min → 2,7&nbsp;min (−43&nbsp;%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>1,98&nbsp;$ → 0,56&nbsp;$ (<strong>−72&nbsp;%</strong>)</td><td>38 → 46</td><td>8,8&nbsp;min → 2,7&nbsp;min (−69&nbsp;%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>1,98&nbsp;$ → 0,74&nbsp;$ (<strong>−63&nbsp;%</strong>)</td><td>38 → 49</td><td>8,8&nbsp;min → 3,5&nbsp;min (−60&nbsp;%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>4,96&nbsp;$ → 0,74&nbsp;$ (<strong>−85&nbsp;%</strong>)</td><td>46 → 49</td><td>18,4&nbsp;min → 3,5&nbsp;min (−81&nbsp;%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>12,25&nbsp;$ → 1,42&nbsp;$ (<strong>−88&nbsp;%</strong>)</td><td>52 → 54</td><td>38,0&nbsp;min → 5,9&nbsp;min (−84&nbsp;%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="exo mt-4">Pourquoi votre facture Claude Code peut quand même monter</h3>
+
+    <p>
+      Ces moyennes cachent un détail. Anthropic indique que Sonnet 5.6 coûte environ 10&nbsp;% de plus que Sonnet 5.5
+      aux réglages par défaut dans Claude Code, parce qu'il charge plus d'outils dans son contexte. Le benchmark de code
+      montre la même chose en effort low et medium&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Effort</th>
+            <th>Score Sonnet 5.5</th>
+            <th>Coût Sonnet 5.5</th>
+            <th>Score Sonnet 5.6</th>
+            <th>Coût Sonnet 5.6</th>
+            <th>Évolution du coût</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>9,7&nbsp;%</td><td>0,28&nbsp;$</td><td><strong>42,1&nbsp;%</strong></td><td>0,48&nbsp;$</td><td>+71&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>15,0&nbsp;%</td><td>0,37&nbsp;$</td><td><strong>46,6&nbsp;%</strong></td><td>0,59&nbsp;$</td><td>+59&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>22,9&nbsp;%</td><td>0,78&nbsp;$</td><td><strong>49,5&nbsp;%</strong></td><td>0,96&nbsp;$</td><td>+23&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td>36,5&nbsp;%</td><td>2,31&nbsp;$</td><td><strong>52,1&nbsp;%</strong></td><td>1,61&nbsp;$</td><td>−30&nbsp;%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>42,2&nbsp;%</td><td>14,51&nbsp;$</td><td><strong>52,0&nbsp;%</strong></td><td>3,79&nbsp;$</td><td>−74&nbsp;%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      En <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, une
+      exécution FrontierCode coûte 59&nbsp;% de plus. Elle réussit aussi trois fois plus souvent. <strong>Bito</strong>
+      a observé le même phénomène dans Claude Code&nbsp;: les sessions courtes coûtent 48&nbsp;% de plus (1,89&nbsp;$
+      contre 1,28&nbsp;$), mais la mission moyenne coûte 45&nbsp;% de moins (5,35&nbsp;$ contre 9,78&nbsp;$), avec un
+      score qui passe de 72,1&nbsp;% à 84,8&nbsp;%.
+    </p>
+
+    <p>
+      La facture monte donc sur les petites tâches que Sonnet 5.5 gérait déjà, et baisse sur les plus longues, où il
+      peinait. Si vous faites surtout du petit travail, utilisez Sonnet 5.6 en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>&nbsp;: 42,1&nbsp;%
+      sur FrontierCode pour 0,48&nbsp;$, soit à peu près le score que Sonnet 5.5 atteignait en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> pour 14,51&nbsp;$.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 ou Opus 5.6&nbsp;: quand payer pour Opus</h2>
+
+    <figure class="mt-5 d-flex fx-col fit-content mx-0">
+      <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+        title="Sonnet 5.6 vs Opus 5.6 vs Opus 5.5 : intelligence et coût par tâche"
+        src='https://useaxentix.com//img/blog/llm/sonnet-5-6-vs-sonnet-5-5/sonnet-5-6-vs-opus-5-6-vs-opus-5-5-fr.webp'
+        alt="Graphique de l'Intelligence Index v5.1 d'Artificial Analysis en fonction du coût par tâche pour Claude Sonnet 5.6, Claude Opus 5.6 et Claude Opus 5.5 aux cinq niveaux d'effort" />
+
+      <figcaption class="text-center text-grey mb-5 mt-2">À partir d'environ 1,40&nbsp;$ par tâche, Opus 5.6 est au-dessus de Sonnet 5.6 à tous les prix</figcaption>
+    </figure>
+
+    <p>
+      Opus 5.6 coûte deux fois plus cher au token&nbsp;: on est tenté de pousser d'abord Sonnet en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> ou en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>. Les chiffres
+      disent l'inverse&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Budget par tâche</th>
+            <th>Sonnet 5.6</th>
+            <th>Opus 5.6</th>
+            <th>Meilleur choix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Moins de 1&nbsp;$</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>: 0,74&nbsp;$, indice 49, 3,5&nbsp;min</td><td>Aucun réglage à ce prix</td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td></tr>
+          <tr><td>Environ 1,40&nbsp;$</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>: 1,42&nbsp;$, indice 54, 5,9&nbsp;min</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>: 1,44&nbsp;$, indice 59, 4,2&nbsp;min</td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td></tr>
+          <tr><td>Jusqu'à 3&nbsp;$</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>: 2,83&nbsp;$, indice 57, 10,3&nbsp;min</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>: 2,20&nbsp;$, indice 61, 5,7&nbsp;min</td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td></tr>
+          <tr><td>Jusqu'à 8&nbsp;$</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>: 7,89&nbsp;$, indice 59, 21,8&nbsp;min</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>: 3,48&nbsp;$, indice 62, 8,8&nbsp;min</td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      À 1,42&nbsp;$, Sonnet 5.6
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> obtient 54 en 5,9
+      minutes. Pour deux centimes de plus, Opus 5.6
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> obtient 59 en 4,2
+      minutes. Sonnet en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>
+      atteint ce même 59 pour 7,89&nbsp;$. Notre règle&nbsp;: <strong>quand Sonnet 5.6 en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> ne suffit pas,
+      changez de modèle, pas d'effort</strong>.
+    </p>
+
+    <p>
+      Ce sont des moyennes, à vérifier sur vos propres tâches. Pour tout le détail côté Opus, voir
+      <a href="/fr/blog/llm/opus-5-6-vs-opus-5-5/" class="text-blue text-underline">Opus 5.6 vs Opus 5.5</a>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 ou Opus 5.5&nbsp;?</h2>
+
+    <p>
+      C'est la comparaison que beaucoup d'équipes devraient faire, puisqu'Opus 5.5 était, jusqu'à cette semaine, le
+      point de départ conseillé par Anthropic. La system card d'Anthropic le dit sans détour&nbsp;: "Sonnet 5.6 is
+      similar to Opus 5.5 in overall capability." Les données indépendantes vont dans le même sens&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>En <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>
+        des deux côtés&nbsp;:</strong> Sonnet 5.6 obtient 49 pour 0,74&nbsp;$. Opus 5.5 obtient 45 pour
+        2,91&nbsp;$.</li>
+      <li><strong>Pour un score de 54&nbsp;:</strong> Sonnet 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> coûte
+        1,42&nbsp;$. Opus 5.5
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> coûte
+        7,40&nbsp;$.</li>
+      <li><strong>Meilleur score&nbsp;:</strong> Sonnet 5.6 monte à 59, Opus 5.5 s'arrête à 55.</li>
+      <li><strong>Là où Opus 5.5 garde l'avantage&nbsp;:</strong> les tâches de bureau (GDPval-AA, 1866 contre 1804),
+        les actions cliniques, et Terminal-Bench 4.1 pour environ un point.</li>
+    </ul>
+
+    <p>
+      Si vous gardiez Opus 5.5 pour coder au quotidien, passer à Sonnet 5.6 divise le prix au token par deux sans rien
+      perdre sur le score composite.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Là où Sonnet 5.6 fait moins bien que Sonnet 5.5</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Les livrables de bureau.</strong> AA-Briefcase perd 73 points Elo en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, GDPval-AA en
+        perd 34 et GDP.pdf recule de 5 points.</li>
+      <li><strong>Les actions cliniques.</strong> PhysicianBench perd 9,6 points. Selon Anthropic, les modèles 5.6
+        recommandent plus souvent une prescription au lieu de la passer.</li>
+      <li><strong>Le bruit en revue de code.</strong> Dans le test de CodeRabbit en
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>, Sonnet 5.6
+        repère 70,3&nbsp;% des problèmes connus contre 55,1&nbsp;%, mais seuls 38,4&nbsp;% de ses commentaires sont
+        justes, contre 54,9&nbsp;%.</li>
+      <li><strong>Plus de requêtes bloquées.</strong> Les garde-fous sur la biologie et la cryptographie sont nouveaux
+        ou plus stricts sur Sonnet. Les requêtes bloquées partent vers Sonnet 5.5 si vous activez le modèle de
+        secours.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Ce qui casse en passant de Sonnet 5.5 à Sonnet 5.6</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>La réflexion ne se désactive plus.</strong>
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">thinking: {"type":
+        "between_tools"}</code> renvoie une erreur 400. Supprimez-le et réglez
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code> sur
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>.</li>
+      <li><strong>Augmentez
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max_tokens</code>.</strong>
+        La réflexion compte maintenant dedans, et une réponse peut commencer par un bloc de réflexion. Lisez les blocs
+        selon leur type, pas selon leur position.</li>
+      <li><strong>L'effort par défaut est
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>.</strong>
+        Fixez <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>
+        explicitement si vous comptiez sur l'ancienne valeur.</li>
+      <li><strong>Un historique modifié</strong> renvoie une erreur 400 par défaut si vous changez
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">system</code>,
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">tools</code> ou d'anciens
+        messages tout en renvoyant les blocs de réflexion.</li>
+      <li><strong>Les sorties structurées</strong> peuvent se terminer par
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">schema_enforcement_failed</code>,
+        et les mots-clés non standard comme
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">nullable</code> sont
+        refusés.</li>
+      <li><strong>Outil advisor.</strong> Sonnet 5.5 n'est plus accepté comme advisor.</li>
+      <li><strong>Les noms de serveurs MCP</strong> contenant deux-points renvoient une erreur 400, et l'en-tête de
+        sortie batch à 300K n'a plus d'effet.</li>
+      <li><strong>Le pilotage d'ordinateur sur Amazon Bedrock</strong> exige
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">computer_toolset_20260801</code>.</li>
+    </ul>
+
+    <p>
+      Si vous utilisiez Sonnet 5.5 sans réflexion pour la latence, voici l'équivalent le plus proche&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+const response = await client.messages.create({
+  model: "claude-sonnet-5-6",
+  max_tokens: 8000, // la réflexion compte dans cette limite
+  output_config: { effort: "low" },
+  messages: [{ role: "user", content: "Extrais le numéro de facture et le total." }],
+});
+
+const text = response.content
+  .filter((block) =&gt; block.type === "text")
+  .map((block) =&gt; block.text)
+  .join("");</code></pre>
+    </div>
+
+    <p>
+      Sonnet 5.6 sait aussi lire les blocs de réflexion d'Opus 5.5 et d'Opus 5, et Opus 5.6 lit ceux de Sonnet 5.6.
+      Commencer une tâche sur Sonnet puis monter vers Opus 5.6 conserve le raisonnement. L'inverse le fait perdre.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Quelle configuration choisir&nbsp;?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Votre situation</th>
+            <th>Commencez par</th>
+            <th>Pourquoi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Corrections de bugs, petites fonctionnalités, tests</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>46,6&nbsp;% sur FrontierCode pour 0,59&nbsp;$, proche d'Opus 5.5 en max</td></tr>
+          <tr><td>Extraction, contrôle de mails et de tableurs</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>0,56&nbsp;$ par tâche. Un testeur d'Anthropic l'a vu trouver 94&nbsp;% des erreurs glissées dans 540 pages (effort non précisé)</td></tr>
+          <tr><td>Automatisation métier</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>AutomationBench-AA à 74,1&nbsp;%, contre 49,6&nbsp;% avant</td></tr>
+          <tr><td>Sous-agents pilotés par Opus 5.6</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>Le réglage le moins cher, au niveau de Sonnet 5.5 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td></tr>
+          <tr><td>Débogage long, migrations, architecture</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Meilleur score que Sonnet en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> pour le même prix</td></tr>
+          <tr><td>Présentations, rapports, documents clients</td><td>Tester d'abord Sonnet 5.6 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>Les scores de bureau ont baissé, surtout en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td></tr>
+          <tr><td>Classification à très gros volume</td><td>Haiku 5.5</td><td>0,10&nbsp;$ / 0,50&nbsp;$ par million de tokens pour les prompts courts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">FAQ</h2>
+
+    <h3 class="exo mt-4">Sonnet 5.6 est-il meilleur que Sonnet 5.5&nbsp;?</h3>
+
+    <p>
+      Oui pour le code, l'automatisation, la vision et les questions factuelles. Il gagne 18 benchmarks sur 24 et
+      obtient 59 contre 52 sur l'Intelligence Index en effort max. Sonnet 5.5 reste devant sur les livrables de bureau
+      et les actions cliniques.
+    </p>
+
+    <h3 class="exo mt-4">Sonnet 5.6 est-il plus cher que Sonnet 5.5&nbsp;?</h3>
+
+    <p>
+      Le prix au token est identique. Par tâche, Artificial Analysis le mesure 11&nbsp;% à 43&nbsp;% moins cher à effort
+      égal. Sur de petites tâches de code, il peut coûter plus, parce qu'il charge plus d'outils et vérifie davantage.
+    </p>
+
+    <h3 class="exo mt-4">Sonnet 5.6 vaut-il Opus 5.5&nbsp;?</h3>
+
+    <p>
+      À peu près, pour un prix au token deux fois plus bas. Sonnet 5.6 mène sur l'Intelligence Index (59 contre 55).
+      Opus 5.5 est devant sur les tâches de bureau, et légèrement devant dans le terminal.
+    </p>
+
+    <h3 class="exo mt-4">Faut-il utiliser Sonnet 5.6 ou Opus 5.6&nbsp;?</h3>
+
+    <p>
+      Sonnet 5.6 en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> ou
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> pour du travail
+      bien défini et à gros volume. Opus 5.6 dès que vous auriez besoin de Sonnet en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>&nbsp;: en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>, il fait 5 points
+      de mieux pour à peu près le même coût par tâche.
+    </p>
+
+    <h3 class="exo mt-4">Sonnet 5.6 est-il gratuit&nbsp;?</h3>
+
+    <p>
+      Oui dans les applications Claude, où c'est le modèle par défaut de l'offre gratuite. L'API est facturée 2&nbsp;$
+      par million de tokens en entrée et 10&nbsp;$ en sortie.
+    </p>
+
+    <h3 class="exo mt-4">Quel niveau d'effort choisir avec Sonnet 5.6&nbsp;?</h3>
+
+    <p>
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> pour
+      l'essentiel, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> pour
+      les tâches simples et répétées. Prenez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> pour des documents
+      destinés à être lus, et passez à Opus 5.6 plutôt que de monter en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> ou en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">En résumé</h2>
+
+    <p>
+      Sonnet 5.6 est proche d'Opus 5.5 pour un prix au token deux fois plus bas, et il bat Sonnet 5.5 à tous les niveaux
+      d'effort sur le coût, la vitesse et l'indice. Fixez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code> vous-même,
+      puisque la valeur par défaut a changé. Gardez-le en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> ou
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> et confiez le
+      plus difficile à Opus 5.6. Si votre produit génère des rapports ou des présentations, comparez les deux versions
+      sur vos propres fichiers avant de migrer. Pour une vue plus large, voir notre comparatif
+      <a href="/fr/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" class="text-blue text-underline">Opus 5.6, Fable
+      5.2 et GPT-6.3 Astra</a>.
+    </p>
+
+    <p>
+      Sources, consultées le 22 décembre 2026&nbsp;:
+      <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">annonce
+      d'Anthropic</a>,
+      <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">system
+      card</a>,
+      <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">nouveautés
+      de Sonnet 5.6</a>,
+      <a href="https://artificialanalysis.ai/leaderboards/models" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Artificial
+      Analysis</a>,
+      <a href="https://bito.ai/blog/claude-opus-5-6-sonnet-5-6-vs-opus-5-5-sonnet-5-5/" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Bito</a>,
+      <a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">CodeRabbit</a>.
+    </p>
+  </article>
+</div>
+
+
+  <div class="col-md2 d-flex fx-col h100 hide-sm-down">
+    
+
+    <div class="categories p-3 mt-5 rounded-2 bd-3 bd-solid bd-dark-3 shadow-1 fit-content-height mb-3">
+      <h2 class="exo font-s3 font-w400 mt-0">Catégories</h2>
+
+      <div class="d-flex fx-wrap">
+        <a class="d-flex text-grey" href='/fr/blog/'>
+          Tous les articles
+        </a>
+
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/android/">
+          Android (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/angular/">
+          Angular (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/axentix/">
+          Axentix (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/axios/">
+          Axios (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/css/">
+          CSS (3)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/cursor/">
+          Cursor (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/http/">
+          Http (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/javascript/">
+          JavaScript (16)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/llm/">
+          LLM (6)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/nativewind/">
+          NativeWind (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/network/">
+          Network (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/shacdn/">
+          Shacdn (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/tamagui/">
+          Tamagui (5)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/vue/">
+          Vue (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/fr/blog/websockets/">
+          WebSockets (1)
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="background-light my-5 py-5">
+  <h2 class="text-center font-s7 mx-2">
+    Commencez à créer avec Axentix
+  </h2>
+
+  <p class="text-center font-s3 mx-2">
+    Prêt à créer des sites web exceptionnels ? Commencez avec le framework Axentix dès aujourd&#39;hui.
+  </p>
+
+  <a href="/docs/getting-started/"
+    class="d-block btn btn-large orange-gradient text-white mx-auto rounded-4 d-flex vcenter font-w600">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" class="mr-2 hide-md" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2l3.09 6.26L22 9.27l-5 4.87l1.18 6.88L12 17.77l-6.18 3.25L7 14.14L2 9.27l6.91-1.01L12 2z" />
+    </svg>
+    Commencer
+  </a>
+</section>
+
+<section class="container">
+  
+  
+  
+  
+  
+  <h2 class="h3">Articles similaires</h2>
+
+  <div class="grix sm2 md3 gutter-xs7 vstretch related-posts">
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/fr/blog/javascript/get-current-array-index-in-javascript-foreach/" aria-label="Obtenir l&#39;indice actuel du tableau dans JavaScript forEach() : guide complet article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/javascript/get-current-array-index-in-javascript-foreach/js-foreach-index.webp" loading="lazy"
+      alt="Obtenir l&#39;indice actuel du tableau dans JavaScript forEach() : guide complet recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/fr/blog/javascript/get-current-array-index-in-javascript-foreach/">
+        Obtenir l&#39;indice actuel du tableau dans JavaScript forEach() : guide complet
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        13 Oct 2025
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/fr/blog/javascript/">Java script
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Apprenez à obtenir l&rsquo;indice actuel du tableau dans la méthode JavaScript forEach(). Guide complet avec exemples, comparaisons de performance et bonnes pratiques pour les opérations basées sur l&rsquo;index.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/javascript/get-current-array-index-in-javascript-foreach/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/fr/blog/javascript/fix-replaceall-is-not-a-function-javascript-error/" aria-label="Corriger l’erreur JavaScript &#34;replaceAll is not a function&#34; : guide complet article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/javascript/fix-replaceall-is-not-a-function-javascript-error/replaceall-is-not-a-function-error.webp" loading="lazy"
+      alt="Corriger l’erreur JavaScript &#34;replaceAll is not a function&#34; : guide complet recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/fr/blog/javascript/fix-replaceall-is-not-a-function-javascript-error/">
+        Corriger l’erreur JavaScript &#34;replaceAll is not a function&#34; : guide complet
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        04 Oct 2025
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/fr/blog/javascript/">Java script
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Apprenez à corriger l’erreur JavaScript « replaceAll is not a function ». Guide complet couvrant la compatibilité des navigateurs, les solutions alternatives et les bonnes pratiques.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/javascript/fix-replaceall-is-not-a-function-javascript-error/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/fr/blog/tamagui/tamagui-gluestack-ui-kitten-what-react-native-devs-say/" aria-label="Tamagui vs Gluestack UI : lequel choisir ? article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/tamagui/what-is-tamagui-and-how-to-use-it/banner.png" loading="lazy"
+      alt="Tamagui vs Gluestack UI : lequel choisir ? recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/fr/blog/tamagui/tamagui-gluestack-ui-kitten-what-react-native-devs-say/">
+        Tamagui vs Gluestack UI : lequel choisir ?
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        30 Mar 2026
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/fr/blog/tamagui/">Tamagui
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Tamagui et Gluestack UI sont les deux bibliothèques UI React Native les plus discutées en ce moment. Voici en quoi elles diffèrent et ce qu&rsquo;il faut peser avant d&rsquo;en choisir une.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/tamagui/tamagui-gluestack-ui-kitten-what-react-native-devs-say/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+  </div>
+  
+</section>
+
+<div data-ea-publisher="useaxentix-com" data-ea-type="text" data-ea-style="fixedfooter" id="ads-blog-text"></div>
+
+    </main><footer class="footer fx-center fx-col text-center mt-5 mb-3">
+  <div class="d-flex mb-3">
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://github.com/axentix/axentix"
+      target="_blank"
+      rel="noopener"
+      aria-label="Github"
+    >
+      <span class="iconify-inline" data-icon="mdi:github"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://twitter.com/UseAxentix"
+      target="_blank"
+      rel="noopener"
+      aria-label="Twitter"
+    >
+      <span class="iconify-inline" data-icon="mdi:twitter"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://discord.useaxentix.com/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Discord"
+    >
+      <span class="iconify-inline" data-icon="mdi:discord"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1"
+      href="https://www.linkedin.com/company/axentix/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Linkedin"
+    >
+      <span class="iconify-inline" data-icon="mdi:linkedin"></span>
+    </a>
+  </div>
+
+  <p class="m-0 mb-3">
+    <a href="/fr/tools/speedtest-internet-health-test/" class="text-underline text-grey">Test de débit Internet</a>
+  </p>
+
+  <p class="m-0">
+    Framework Axentix - Créé avec ♥ par Axel SIMONET et Vincent LEVEQUE<br>
+    Créateurs d'<a href="https://axenthost.com/" class="text-underline">AxentHost</a> chez <a href="https://axentsoftware.com/" class="text-underline">AxentSoftware</a>
+  </p>
+</footer>
+
+    
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@2.1.2/dist/iconify.min.js"
+        integrity="sha256-yjIu0AqCpNVrJGG7vGaQ3Vh31hkcPFqOl+gdQQ8jrdg=" crossorigin="anonymous"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="/axentix/axentix.min.6cd648faa67284e23f7a653026ae00bff76a5b3084ee8fdddee4bd43cd9c5a55.js"></script>
+    <script src="/js/prism.32401309884c0530c9aa9096b445eccdbe489242c7c5061ce5b3c51f9a500460.js"></script>
+    <script src="/js/common.min.fb1e9577493c265bfdb4174aa4cb84cb9afa37d16ab82f37f14321e4b8f3b76c.js"></script>
+
+    
+    
+    <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MBCE9VSGDN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-MBCE9VSGDN');
+    </script>
+    
+</body>
+
+</html>

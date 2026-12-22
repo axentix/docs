@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    
+    
+    <title>Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra: Benchmarks &amp; Cost</title>
+    <meta name="description" content="Claude Opus 5.6, Fable 5.2, GPT-6.3 Astra and Sonnet 5.6 compared on 23 benchmark rows, cost per task at every effort level, hallucinations and use cases." />
+    <meta property="og:description" content="Claude Opus 5.6, Fable 5.2, GPT-6.3 Astra and Sonnet 5.6 compared on 23 benchmark rows, cost per task at every effort level, hallucinations and use cases." />
+    <meta property="og:title" content="Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra: Benchmarks &amp; Cost" />
+    <link rel="alternate" hreflang="en" href="https://useaxentix.com/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" />
+    <link rel="alternate" hreflang="x-default" href="https://useaxentix.com/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" />
+    <link rel="alternate" hreflang="fr" href="https://useaxentix.com/fr/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" />
+
+
+    <!-- f7909df766e4c1194f88a6264e4d2f47 --><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="author" content="Axentix Team" />
+<meta name="copyright" content="axentix team" />
+
+<meta property="og:type" content="article" />
+
+<meta property="og:url" content="https://useaxentix.com/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" />
+<link rel="canonical" href="https://useaxentix.com/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" />
+
+
+
+
+<meta property="og:image" content="https://useaxentix.com/img/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra.webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://useaxentix.com/apple-touch-icon.png?v=2" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://useaxentix.com/favicon-32x32.png?v=2" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://useaxentix.com/favicon-16x16.png?v=2" />
+
+<link rel="mask-icon" href="https://useaxentix.com/safari-pinned-tab.svg?v=2" color="#2196f3" />
+<meta name="msapplication-TileColor" content="#2d89ef" />
+<meta name="theme-color" content="#1e1f33" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet" />
+<meta name="linkavista" content="link-2195-5022"> 
+    
+    
+    
+    
+
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/neu-axentix@1.6.1/dist/css/neu-axentix.min.css">
+    <link rel="stylesheet" href="/axentix/axentix.min.c534d79b468fead82242280f6f395c89e2e3ffd6fc077c006fe9d180079709ef.css" />
+    <link rel="stylesheet" href="/blog.min.5d044974b1e4523b0bed85500d732df56b8573c3ad8b8f853056c7669438cf00.css" />
+</head>
+
+<body class="layout relative-pos"><header>
+  <div class="navbar-fixed">
+    <nav class="navbar lh-normal" id="main-navbar">
+      <button
+        data-target="main-sidenav"
+        class="btn hide-md-up font-s5"
+        aria-label="Menu button"
+      >
+        <span class="iconify-inline" data-icon="mdi:menu"></span> 
+      </button>
+
+      <a href="https://useaxentix.com/" class="navbar-brand font-w600 z-index-2 d-flex lh-normal mr-2">
+        <img src="https://useaxentix.com//img/axentix.svg" alt="Axentix logo" class="navbar-logo mr-1" />
+        <span class="brand-name">Axentix</span>
+      </a>
+
+      <div class="navbar-menu hide-sm-down navbar-centered">
+        <a class="navbar-link font-w600" href="https://useaxentix.com/">Home</a>
+
+        <a class="navbar-link font-w600" href="/docs/getting-started/">Documentation</a>
+
+        <a class="navbar-link font-w600" href="/blog/">Blog</a>
+
+        <a class="navbar-link font-w600" href="https://neu.useaxentix.com/" target="_blank" rel="noopener">
+          Neumorphism
+        </a>
+      </div>
+      <div class="navbar-menu ml-auto font-s5">
+        <a class="navbar-link font-w600 px-1 hide-xs" href="https://github.com/axentix/axentix" target="_blank" rel="noopener" aria-label="Github">
+          <span class="iconify-inline" data-icon="mdi:github"></span>
+        </a>
+
+        <a
+          class="navbar-link px-1 hide-xs"
+          aria-label="Twitter"
+          href="https://twitter.com/UseAxentix"
+          target="_blank"
+          rel="noopener"
+          >
+          <span class="iconify-inline" data-icon="mdi:twitter"></span> 
+        </a>
+
+        <a class="navbar-link font-w600 px-1 hide-xs" href="https://discord.useaxentix.com/" target="_blank" rel="noopener" aria-label="Discord">
+          <span class="iconify-inline" data-icon="mdi:discord"></span>
+        </a><div class="dropdown my-auto" id="language-dropdown" data-ax="dropdown">
+  <button type="button" aria-label="Language"
+    class="btn d-flex vcenter rounded-1 navbar-link font-w600 px-1" data-target="language-dropdown">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+        <path d="M2 12h20" />
+      </g>
+    </svg>
+    &nbsp;EN
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48" class="ml-1">
+      <path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="4" d="M36 19L24 31L12 19z" />
+    </svg>
+  </button>
+
+  <div class="dropdown-content dropdown-right font-s2 rounded-2 light-shadow-1 mt-4 airforce dark-5"><a class="dropdown-item d-flex vcenter" href="https://useaxentix.com/fr/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 36 36" class="icon mr-1">
+        <path fill="#ed2939" d="M36 27a4 4 0 0 1-4 4h-8V5h8a4 4 0 0 1 4 4z" />
+        <path fill="#002495" d="M4 5a4 4 0 0 0-4 4v18a4 4 0 0 0 4 4h8V5z" />
+        <path fill="#eee" d="M12 5h12v26H12z" />
+      </svg>
+      Français
+    </a></div>
+</div>
+<div class="dropdown site-dropdown" id="toggle-dropdown" data-ax="dropdown">
+          <span class="navbar-link font-w600 px-1 ml-2" data-target="toggle-dropdown" aria-label="Toggle dark mode">
+            <span class="iconify-inline" data-icon="ic:round-wb-sunny"></span>
+            <span class="iconify-inline" data-icon="fa-regular:moon"></span>
+          </span>
+
+          <div class="dropdown-content dropdown-right font-s2 rounded-2 light-shadow-1 mt-4">
+            <span class="dropdown-item cursor-pointer" id="toggle-light"><span class="iconify-inline mr-1" data-icon="ic:round-wb-sunny"></span> Light</span>
+            <span class="dropdown-item cursor-pointer" id="toggle-dark"><span class="iconify-inline mr-1" data-icon="fa-regular:moon"></span> Dark</span>
+            <span class="dropdown-item cursor-pointer" id="toggle-system"><span class="iconify-inline mr-1" data-icon="mdi:cog"></span> System</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div id="main-sidenav" class="sidenav light-shadow-2"><div class="sidenav-header">
+  <button data-target="main-sidenav" aria-label="Close sidenav" class="btn btn-circle btn-small hide-md-up sidenav-cross"><span class="iconify-inline font-s4" data-icon="mdi:close"></span></button>
+  <img class="docs-logo sidenav-logo hide-md-up" src="https://useaxentix.com//img/axentix.svg" alt="Axentix Logo" />
+
+  
+  <div class="dropdown site-dropdown" id="selector-dropdown" data-ax="dropdown" >
+    <div data-target="selector-dropdown" class="d-flex py-2 px-5 mt-2 bd-1 bd-b-solid bd-grey bd-light-2 cursor-pointer">
+      2.4.x <span class="iconify-inline font-s3" data-icon="mdi:chevron-down"></span>
+    </div>
+
+    
+    
+    
+
+    
+    <div class="version-selector dropdown-content dropdown-constrain-width light-shadow-2">
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/' class="text-center dropdown-item py-3 font-w600">
+           Latest  2.4.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//2.3.xblog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/' class="text-center dropdown-item py-3 ">
+           2.3.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//2.2.xblog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/' class="text-center dropdown-item py-3 ">
+           2.2.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//1.3.xblog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/' class="text-center dropdown-item py-3 ">
+           1.3.x
+        </a>
+      
+    </div>
+  </div>
+</div>
+
+<div class="sidenav-content">
+  <div class="hide-md-up">
+    <a href="https://useaxentix.com/" class="sidenav-link">Home</a>
+    <a href="/docs/getting-started/" class="sidenav-link">Documentation</a>
+    <a href="/blog/" class="sidenav-link">Blog</a>
+    <div class="divider"></div>
+  </div>
+  
+  <a href="/docs/getting-started/" class="sidenav-link ">
+    Getting started
+  </a>
+  
+  <span class="sidenav-link" data-target="general-menu">General</span>
+  <div>
+    <div class="collapsible" id="general-menu">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/colors/">Colors</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/grix/">Grix</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/js-init/">JS Init</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/layouts/">Layouts</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    </div>
+  </div>
+  <span class="sidenav-link" data-target="components-menu">Components</span>
+  <div>
+    <div class="collapsible" id="components-menu">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/alerts/">Alerts</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/button-group/">Button group</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/buttons/">Buttons</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/cards/">Cards</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/caroulix/">Caroulix</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/collapsible/">Collapsible</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/dropdown/">Dropdown</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/fab/">FAB</a>
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/footer/">Footer</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/icons/">Icons</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/lightbox/">Lightbox</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/loading/">Loading</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/modal/">Modal</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/navbar/">Navbar</a>
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/pagination/">Pagination</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/scrollspy/">Scrollspy</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/sidenav/">Sidenav</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/skeleton/">Skeleton</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/table/">Table</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/tabs/">Tabs</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/tag/">Tag</a>
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/theme-switcher/">Theme switcher</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/toast/">Toast</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/tooltip/">Tooltip</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/waves/">Waves (ripple)</a>
+      
+    
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="forms-menu">Forms</span>
+  <div>
+    <div class="collapsible" id="forms-menu">
+      <a class="sidenav-link " href="/docs/forms/material/">Material forms</a>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/checkbox_radio/">Checkbox / Radio</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/file/">Form File</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/inputs/">Inputs</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/select/">Select</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/switches/">Switches</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/textarea/">Textarea</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/validation/">Validation</a>
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="trends-menu">Trends</span>
+  <div>
+    <div class="collapsible" id="trends-menu">
+      <a class="sidenav-link" target="_blank" rel="noopener" href="https://neu.useaxentix.com/">Neumorphism</a>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/trends/claymorphism/">Claymorphism</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/trends/glassmorphism/">Glassmorphism</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="utilities-menu">Utilities</span>
+  <div>
+    <div class="collapsible" id="utilities-menu">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/alignments/">Alignments</a>
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/borders/">Borders</a>
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/breakpoints/">Breakpoints</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/close/">Close</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/display/">Display</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/flexbox/">Flexbox</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/hover/">Hover</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/javascript/">JavaScript</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/others/">Others</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/rounded/">Rounded</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/shadows/">Shadows</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/spacing/">Spacing</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/transform/">Transform</a>
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/typography/">Typography</a>
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+    <a class="sidenav-link " href="https://useaxentix.com/docs/plugins/">Plugins</a>
+    
+  
+    
+  
+    
+    <a class="sidenav-link " href="https://useaxentix.com/docs/sass/">Sass</a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+  <a href="/docs/migration/" class="sidenav-link ">
+    Migrate from v1
+  </a>
+</div>
+
+<a id="discord-footer" href="https://discord.useaxentix.com/" target="_blank" rel="noopener" class="sidenav-footer text-center grey dark-5">
+  <span class="iconify-inline" data-icon="mdi:discord"></span> &nbsp;
+  Join us
+</a>
+</div>
+
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <linearGradient id="svg-gradient" x1=".5" y1="1" x2=".5">
+            <stop stop-color="#ff7600"></stop>
+            <stop offset="1" stop-color="#ffd526"></stop>
+        </linearGradient>
+    </svg>
+
+    <div class="overflow-hidden w100 bg-blur-wrapper absolute-pos">
+        <div class="bg-blur bg-blur-top-right orange rounded-full"></div>
+        <div class="bg-blur bg-blur-top-left blue rounded-full"></div>
+        <div class="bg-blur bg-blur-bottom-left orange rounded-full"></div>
+    </div>
+
+    <main>
+<div class="container blog-article mt-5">
+  <a class="btn d-flex rounded-2 bd-3 bd-solid bd-dark-3 capitalize"
+    href='/blog/llm/'>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="my-auto">
+      <g fill="none">
+        <path
+          d="M24 0v24H0V0zM12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.019-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+        <path fill="currentColor"
+          d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414z" />
+      </g>
+    </svg>&nbsp;
+    LLM Articles
+  </a>
+</div>
+
+<section id="article" class="container blog-article grix xs1 md7 gutter-md7 fit-content-height">
+  
+
+  
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra: Benchmarks, Cost per Task and Best Use Cases
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/blog/llm/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      LLM
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-22" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      22/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s2-5">
+    Three flagship models came out in six weeks: <strong>Claude Fable 5.2</strong> on November 9, <strong>GPT-6.3
+    Astra</strong> on December 11 and <strong>Claude Opus 5.6</strong> on December 21, along with the cheaper
+    <strong>Sonnet 5.6</strong>. Opus 5.6 now leads the Artificial Analysis Intelligence Index with 65, against 62 for
+    Fable 5.2 and 61 for Astra, and it costs half as much per token as either. At
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> it matches Fable's
+    best score <strong>for 11% of the cost per task</strong>. That doesn't make it the right pick everywhere. On the 15
+    independent results we collected, Opus 5.6 wins 6, Astra wins 5 and Fable wins 4. Below: both benchmark tables, all
+    20 effort levels sorted by cost, hallucination rates, and the model we would start with for each job.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra: intelligence vs cost per task"
+      src='https://useaxentix.com//img/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra.webp'
+      alt="Chart of Artificial Analysis Intelligence Index v5.1 against cost per task for Claude Opus 5.6, Claude Fable 5.2, GPT-6.3 Astra and Claude Sonnet 5.6 at every effort level" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">From $1.44 per task and up, Opus 5.6 is above every other model. Below that, Sonnet 5.6 and Astra have no Opus rival</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <h2 class="exo mt-5" itemprop="subtitle">Short Answer</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Opus 5.6 is the best default.</strong> It has the highest composite score, leads on coding and
+        automation in both vendor and independent tests, and makes things up half as often as the other two
+        flagships.</li>
+      <li><strong>GPT-6.3 Astra (Astra 6.3) is the one to test second.</strong> It wins on dense documents, science
+        and strict legal work, it is the only one that takes audio and video, and at
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> it is the
+        fastest good option.</li>
+      <li><strong>Fable 5.2 is hard to justify now.</strong> For every Fable setting, there is an Opus 5.6 setting
+        that scores at least as high for 8% to 39% of the cost. Keep it for expert questions and polished deliverables,
+        where it still leads.</li>
+      <li><strong>Sonnet 5.6 is the budget pick</strong>, with the best score you can get under $1 per task.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Specs and Pricing</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Release date</strong></td><td>December 21, 2026</td><td>November 9, 2026</td><td>December 11, 2026</td><td>December 21, 2026</td></tr>
+          <tr><td><strong>API model ID</strong></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-opus-5-6</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-fable-5-2</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">gpt-6.3-astra</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-sonnet-5-6</code></td></tr>
+          <tr><td><strong>Input / output per 1M tokens</strong></td><td>$4 / $20</td><td>$8 / $40</td><td>$8 / $40</td><td>$2 / $10</td></tr>
+          <tr><td><strong>Cached input per 1M tokens</strong></td><td>$0.20</td><td>$0.20</td><td>$0.40</td><td>$0.10</td></tr>
+          <tr><td><strong>Long prompts</strong></td><td>Same price up to 1M</td><td>Same price up to 1M</td><td>$16 / $60 above 272K tokens</td><td>Same price up to 1M</td></tr>
+          <tr><td><strong>Context window / max output</strong></td><td>1M / 128K</td><td>1M / 128K</td><td>1.05M / 128K</td><td>1M / 128K</td></tr>
+          <tr><td><strong>Input types</strong></td><td>Text, image</td><td>Text, image</td><td>Text, image, audio, plus video through a tool</td><td>Text, image</td></tr>
+          <tr><td><strong>Output speed (AA)</strong></td><td>123 to 130 tokens/s</td><td>107 to 110 tokens/s</td><td>52 to 55 tokens/s</td><td>153 to 169 tokens/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      All four accept about 1M tokens of context, but they don't charge for it the same way. More on that below.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Benchmarks: What Vendors Publish vs What Others Measure</h2>
+
+    <p>
+      We split the results into two tables, because they tell different stories.
+    </p>
+
+    <h3 class="exo mt-4">Scores from Anthropic's launch table</h3>
+
+    <p>
+      Anthropic published these on December 21. Scores for Astra come from OpenAI or from whoever runs the benchmark,
+      except RoboDojo Sim, which Anthropic ran itself.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>What it tests</th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FrontierCode 2.0</td><td>Agentic coding</td><td><strong>57.6%</strong></td><td>50.2%</td><td>44.1%</td><td>52.1%</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Shell and DevOps agents</td><td><strong>73.0%</strong></td><td>68.0%</td><td>67.3%</td><td>67.9%</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Agentic science</td><td><strong>79.3%</strong></td><td>74.6%</td><td>78.9%</td><td>74.9%</td></tr>
+          <tr><td>AutomationBench 1.5</td><td>Business workflows</td><td><strong>63.0%</strong></td><td>45.0%</td><td>45.0%</td><td>50.0%</td></tr>
+          <tr><td>Harvey LAB 2.0 (Elo)</td><td>Legal work</td><td><strong>2219</strong></td><td>2132</td><td>1996</td><td>2109</td></tr>
+          <tr><td>HealthBench Professional</td><td>Clinician conversations</td><td><strong>76.7%</strong></td><td>71.1%</td><td>72.0%</td><td>76.1%</td></tr>
+          <tr><td>BenchCAD 2.1 (tools)</td><td>CAD modeling</td><td><strong>91.4%</strong></td><td>83.5%</td><td>n/a</td><td>82.0%</td></tr>
+          <tr><td>RoboDojo Sim</td><td>Robotics</td><td><strong>82.2%</strong></td><td>64.9%</td><td>75.5%</td><td>59.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Opus 5.6 wins every row. Keep in mind that a vendor picks which rows go in its launch table. OpenAI's own table,
+      ten days earlier, had Astra ahead of Fable 5.2 on seven rows out of nine.
+    </p>
+
+    <h3 class="exo mt-4">Independent scores</h3>
+
+    <p>
+      These come from Artificial Analysis (AA) and Vals AI, which run the models themselves. AA scores are at each
+      model's highest effort level. Vals AI uses its own settings.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>What it tests</th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Intelligence Index v5.1 (AA)</td><td>Composite of 9 tests</td><td><strong>65</strong></td><td>62</td><td>61</td><td>59</td></tr>
+          <tr><td>Terminal-Bench 4.1 (AA)</td><td>Shell agents</td><td><strong>73.2%</strong></td><td>61.6%</td><td>66.2%</td><td>62.6%</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td>Agentic coding</td><td><strong>50.9%</strong></td><td>48.8%</td><td>48.4%</td><td>48.9%</td></tr>
+          <tr><td>AutomationBench-AA v1.5</td><td>Business workflows</td><td><strong>91.8%</strong></td><td>81.3%</td><td>82.4%</td><td>83.4%</td></tr>
+          <tr><td>ATLAS-Finance (AA)</td><td>Financial modeling</td><td><strong>30.7%</strong></td><td>24.7%</td><td>29.3%</td><td>28.7%</td></tr>
+          <tr><td>AA-Omniscience</td><td>Hallucination rate (lower is better)</td><td><strong>31.0%</strong></td><td>59.3%</td><td>64.0%</td><td>34.6%</td></tr>
+          <tr><td>AA-Omniscience</td><td>Correct factual answers</td><td>76.2%</td><td><strong>79.1%</strong></td><td>65.4%</td><td>71.6%</td></tr>
+          <tr><td>HLE-Diamond (AA)</td><td>Expert-level questions</td><td>75.9%</td><td><strong>80.2%</strong></td><td>73.9%</td><td>65.7%</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Knowledge-work deliverables</td><td>1757</td><td><strong>1778</strong></td><td>1748</td><td>1731</td></tr>
+          <tr><td>GDPval-AA v2.1 (Elo)</td><td>Office tasks, 44 occupations</td><td>1769</td><td><strong>1833</strong></td><td>n/a</td><td>1804</td></tr>
+          <tr><td>Terminal-Bench-Science (AA)</td><td>Agentic science</td><td>77.6%</td><td>73.3%</td><td><strong>82.9%</strong></td><td>70.5%</td></tr>
+          <tr><td>FrontierPhysics (AA)</td><td>Physics research</td><td>34.4%</td><td>32.9%</td><td><strong>35.2%</strong></td><td>26.0%</td></tr>
+          <tr><td>GDP.pdf v1.1 (AA)</td><td>Professional documents</td><td>42.0%</td><td>43.6%</td><td><strong>47.6%</strong></td><td>39.2%</td></tr>
+          <tr><td>Harvey LAB-AA v1.1</td><td>Legal work, hallucination-gated</td><td>6.7%</td><td>7.2%</td><td><strong>17.5%</strong></td><td>6.4%</td></tr>
+          <tr><td>Vals Index v2.3</td><td>Finance, coding, legal, tax</td><td>70.03%</td><td>70.35%</td><td><strong>71.74%</strong></td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>Opus 5.6 wins 6, Astra wins 5, Fable wins 4.</strong> What we take from it:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>Coding and automation go to Opus 5.6</strong> in both tables. This is the safest conclusion
+        here.</li>
+      <li><strong>Legal depends on the test.</strong> Opus 5.6 leads Harvey LAB 2.0 by 223 Elo over Astra. On
+        Artificial Analysis' version, which fails an answer as soon as it contains a hallucination, Astra scores 17.5%
+        and the Claude models score around 7%.</li>
+      <li><strong>Science is close.</strong> Astra leads the independent run of Terminal-Bench-Science by 5 points,
+        and Opus leads the published one by 0.4.</li>
+      <li><strong>Vals AI ranks them in reverse order</strong>, but 1.7 points separate the first from the third.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Cost per Task at Every Effort Level</h2>
+
+    <p>
+      Here are all 20 configurations measured by Artificial Analysis, from cheapest to most expensive:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Model (effort)</th>
+            <th>Cost per task</th>
+            <th>Intelligence Index v5.1</th>
+            <th>Time per task</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GPT-6.3 Astra (low)</td><td>$0.41</td><td>39</td><td>1.2&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (low)</td><td>$0.56</td><td>46</td><td>2.7&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (medium)</td><td>$0.74</td><td>49</td><td>3.5&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (medium)</td><td>$1.20</td><td>54</td><td>3.0&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (high)</td><td>$1.42</td><td>54</td><td>5.9&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (low)</td><td>$1.44</td><td>59</td><td>4.2&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (medium)</td><td>$1.62</td><td>59</td><td>4.6&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (high)</td><td>$2.20</td><td>61</td><td>5.7&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (high)</td><td>$2.39</td><td>58</td><td>5.2&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (xhigh)</td><td>$2.83</td><td>57</td><td>10.3&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (xhigh)</td><td>$3.37</td><td>59</td><td>7.6&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (xhigh)</td><td>$3.48</td><td>62</td><td>8.8&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (low)</td><td>$3.74</td><td>51</td><td>7.0&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (medium)</td><td>$4.61</td><td>54</td><td>8.6&nbsp;min</td></tr>
+          <tr><td>Sonnet 5.6 (max)</td><td>$7.89</td><td>59</td><td>21.8&nbsp;min</td></tr>
+          <tr><td>GPT-6.3 Astra (max)</td><td>$8.06</td><td>61</td><td>16.5&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (high)</td><td>$11.00</td><td>58</td><td>18.7&nbsp;min</td></tr>
+          <tr><td>Opus 5.6 (max)</td><td>$11.56</td><td>65</td><td>26.1&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (xhigh)</td><td>$18.26</td><td>59</td><td>30.2&nbsp;min</td></tr>
+          <tr><td>Fable 5.2 (max)</td><td>$32.63</td><td>62</td><td>51.3&nbsp;min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Price per token would tell you that Fable and Astra cost the same. Per task, at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, Fable costs four
+      times as much as Astra. Astra writes at less than half the speed of the Claude models, but it needs far fewer
+      tokens to finish, which is why it still ends up fast.
+    </p>
+
+    <p>
+      The best setting for each budget:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Budget per task</th>
+            <th>Best setting</th>
+            <th>Cost, index, time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Under $0.60</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>$0.56, 46, 2.7&nbsp;min</td></tr>
+          <tr><td>Under $1</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>$0.74, 49, 3.5&nbsp;min</td></tr>
+          <tr><td>About $1.20</td><td>GPT-6.3 Astra <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>$1.20, 54, 3.0&nbsp;min</td></tr>
+          <tr><td>$1.40 to $2</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> or <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>$1.44, 59, 4.2&nbsp;min (low)</td></tr>
+          <tr><td>$2 to $3</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>$2.20, 61, 5.7&nbsp;min</td></tr>
+          <tr><td>$3 to $10</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td>$3.48, 62, 8.8&nbsp;min</td></tr>
+          <tr><td>No limit</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>$11.56, 65, 26.1&nbsp;min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Fable 5.2 doesn't appear in that table. Six weeks ago, our
+      <a href="/blog/llm/fable-5-2-vs-opus-5-5/" class="text-blue text-underline">Fable 5.2 vs Opus 5.5 comparison</a>
+      found it was the better value above $3 per task. Opus 5.6 took that place.
+    </p>
+
+    <h3 class="exo mt-4">Long prompts: Astra has a price step</h3>
+
+    <p>
+      Above 272K input tokens, OpenAI bills the whole request at $16 per million input tokens and $60 per million output
+      tokens. The Claude models keep one price up to 1M tokens.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>One request: 500K tokens in, 5K out</th>
+            <th>Opus 5.6</th>
+            <th>Fable 5.2</th>
+            <th>GPT-6.3 Astra</th>
+            <th>Sonnet 5.6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cost without cache</strong></td><td>$2.10</td><td>$4.20</td><td>$8.30</td><td>$1.05</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      If you load entire codebases or data rooms into the prompt, this matters more than any benchmark on this page.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Which Model Hallucinates the Least?</h2>
+
+    <figure class="mt-5 d-flex fx-col fit-content mx-0">
+      <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+        title="Hallucination rate: Opus 5.6 vs Fable 5.2 vs GPT-6.3 Astra"
+        src='https://useaxentix.com//img/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/hallucination-rate-ai-models.webp'
+        alt="Bar chart of hallucination rates on AA-Omniscience v1.1: Gemini 4 Neon 14%, Opus 5.6 31%, Sonnet 5.6 35%, Sonnet 5.5 43%, Opus 5.5 50%, Fable 5.2 59%, GPT-6.3 Astra 64%" />
+
+      <figcaption class="text-center text-grey mb-5 mt-2">When a model doesn't know the answer, how often does it make one up? Lower is better</figcaption>
+    </figure>
+
+    <p>
+      This measures what happens when a model doesn't know. Astra invents an answer 64% of the time and Fable 59%,
+      against 31% for Opus 5.6. Google's Gemini 4 Neon beats all of them at 14%.
+    </p>
+
+    <p>
+      It is not the same as knowing more. Fable 5.2 gives the most correct answers (79.1% against 76.2% for Opus 5.6).
+      It is just less likely to tell you when it's guessing. For support bots, compliance or medical content, we would
+      take the model that admits it doesn't know.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Opus 5.6 vs Fable 5.2</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Same score, much lower bill.</strong> Both reach 62. Opus 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> gets there for
+        $3.48 in 8.8 minutes. Fable 5.2
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> needs $32.63 and
+        51.3 minutes.</li>
+      <li><strong>Coding:</strong> Opus 5.6 leads FrontierCode 57.6% to 50.2%. Even at
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> it scores
+        56.2%.</li>
+      <li><strong>Where Fable still leads:</strong> HLE-Diamond (+4.3 points), correct factual answers (+2.9), and
+        office deliverables (+64 Elo on GDPval-AA).</li>
+      <li><strong>API:</strong> both need 30-day data retention unless your organization is approved for zero data
+        retention, and both reject edited history. Moving from Fable to Opus 5.6 keeps the reasoning, because Opus 5.6
+        can read Fable 5.2 thinking blocks.</li>
+    </ul>
+
+    <p>
+      If you moved to Fable 5.2 in November for long agent runs, try Opus 5.6 at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> on the same tasks
+      before renewing anything.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Opus 5.6 vs GPT-6.3 Astra</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>At equal score, Opus is cheaper.</strong> Both reach 61: $2.20 for Opus 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>, $8.06 for Astra
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>.</li>
+      <li><strong>At <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>,
+        Astra is cheaper and faster</strong>, at $8.06 and 16.5 minutes against $11.56 and 26.1, for 4 points less.</li>
+      <li><strong>Below $1.40 per task</strong>, Astra
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> has no Opus
+        equivalent: $1.20, a score of 54 and 3.0 minutes per task.</li>
+      <li><strong>Features only Astra has:</strong> audio input, video understanding, and a persistent mode that lets
+        one request run for hours in Codex and the Responses API.</li>
+      <li><strong>Research limits:</strong> Opus 5.6 blocks or reroutes most cryptography research and work on LLM
+        pretraining. If that is your field, test your own prompts on both.</li>
+    </ul>
+
+    <p>
+      For how Opus 5.6 behaves day to day, including code review noise and the API changes, see
+      <a href="/blog/llm/opus-5-6-vs-opus-5-5/" class="text-blue text-underline">Opus 5.6 vs Opus 5.5</a>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Fable 5.2 vs GPT-6.3 Astra</h2>
+
+    <p>
+      The two were nearly tied before Opus 5.6 came out, and they still are: 62 against 61. The bill is not. At
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, Astra costs $8.06
+      per task and Fable $32.63. In the independent tests, Astra is better at science, documents and terminal work.
+      Fable knows more and writes deliverables people slightly prefer. If you are choosing between these two and cost
+      matters at all, take Astra.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Which Model for Which Job?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Job</th>
+            <th>Start with</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Everyday coding and refactoring</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Top coding scores from both sources, $1.62 per task</td></tr>
+          <tr><td>High-volume or simple tasks</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> or <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Best score under $1 per task</td></tr>
+          <tr><td>Agents across business apps</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>AutomationBench-AA: 82.1% at medium, level with Astra at max</td></tr>
+          <tr><td>CAD, 3D, UI from screenshots</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>BenchCAD 91.4% vs 83.5% for Fable. Astra also ranks well on 3D scenes, so test both</td></tr>
+          <tr><td>Audio and video understanding</td><td>GPT-6.3 Astra</td><td>The Claude models only read text and images</td></tr>
+          <tr><td>Dense PDFs and tables</td><td>GPT-6.3 Astra, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>GDP.pdf: 45.8% at high, above every Claude setting</td></tr>
+          <tr><td>Fast answers at a decent level</td><td>GPT-6.3 Astra, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>3.0 minutes per task, 3 seconds to the first token</td></tr>
+          <tr><td>Factual answers where errors are costly</td><td>Opus 5.6</td><td>Half the hallucination rate of Fable and Astra at max effort</td></tr>
+          <tr><td>Very hard expert questions</td><td>Fable 5.2, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>HLE-Diamond 80.2%, the best of the four, at $32.63 per task</td></tr>
+          <tr><td>Client-facing slides and reports</td><td>Fable 5.2 or Opus 5.6, side by side</td><td>Fable leads GDPval-AA by 64 Elo, at about 3x the cost</td></tr>
+          <tr><td>Tasks that run for many hours</td><td>Opus 5.6, or Astra in persistent mode</td><td>No independent test compares them on this yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      These are starting points based on published data. Run 20 to 50 of your real tasks through two candidates and
+      compare the cost per task that passes, not per request.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">FAQ</h2>
+
+    <h3 class="exo mt-4">Is Opus 5.6 better than Fable 5.2?</h3>
+
+    <p>
+      For most work, yes. It scores 65 against 62 on the Intelligence Index, leads on coding and automation, and costs
+      half as much per token. Fable 5.2 is still ahead on expert-level questions and office deliverables.
+    </p>
+
+    <h3 class="exo mt-4">Is Opus 5.6 better than GPT-6.3 Astra?</h3>
+
+    <p>
+      On coding, automation and hallucinations, yes. Astra is better on dense documents and strict legal tests, reads
+      audio and video, and is faster at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>. Vals AI also
+      ranks Astra first, by 1.7 points.
+    </p>
+
+    <h3 class="exo mt-4">What is the best model for coding right now?</h3>
+
+    <p>
+      Opus 5.6. It has the best FrontierCode and Terminal-Bench scores in both the published and the independent
+      results. Sonnet 5.6 is the best option under $1 per task.
+    </p>
+
+    <h3 class="exo mt-4">Is GPT-6.3 Astra cheaper than Opus 5.6?</h3>
+
+    <p>
+      Per token, no: $8 / $40 against $4 / $20. Per task, it depends on the setting. Astra is cheaper at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> and
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, but for the same
+      score Opus 5.6 costs less from 58 points up.
+    </p>
+
+    <h3 class="exo mt-4">Should I still use Fable 5.2?</h3>
+
+    <p>
+      Only if you have measured a gain on your own tasks. Its remaining leads are small, and at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> it costs about 3x
+      as much as Opus 5.6.
+    </p>
+
+    <h3 class="exo mt-4">What about Gemini 4 Neon?</h3>
+
+    <p>
+      It scores 59 on the Intelligence Index for $7.52 per task, the same score as Opus 5.6 at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> for $1.44. It has
+      the lowest hallucination rate of the group, and it beats Opus 5.6 on AutomationBench 1.5 (71% against 63%), so it
+      is worth testing for business workflows.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Summary</h2>
+
+    <p>
+      Start with Opus 5.6 at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>. Use Sonnet 5.6
+      when you need volume. Try GPT-6.3 Astra for audio, video, dense documents or quick answers. Keep Fable 5.2 only
+      where you can show it does better. The top spot changed hands again this week, so keep the model name in a config
+      file and rerun your tests with each release. For the cheaper models, see
+      <a href="/blog/llm/sonnet-5-6-vs-sonnet-5-5/" class="text-blue text-underline">Sonnet 5.6 vs Sonnet 5.5</a>.
+    </p>
+
+    <p>
+      Sources, read on December 22, 2026:
+      <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Anthropic
+      launch post</a>,
+      <a href="https://openai.com/index/introducing-gpt-6-3-astra/" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">OpenAI
+      launch post</a>,
+      <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">GPT-6.3
+      Astra model page</a>,
+      <a href="https://platform.claude.com/docs/en/about-claude/pricing" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Claude
+      pricing</a>,
+      <a href="https://artificialanalysis.ai/leaderboards/models" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Artificial
+      Analysis</a>,
+      <a href="https://www.vals.ai/benchmarks/vals_index" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Vals
+      AI</a>.
+    </p>
+  </article>
+</div>
+
+
+  <div class="col-md2 d-flex fx-col h100 hide-sm-down">
+    
+
+    <div class="categories p-3 mt-5 rounded-2 bd-3 bd-solid bd-dark-3 shadow-1 fit-content-height mb-3">
+      <h2 class="exo font-s3 font-w400 mt-0">Categories</h2>
+
+      <div class="d-flex fx-wrap">
+        <a class="d-flex text-grey" href='/blog/'>
+          All Posts
+        </a>
+
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/android/">
+          Android (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/angular/">
+          Angular (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/axentix/">
+          Axentix (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/axios/">
+          Axios (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/css/">
+          CSS (3)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/cursor/">
+          Cursor (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/http/">
+          Http (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/javascript/">
+          JavaScript (16)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/llm/">
+          LLM (7)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/miscellaneous/">
+          Miscellaneous (8)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/nativewind/">
+          NativeWind (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/network/">
+          Network (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/responsive/">
+          Responsive (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/shacdn/">
+          Shacdn (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/tamagui/">
+          Tamagui (5)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/ux/">
+          UX (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/vue/">
+          Vue (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/websockets/">
+          WebSockets (1)
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="background-light my-5 py-5">
+  <h2 class="text-center font-s7 mx-2">
+    Start Building with Axentix
+  </h2>
+
+  <p class="text-center font-s3 mx-2">
+    Ready to create amazing websites? Get started with Axentix framework today.
+  </p>
+
+  <a href="/docs/getting-started/"
+    class="d-block btn btn-large orange-gradient text-white mx-auto rounded-4 d-flex vcenter font-w600">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" class="mr-2 hide-md" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2l3.09 6.26L22 9.27l-5 4.87l1.18 6.88L12 17.77l-6.18 3.25L7 14.14L2 9.27l6.91-1.01L12 2z" />
+    </svg>
+    Get Started
+  </a>
+</section>
+
+<section class="container">
+  
+  
+  
+  
+  
+  <h2 class="h3">Related Posts</h2>
+
+  <div class="grix sm2 md3 gutter-xs7 vstretch related-posts">
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/blog/css/css-position-sticky-not-working/" aria-label="CSS Position Sticky Not Working: Common Issues and Solutions article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/css/css-position-sticky-not-working/css-position-sticky-not-working.webp" loading="lazy"
+      alt="CSS Position Sticky Not Working: Common Issues and Solutions recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/blog/css/css-position-sticky-not-working/">
+        CSS Position Sticky Not Working: Common Issues and Solutions
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        02 Oct 2025
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/blog/css/">Css
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Learn why CSS position sticky fails and how to fix it. Complete guide covering browser compatibility, overflow issues, and practical solutions.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/blog/css/css-position-sticky-not-working/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/blog/llm/how-much-of-your-ai-product-should-you-build-in-the-first-version/" aria-label="What Belongs in the First Version of an AI Product article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/llm/how-much-of-your-ai-product-should-you-build-in-the-first-version/banner.webp" loading="lazy"
+      alt="What Belongs in the First Version of an AI Product recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/blog/llm/how-much-of-your-ai-product-should-you-build-in-the-first-version/">
+        What Belongs in the First Version of an AI Product
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        25 Nov 2026
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/blog/llm/">Llm
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Learn how to scope the first version of an AI product so it proves one real workflow, stays safe to test, and leaves extra features for later.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/blog/llm/how-much-of-your-ai-product-should-you-build-in-the-first-version/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/blog/llm/chatgpt-error-in-message-stream-meaning-and-fixes/" aria-label="ChatGPT &#34;Error in Message Stream&#34;: What It Means and How to Fix It article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/llm/chatgpt-error-in-message-stream/chatgpt-stream-error.webp" loading="lazy"
+      alt="ChatGPT &#34;Error in Message Stream&#34;: What It Means and How to Fix It recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/blog/llm/chatgpt-error-in-message-stream-meaning-and-fixes/">
+        ChatGPT &#34;Error in Message Stream&#34;: What It Means and How to Fix It
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        17 Apr 2026
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/blog/llm/">Llm
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Streaming responses can fail before completion. This guide explains the error, common causes from OpenAI&rsquo;s side to your network and client, practical fixes, and how developers can harden API streaming.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/blog/llm/chatgpt-error-in-message-stream-meaning-and-fixes/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+  </div>
+  
+</section>
+
+<div data-ea-publisher="useaxentix-com" data-ea-type="text" data-ea-style="fixedfooter" id="ads-blog-text"></div>
+
+    </main><footer class="footer fx-center fx-col text-center mt-5 mb-3">
+  <div class="d-flex mb-3">
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://github.com/axentix/axentix"
+      target="_blank"
+      rel="noopener"
+      aria-label="Github"
+    >
+      <span class="iconify-inline" data-icon="mdi:github"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://twitter.com/UseAxentix"
+      target="_blank"
+      rel="noopener"
+      aria-label="Twitter"
+    >
+      <span class="iconify-inline" data-icon="mdi:twitter"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://discord.useaxentix.com/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Discord"
+    >
+      <span class="iconify-inline" data-icon="mdi:discord"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1"
+      href="https://www.linkedin.com/company/axentix/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Linkedin"
+    >
+      <span class="iconify-inline" data-icon="mdi:linkedin"></span>
+    </a>
+  </div>
+
+  <p class="m-0 mb-3">
+    <a href="/tools/speedtest-internet-health-test/" class="text-underline text-grey">Internet Health Test</a>
+  </p>
+
+  <p class="m-0">
+    Axentix Framework - Made with ♥ by Axel SIMONET &amp; Vincent LEVEQUE<br>
+    Creators of <a href="https://axenthost.com/" class="text-underline">AxentHost</a> at <a href="https://axentsoftware.com/" class="text-underline">AxentSoftware</a>
+  </p>
+</footer>
+
+    
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@2.1.2/dist/iconify.min.js"
+        integrity="sha256-yjIu0AqCpNVrJGG7vGaQ3Vh31hkcPFqOl+gdQQ8jrdg=" crossorigin="anonymous"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="/axentix/axentix.min.6cd648faa67284e23f7a653026ae00bff76a5b3084ee8fdddee4bd43cd9c5a55.js"></script>
+    <script src="/js/prism.32401309884c0530c9aa9096b445eccdbe489242c7c5061ce5b3c51f9a500460.js"></script>
+    <script src="/js/common.min.fb1e9577493c265bfdb4174aa4cb84cb9afa37d16ab82f37f14321e4b8f3b76c.js"></script>
+
+    
+    
+    <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MBCE9VSGDN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-MBCE9VSGDN');
+    </script>
+    
+</body>
+
+</html>

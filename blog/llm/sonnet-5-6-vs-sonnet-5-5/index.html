@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    
+    
+    <title>Sonnet 5.6 vs Sonnet 5.5: Benchmarks, Cost, or Opus 5.6?</title>
+    <meta name="description" content="Claude Sonnet 5.6 vs Sonnet 5.5 on 24 benchmarks, with cost per task at every effort level, what the new default changes, and when Opus 5.6 is the better buy." />
+    <meta property="og:description" content="Claude Sonnet 5.6 vs Sonnet 5.5 on 24 benchmarks, with cost per task at every effort level, what the new default changes, and when Opus 5.6 is the better buy." />
+    <meta property="og:title" content="Sonnet 5.6 vs Sonnet 5.5: Benchmarks, Cost, or Opus 5.6?" />
+    <link rel="alternate" hreflang="en" href="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+    <link rel="alternate" hreflang="x-default" href="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+    <link rel="alternate" hreflang="fr" href="https://useaxentix.com/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+
+
+    <!-- f7909df766e4c1194f88a6264e4d2f47 --><meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="author" content="Axentix Team" />
+<meta name="copyright" content="axentix team" />
+
+<meta property="og:type" content="article" />
+
+<meta property="og:url" content="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+<link rel="canonical" href="https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/" />
+
+
+
+
+<meta property="og:image" content="https://useaxentix.com/img/blog/llm/sonnet-5-6-vs-sonnet-5-5/sonnet-5-6-vs-sonnet-5-5.webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://useaxentix.com/apple-touch-icon.png?v=2" />
+<link rel="icon" type="image/png" sizes="32x32" href="https://useaxentix.com/favicon-32x32.png?v=2" />
+<link rel="icon" type="image/png" sizes="16x16" href="https://useaxentix.com/favicon-16x16.png?v=2" />
+
+<link rel="mask-icon" href="https://useaxentix.com/safari-pinned-tab.svg?v=2" color="#2196f3" />
+<meta name="msapplication-TileColor" content="#2d89ef" />
+<meta name="theme-color" content="#1e1f33" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet" />
+<meta name="linkavista" content="link-2195-5022"> 
+    
+    
+    
+    
+
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/neu-axentix@1.6.1/dist/css/neu-axentix.min.css">
+    <link rel="stylesheet" href="/axentix/axentix.min.c534d79b468fead82242280f6f395c89e2e3ffd6fc077c006fe9d180079709ef.css" />
+    <link rel="stylesheet" href="/blog.min.5d044974b1e4523b0bed85500d732df56b8573c3ad8b8f853056c7669438cf00.css" />
+</head>
+
+<body class="layout relative-pos"><header>
+  <div class="navbar-fixed">
+    <nav class="navbar lh-normal" id="main-navbar">
+      <button
+        data-target="main-sidenav"
+        class="btn hide-md-up font-s5"
+        aria-label="Menu button"
+      >
+        <span class="iconify-inline" data-icon="mdi:menu"></span> 
+      </button>
+
+      <a href="https://useaxentix.com/" class="navbar-brand font-w600 z-index-2 d-flex lh-normal mr-2">
+        <img src="https://useaxentix.com//img/axentix.svg" alt="Axentix logo" class="navbar-logo mr-1" />
+        <span class="brand-name">Axentix</span>
+      </a>
+
+      <div class="navbar-menu hide-sm-down navbar-centered">
+        <a class="navbar-link font-w600" href="https://useaxentix.com/">Home</a>
+
+        <a class="navbar-link font-w600" href="/docs/getting-started/">Documentation</a>
+
+        <a class="navbar-link font-w600" href="/blog/">Blog</a>
+
+        <a class="navbar-link font-w600" href="https://neu.useaxentix.com/" target="_blank" rel="noopener">
+          Neumorphism
+        </a>
+      </div>
+      <div class="navbar-menu ml-auto font-s5">
+        <a class="navbar-link font-w600 px-1 hide-xs" href="https://github.com/axentix/axentix" target="_blank" rel="noopener" aria-label="Github">
+          <span class="iconify-inline" data-icon="mdi:github"></span>
+        </a>
+
+        <a
+          class="navbar-link px-1 hide-xs"
+          aria-label="Twitter"
+          href="https://twitter.com/UseAxentix"
+          target="_blank"
+          rel="noopener"
+          >
+          <span class="iconify-inline" data-icon="mdi:twitter"></span> 
+        </a>
+
+        <a class="navbar-link font-w600 px-1 hide-xs" href="https://discord.useaxentix.com/" target="_blank" rel="noopener" aria-label="Discord">
+          <span class="iconify-inline" data-icon="mdi:discord"></span>
+        </a><div class="dropdown my-auto" id="language-dropdown" data-ax="dropdown">
+  <button type="button" aria-label="Language"
+    class="btn d-flex vcenter rounded-1 navbar-link font-w600 px-1" data-target="language-dropdown">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+        <path d="M2 12h20" />
+      </g>
+    </svg>
+    &nbsp;EN
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48" class="ml-1">
+      <path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="4" d="M36 19L24 31L12 19z" />
+    </svg>
+  </button>
+
+  <div class="dropdown-content dropdown-right font-s2 rounded-2 light-shadow-1 mt-4 airforce dark-5"><a class="dropdown-item d-flex vcenter" href="https://useaxentix.com/fr/blog/llm/sonnet-5-6-vs-sonnet-5-5/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 36 36" class="icon mr-1">
+        <path fill="#ed2939" d="M36 27a4 4 0 0 1-4 4h-8V5h8a4 4 0 0 1 4 4z" />
+        <path fill="#002495" d="M4 5a4 4 0 0 0-4 4v18a4 4 0 0 0 4 4h8V5z" />
+        <path fill="#eee" d="M12 5h12v26H12z" />
+      </svg>
+      Français
+    </a></div>
+</div>
+<div class="dropdown site-dropdown" id="toggle-dropdown" data-ax="dropdown">
+          <span class="navbar-link font-w600 px-1 ml-2" data-target="toggle-dropdown" aria-label="Toggle dark mode">
+            <span class="iconify-inline" data-icon="ic:round-wb-sunny"></span>
+            <span class="iconify-inline" data-icon="fa-regular:moon"></span>
+          </span>
+
+          <div class="dropdown-content dropdown-right font-s2 rounded-2 light-shadow-1 mt-4">
+            <span class="dropdown-item cursor-pointer" id="toggle-light"><span class="iconify-inline mr-1" data-icon="ic:round-wb-sunny"></span> Light</span>
+            <span class="dropdown-item cursor-pointer" id="toggle-dark"><span class="iconify-inline mr-1" data-icon="fa-regular:moon"></span> Dark</span>
+            <span class="dropdown-item cursor-pointer" id="toggle-system"><span class="iconify-inline mr-1" data-icon="mdi:cog"></span> System</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div id="main-sidenav" class="sidenav light-shadow-2"><div class="sidenav-header">
+  <button data-target="main-sidenav" aria-label="Close sidenav" class="btn btn-circle btn-small hide-md-up sidenav-cross"><span class="iconify-inline font-s4" data-icon="mdi:close"></span></button>
+  <img class="docs-logo sidenav-logo hide-md-up" src="https://useaxentix.com//img/axentix.svg" alt="Axentix Logo" />
+
+  
+  <div class="dropdown site-dropdown" id="selector-dropdown" data-ax="dropdown" >
+    <div data-target="selector-dropdown" class="d-flex py-2 px-5 mt-2 bd-1 bd-b-solid bd-grey bd-light-2 cursor-pointer">
+      2.4.x <span class="iconify-inline font-s3" data-icon="mdi:chevron-down"></span>
+    </div>
+
+    
+    
+    
+
+    
+    <div class="version-selector dropdown-content dropdown-constrain-width light-shadow-2">
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com/blog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 font-w600">
+           Latest  2.4.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//2.3.xblog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 ">
+           2.3.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//2.2.xblog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 ">
+           2.2.x
+        </a>
+      
+        
+
+        
+          
+        
+
+        <a href='https://useaxentix.com//1.3.xblog/llm/sonnet-5-6-vs-sonnet-5-5/' class="text-center dropdown-item py-3 ">
+           1.3.x
+        </a>
+      
+    </div>
+  </div>
+</div>
+
+<div class="sidenav-content">
+  <div class="hide-md-up">
+    <a href="https://useaxentix.com/" class="sidenav-link">Home</a>
+    <a href="/docs/getting-started/" class="sidenav-link">Documentation</a>
+    <a href="/blog/" class="sidenav-link">Blog</a>
+    <div class="divider"></div>
+  </div>
+  
+  <a href="/docs/getting-started/" class="sidenav-link ">
+    Getting started
+  </a>
+  
+  <span class="sidenav-link" data-target="general-menu">General</span>
+  <div>
+    <div class="collapsible" id="general-menu">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/colors/">Colors</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/grix/">Grix</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/js-init/">JS Init</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/general/layouts/">Layouts</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    </div>
+  </div>
+  <span class="sidenav-link" data-target="components-menu">Components</span>
+  <div>
+    <div class="collapsible" id="components-menu">
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/alerts/">Alerts</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/button-group/">Button group</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/buttons/">Buttons</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/cards/">Cards</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/caroulix/">Caroulix</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/collapsible/">Collapsible</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/dropdown/">Dropdown</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/fab/">FAB</a>
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/footer/">Footer</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/icons/">Icons</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/lightbox/">Lightbox</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/loading/">Loading</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/modal/">Modal</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/navbar/">Navbar</a>
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/pagination/">Pagination</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/scrollspy/">Scrollspy</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/sidenav/">Sidenav</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/skeleton/">Skeleton</a>
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/table/">Table</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/tabs/">Tabs</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/tag/">Tag</a>
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/theme-switcher/">Theme switcher</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/toast/">Toast</a>
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/tooltip/">Tooltip</a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+      <a class="sidenav-link " href="https://useaxentix.com/docs/components/waves/">Waves (ripple)</a>
+      
+    
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="forms-menu">Forms</span>
+  <div>
+    <div class="collapsible" id="forms-menu">
+      <a class="sidenav-link " href="/docs/forms/material/">Material forms</a>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/checkbox_radio/">Checkbox / Radio</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/file/">Form File</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/inputs/">Inputs</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/select/">Select</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/switches/">Switches</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/textarea/">Textarea</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/forms/validation/">Validation</a>
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="trends-menu">Trends</span>
+  <div>
+    <div class="collapsible" id="trends-menu">
+      <a class="sidenav-link" target="_blank" rel="noopener" href="https://neu.useaxentix.com/">Neumorphism</a>
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/trends/claymorphism/">Claymorphism</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/trends/glassmorphism/">Glassmorphism</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  <span class="sidenav-link" data-target="utilities-menu">Utilities</span>
+  <div>
+    <div class="collapsible" id="utilities-menu">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/alignments/">Alignments</a>
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/borders/">Borders</a>
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/breakpoints/">Breakpoints</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/close/">Close</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/display/">Display</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/flexbox/">Flexbox</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/hover/">Hover</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/javascript/">JavaScript</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/others/">Others</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/rounded/">Rounded</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/shadows/">Shadows</a>
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/spacing/">Spacing</a>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/transform/">Transform</a>
+        
+      
+        
+        <a class="sidenav-link " href="https://useaxentix.com/docs/utilities/typography/">Typography</a>
+        
+      
+        
+      
+        
+      
+    </div>
+  </div>
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+    <a class="sidenav-link " href="https://useaxentix.com/docs/plugins/">Plugins</a>
+    
+  
+    
+  
+    
+    <a class="sidenav-link " href="https://useaxentix.com/docs/sass/">Sass</a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+  <a href="/docs/migration/" class="sidenav-link ">
+    Migrate from v1
+  </a>
+</div>
+
+<a id="discord-footer" href="https://discord.useaxentix.com/" target="_blank" rel="noopener" class="sidenav-footer text-center grey dark-5">
+  <span class="iconify-inline" data-icon="mdi:discord"></span> &nbsp;
+  Join us
+</a>
+</div>
+
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <linearGradient id="svg-gradient" x1=".5" y1="1" x2=".5">
+            <stop stop-color="#ff7600"></stop>
+            <stop offset="1" stop-color="#ffd526"></stop>
+        </linearGradient>
+    </svg>
+
+    <div class="overflow-hidden w100 bg-blur-wrapper absolute-pos">
+        <div class="bg-blur bg-blur-top-right orange rounded-full"></div>
+        <div class="bg-blur bg-blur-top-left blue rounded-full"></div>
+        <div class="bg-blur bg-blur-bottom-left orange rounded-full"></div>
+    </div>
+
+    <main>
+<div class="container blog-article mt-5">
+  <a class="btn d-flex rounded-2 bd-3 bd-solid bd-dark-3 capitalize"
+    href='/blog/llm/'>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="my-auto">
+      <g fill="none">
+        <path
+          d="M24 0v24H0V0zM12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.019-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+        <path fill="currentColor"
+          d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414z" />
+      </g>
+    </svg>&nbsp;
+    LLM Articles
+  </a>
+</div>
+
+<section id="article" class="container blog-article grix xs1 md7 gutter-md7 fit-content-height">
+  
+
+  
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    Sonnet 5.6 vs Sonnet 5.5: Benchmarks, Cost per Task and When to Pay for Opus
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/blog/llm/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      LLM
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-22" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      22/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s2-5">
+    <strong>Claude Sonnet 5.6</strong> came out on December 21, 2026 at the same $2 / $10 token price as <strong>Sonnet
+    5.5</strong>, and it is now the default model on Claude's free plan. It wins 18 of the 24 benchmarks we collected.
+    On Artificial Analysis, Sonnet 5.6 at
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> effort scores the
+    same as Sonnet 5.5 at
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>, <strong>for 11% of
+    the cost and in 15% of the time</strong>. Two things to know before you switch. The default effort drops from
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> to
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, so changing the
+    model ID also changes how hard it thinks. And above
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, Opus 5.6 at
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> gives you more for
+    the same money. Below: the benchmark table, cost per task at every effort level, the six tests where Sonnet 5.5
+    still wins, and where the line with Opus sits.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="Sonnet 5.6 vs Sonnet 5.5: intelligence vs cost per task"
+      src='https://useaxentix.com//img/blog/llm/sonnet-5-6-vs-sonnet-5-5/sonnet-5-6-vs-sonnet-5-5.webp'
+      alt="Chart of Artificial Analysis Intelligence Index v5.1 against cost per task for Claude Sonnet 5.6 and Claude Sonnet 5.5 at low, medium, high, xhigh and max effort" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Sonnet 5.6 at low effort scores 46 for $0.56. Sonnet 5.5 needed xhigh effort and $4.96 to get there</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <h2 class="exo mt-5" itemprop="subtitle">Short Answer</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Switch to Sonnet 5.6</strong> for coding, automation, data checks and computer use. It is the better
+        model at every effort level on the Intelligence Index, and it writes tokens faster.</li>
+      <li><strong>Run it at
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> or
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>.</strong> That
+        is where it has no competition from Opus. At
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> and above, Opus
+        5.6 at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> scores
+        higher for about the same price.</li>
+      <li><strong>Test before you switch</strong> office documents, slides and clinical workflows. Those scores went
+        down.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 vs Sonnet 5.5: Specs and Pricing</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Claude Sonnet 5.6</th>
+            <th>Claude Sonnet 5.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Release date</strong></td><td>December 21, 2026</td><td>September 2026</td></tr>
+          <tr><td><strong>API model ID</strong></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-sonnet-5-6</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">claude-sonnet-5-5</code></td></tr>
+          <tr><td><strong>Input / output price</strong></td><td>$2 / $10 per 1M tokens</td><td>$2 / $10 per 1M tokens</td></tr>
+          <tr><td><strong>Cache read / cache write</strong></td><td>$0.10 / $2.50 per 1M tokens</td><td>$0.10 / $2.50 per 1M tokens</td></tr>
+          <tr><td><strong>Batch price</strong></td><td>$1 / $5 per 1M tokens</td><td>$1 / $5 per 1M tokens</td></tr>
+          <tr><td><strong>Context window / max output</strong></td><td>1M / 128K tokens</td><td>1M / 128K tokens</td></tr>
+          <tr><td><strong>Default effort (API)</strong></td><td><strong>medium</strong></td><td>high</td></tr>
+          <tr><td><strong>Thinking</strong></td><td>Always on</td><td>Can be turned off</td></tr>
+          <tr><td><strong>Output speed (Artificial Analysis)</strong></td><td>153 to 169 tokens/s</td><td>132 to 153 tokens/s</td></tr>
+          <tr><td><strong>Strict tools per request</strong></td><td>256</td><td>20</td></tr>
+          <tr><td><strong>Claude free plan</strong></td><td>Default model</td><td>Replaced by 5.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The two rows in the middle matter most. The default effort went down one level, and thinking can no longer be
+      turned off. Both change your cost and latency even if you change nothing else.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 vs Sonnet 5.5 Benchmarks: Full Table</h2>
+
+    <p>
+      Scores are at each model's highest reported effort. "Anthropic" is the launch table, "System card" is the
+      technical report, and "AA" is Artificial Analysis, which runs its own tests. Sonnet 5.5 rows are in bold where it
+      wins.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>What it tests</th>
+            <th>Sonnet 5.6</th>
+            <th>Sonnet 5.5</th>
+            <th>Change</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FrontierCode 2.0</td><td>Agentic coding</td><td><strong>52.1%</strong></td><td>42.2%</td><td>+9.9</td><td>Anthropic</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Agentic science</td><td><strong>74.9%</strong></td><td>59.9%</td><td>+15.0</td><td>Anthropic</td></tr>
+          <tr><td>AutomationBench 1.5</td><td>Business workflows</td><td><strong>50.0%</strong></td><td>35.0%</td><td>+15.0</td><td>Anthropic</td></tr>
+          <tr><td>Harvey LAB 2.0 (Elo)</td><td>Legal work</td><td><strong>2109</strong></td><td>2029</td><td>+80</td><td>Anthropic</td></tr>
+          <tr><td>HealthBench Professional</td><td>Clinician conversations</td><td><strong>76.1%</strong></td><td>70.8%</td><td>+5.3</td><td>Anthropic</td></tr>
+          <tr><td>BenchCAD 2.1 (tools)</td><td>CAD modeling</td><td><strong>82.0%</strong></td><td>60.9%</td><td>+21.1</td><td>Anthropic</td></tr>
+          <tr><td>BenchCAD 2.1 (no tools)</td><td>CAD modeling</td><td><strong>64.5%</strong></td><td>46.8%</td><td>+17.7</td><td>System card</td></tr>
+          <tr><td>RoboDojo Sim</td><td>Robotics</td><td><strong>59.6%</strong></td><td>37.6%</td><td>+22.0</td><td>Anthropic</td></tr>
+          <tr><td>CVE Rediscovery</td><td>Finding known vulnerabilities</td><td><strong>85.6%</strong></td><td>82.5%</td><td>+3.1</td><td>Anthropic</td></tr>
+          <tr><td>OSWorld 2.1 (offline)</td><td>Computer use</td><td><strong>89.1%</strong></td><td>84.0%</td><td>+5.1</td><td>System card</td></tr>
+          <tr><td>Chartography (no tools)</td><td>Reading charts</td><td><strong>78.2%</strong></td><td>61.6%</td><td>+16.6</td><td>System card</td></tr>
+          <tr><td>HLE-Diamond (tools)</td><td>Expert-level questions</td><td><strong>84.3%</strong></td><td>77.9%</td><td>+6.4</td><td>System card</td></tr>
+          <tr><td>ArXivMath (no tools)</td><td>Research-level math</td><td><strong>86.7%</strong></td><td>64.8%</td><td>+21.9</td><td>System card</td></tr>
+          <tr><td>ProgramBench</td><td>Program synthesis</td><td><strong>80.5%</strong></td><td>79.7%</td><td>+0.8</td><td>System card</td></tr>
+          <tr><td>Intelligence Index v5.1</td><td>AA composite</td><td><strong>59</strong></td><td>52</td><td>+7</td><td>AA</td></tr>
+          <tr><td>AA-Omniscience accuracy</td><td>Factual recall</td><td><strong>71.6%</strong></td><td>51.5%</td><td>+20.1</td><td>AA</td></tr>
+          <tr><td>AA-Omniscience hallucination rate</td><td>Making up answers (lower is better)</td><td><strong>34.6%</strong></td><td>43.3%</td><td>−8.7</td><td>AA</td></tr>
+          <tr><td>FrontierPhysics</td><td>Physics research</td><td><strong>26.0%</strong></td><td>23.4%</td><td>+2.6</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Shell and DevOps agents</td><td>67.9%</td><td><strong>68.8%</strong></td><td><strong>−0.9</strong></td><td>Anthropic</td></tr>
+          <tr><td>Chartography (tools)</td><td>Reading charts</td><td>89.4%</td><td><strong>90.2%</strong></td><td><strong>−0.8</strong></td><td>System card</td></tr>
+          <tr><td>GDP.pdf v1.1</td><td>Professional documents</td><td>39.2%</td><td><strong>44.0%</strong></td><td><strong>−4.8</strong></td><td>AA</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Knowledge-work deliverables</td><td>1731</td><td><strong>1804</strong></td><td><strong>−73</strong></td><td>AA</td></tr>
+          <tr><td>GDPval-AA v2.1 (Elo)</td><td>Office tasks, 44 occupations</td><td>1804</td><td><strong>1838</strong></td><td><strong>−34</strong></td><td>AA</td></tr>
+          <tr><td>PhysicianBench</td><td>Actions in a health record</td><td>53.9%</td><td><strong>63.5%</strong></td><td><strong>−9.6</strong></td><td>System card</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Score: <strong>Sonnet 5.6 wins 18 rows, Sonnet 5.5 wins 6</strong>. Two of the six losses, Terminal-Bench and
+      Chartography with tools, are under one point, which is too small to matter. The other four are about documents and
+      clinical work, and they are real.
+    </p>
+
+    <p>
+      The biggest gains are in vision and geometry (BenchCAD, Chartography, RoboDojo) and in knowledge. Sonnet 5.6
+      answers 72% of factual questions correctly against 51%, and invents an answer less often when it doesn't know.
+    </p>
+
+    <h3 class="exo mt-4">What you get when you only change the model ID</h3>
+
+    <p>
+      That table compares both models at full effort. In practice, if you never set
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code>, you go from
+      Sonnet 5.5 at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> to
+      Sonnet 5.6 at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>.
+      Here is that exact swap on the independent Artificial Analysis tests:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>What it tests</th>
+            <th>Sonnet 5.6 (medium)</th>
+            <th>Sonnet 5.5 (high)</th>
+            <th>Change</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AutomationBench-AA v1.5</td><td>Business workflows</td><td><strong>74.1%</strong></td><td>49.6%</td><td>+24.5</td><td>AA</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td>Agentic coding</td><td><strong>48.2%</strong></td><td>25.5%</td><td>+22.7</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench 4.1</td><td>Shell agents</td><td><strong>52.0%</strong></td><td>43.9%</td><td>+8.1</td><td>AA</td></tr>
+          <tr><td>HLE-Diamond</td><td>Expert questions</td><td><strong>53.8%</strong></td><td>33.8%</td><td>+20.0</td><td>AA</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1</td><td>Agentic science</td><td><strong>43.3%</strong></td><td>34.3%</td><td>+9.0</td><td>AA</td></tr>
+          <tr><td>FrontierPhysics</td><td>Physics research</td><td><strong>17.2%</strong></td><td>13.4%</td><td>+3.8</td><td>AA</td></tr>
+          <tr><td>GDP.pdf v1.1</td><td>Professional documents</td><td><strong>40.2%</strong></td><td>34.8%</td><td>+5.4</td><td>AA</td></tr>
+          <tr><td>AA-Briefcase v1.1 (Elo)</td><td>Office deliverables</td><td>1496</td><td><strong>1626</strong></td><td><strong>−130</strong></td><td>AA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Less thinking, better results on 7 tests out of 8, for <strong>63% less per task</strong> ($0.74 against $1.98).
+      The exception is AA-Briefcase, which grades office deliverables: Sonnet 5.6 loses 130 Elo on this swap. If Sonnet
+      writes your reports, set
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code> to
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> yourself.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Cost per Task and Token Usage by Effort Level</h2>
+
+    <p>
+      The last column is our calculation from Artificial Analysis data (time per task multiplied by output speed),
+      rounded to the nearest thousand.
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Model (effort)</th>
+            <th>Cost per task</th>
+            <th>Intelligence Index v5.1</th>
+            <th>Time per task</th>
+            <th>Output tokens per task</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sonnet 5.6 (low)</td><td>$0.56</td><td>46</td><td>2.7&nbsp;min</td><td>≈ 25K</td></tr>
+          <tr><td>Sonnet 5.5 (low)</td><td>$0.63</td><td>23</td><td>3.4&nbsp;min</td><td>≈ 27K</td></tr>
+          <tr><td>Sonnet 5.6 (medium)</td><td>$0.74</td><td>49</td><td>3.5&nbsp;min</td><td>≈ 33K</td></tr>
+          <tr><td>Sonnet 5.5 (medium)</td><td>$0.94</td><td>28</td><td>4.7&nbsp;min</td><td>≈ 39K</td></tr>
+          <tr><td>Sonnet 5.6 (high)</td><td>$1.42</td><td>54</td><td>5.9&nbsp;min</td><td>≈ 56K</td></tr>
+          <tr><td>Sonnet 5.5 (high)</td><td>$1.98</td><td>38</td><td>8.8&nbsp;min</td><td>≈ 73K</td></tr>
+          <tr><td>Sonnet 5.6 (xhigh)</td><td>$2.83</td><td>57</td><td>10.3&nbsp;min</td><td>≈ 99K</td></tr>
+          <tr><td>Sonnet 5.5 (xhigh)</td><td>$4.96</td><td>46</td><td>18.4&nbsp;min</td><td>≈ 152K</td></tr>
+          <tr><td>Sonnet 5.6 (max)</td><td>$7.89</td><td>59</td><td>21.8&nbsp;min</td><td>≈ 221K</td></tr>
+          <tr><td>Sonnet 5.5 (max)</td><td>$12.25</td><td>52</td><td>38.0&nbsp;min</td><td>≈ 349K</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Every level is cheaper, faster and better than the same level on Sonnet 5.5. In matched pairs:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>If you ran…</th>
+            <th>Switch to…</th>
+            <th>Cost per task</th>
+            <th>Index</th>
+            <th>Time per task</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>$0.94 → $0.56 (<strong>−40%</strong>)</td><td>28 → 46</td><td>4.7&nbsp;min → 2.7&nbsp;min (−43%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>$1.98 → $0.56 (<strong>−72%</strong>)</td><td>38 → 46</td><td>8.8&nbsp;min → 2.7&nbsp;min (−69%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>$1.98 → $0.74 (<strong>−63%</strong>)</td><td>38 → 49</td><td>8.8&nbsp;min → 3.5&nbsp;min (−60%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>$4.96 → $0.74 (<strong>−85%</strong>)</td><td>46 → 49</td><td>18.4&nbsp;min → 3.5&nbsp;min (−81%)</td></tr>
+          <tr><td>Sonnet 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>$12.25 → $1.42 (<strong>−88%</strong>)</td><td>52 → 54</td><td>38.0&nbsp;min → 5.9&nbsp;min (−84%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="exo mt-4">Why your Claude Code bill can still go up</h3>
+
+    <p>
+      These averages hide something. Anthropic says Sonnet 5.6 costs around 10% more than Sonnet 5.5 at default levels
+      in Claude Code, because it loads more tools into its context. The coding benchmark shows the same thing at low and
+      medium effort:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Effort</th>
+            <th>Sonnet 5.5 score</th>
+            <th>Sonnet 5.5 cost</th>
+            <th>Sonnet 5.6 score</th>
+            <th>Sonnet 5.6 cost</th>
+            <th>Cost change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>9.7%</td><td>$0.28</td><td><strong>42.1%</strong></td><td>$0.48</td><td>+71%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>15.0%</td><td>$0.37</td><td><strong>46.6%</strong></td><td>$0.59</td><td>+59%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td><td>22.9%</td><td>$0.78</td><td><strong>49.5%</strong></td><td>$0.96</td><td>+23%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td><td>36.5%</td><td>$2.31</td><td><strong>52.1%</strong></td><td>$1.61</td><td>−30%</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code></td><td>42.2%</td><td>$14.51</td><td><strong>52.0%</strong></td><td>$3.79</td><td>−74%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      At <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>, a
+      FrontierCode run costs 59% more. It also succeeds three times as often. <strong>Bito</strong> saw the same pattern
+      in Claude Code: short sessions cost 48% more ($1.89 against $1.28), but the average job cost 45% less ($5.35
+      against $9.78), with the score going from 72.1% to 84.8%.
+    </p>
+
+    <p>
+      So the bill goes up on small tasks that Sonnet 5.5 already handled, and down on longer ones it used to struggle
+      with. If most of your work is small, run Sonnet 5.6 at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>: 42.1% on
+      FrontierCode for $0.48, about the score Sonnet 5.5 reached at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> for $14.51.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 vs Opus 5.6: When to Pay for Opus</h2>
+
+    <figure class="mt-5 d-flex fx-col fit-content mx-0">
+      <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+        title="Sonnet 5.6 vs Opus 5.6 vs Opus 5.5: intelligence vs cost per task"
+        src='https://useaxentix.com//img/blog/llm/sonnet-5-6-vs-sonnet-5-5/sonnet-5-6-vs-opus-5-6-vs-opus-5-5.webp'
+        alt="Chart of Artificial Analysis Intelligence Index v5.1 against cost per task for Claude Sonnet 5.6, Claude Opus 5.6 and Claude Opus 5.5 at five effort levels" />
+
+      <figcaption class="text-center text-grey mb-5 mt-2">From about $1.40 per task, Opus 5.6 is above Sonnet 5.6 at every price</figcaption>
+    </figure>
+
+    <p>
+      Opus 5.6 costs twice as much per token, so it is tempting to push Sonnet to
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> or
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code> first. The numbers
+      say otherwise:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Budget per task</th>
+            <th>Sonnet 5.6</th>
+            <th>Opus 5.6</th>
+            <th>Better pick</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Under $1</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>: $0.74, index 49, 3.5&nbsp;min</td><td>No setting this cheap</td><td><strong>Sonnet 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td></tr>
+          <tr><td>About $1.40</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>: $1.42, index 54, 5.9&nbsp;min</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>: $1.44, index 59, 4.2&nbsp;min</td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td></tr>
+          <tr><td>Up to $3</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>: $2.83, index 57, 10.3&nbsp;min</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>: $2.20, index 61, 5.7&nbsp;min</td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code></td></tr>
+          <tr><td>Up to $8</td><td>Sonnet 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>: $7.89, index 59, 21.8&nbsp;min</td><td>Opus 5.6 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code>: $3.48, index 62, 8.8&nbsp;min</td><td><strong>Opus 5.6</strong> <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      At $1.42, Sonnet 5.6
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> scores 54 in 5.9
+      minutes. For two cents more, Opus 5.6
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> scores 59 in 4.2
+      minutes. Sonnet at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>
+      reaches that same 59 for $7.89. Our rule: <strong>when Sonnet 5.6 at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> isn't good
+      enough, change the model, not the effort</strong>.
+    </p>
+
+    <p>
+      This is about averages, so check it on your own tasks. For everything on the Opus side, see
+      <a href="/blog/llm/opus-5-6-vs-opus-5-5/" class="text-blue text-underline">Opus 5.6 vs Opus 5.5</a>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sonnet 5.6 vs Opus 5.5</h2>
+
+    <p>
+      This is the comparison many teams should make, because Opus 5.5 was Anthropic's suggested starting point until
+      this week. Anthropic's system card puts it plainly: "Sonnet 5.6 is similar to Opus 5.5 in overall capability." The
+      independent data agrees:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>At <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>
+        on both:</strong> Sonnet 5.6 scores 49 for $0.74. Opus 5.5 scores 45 for $2.91.</li>
+      <li><strong>For a score of 54:</strong> Sonnet 5.6
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> costs $1.42.
+        Opus 5.5 <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> costs
+        $7.40.</li>
+      <li><strong>Best score:</strong> Sonnet 5.6 reaches 59, Opus 5.5 stops at 55.</li>
+      <li><strong>Where Opus 5.5 keeps a lead:</strong> office tasks (GDPval-AA, 1866 against 1804), clinical actions,
+        and Terminal-Bench 4.1 by about one point.</li>
+    </ul>
+
+    <p>
+      If you kept Opus 5.5 for daily coding, moving to Sonnet 5.6 cuts the token price in half with no loss on the
+      composite score.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Where Sonnet 5.6 Is Worse Than Sonnet 5.5</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Office deliverables.</strong> AA-Briefcase drops 73 Elo at
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>, GDPval-AA drops
+        34 and GDP.pdf loses 5 points.</li>
+      <li><strong>Clinical actions.</strong> PhysicianBench falls 9.6 points. Anthropic says the 5.6 models recommend
+        an order more often instead of placing it.</li>
+      <li><strong>Code review noise.</strong> In CodeRabbit's test at
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>, Sonnet 5.6
+        caught 70.3% of known issues against 55.1%, but only 38.4% of its comments were right, against 54.9%.</li>
+      <li><strong>More blocked requests.</strong> Biology and cryptography safeguards are new or stricter on Sonnet.
+        Blocked requests go to Sonnet 5.5 if you turn on fallback.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">What Breaks When You Move from Sonnet 5.5 to Sonnet 5.6</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Thinking can't be disabled.</strong>
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">thinking: {"type":
+        "between_tools"}</code> returns a 400. Remove it and set
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code> to
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>.</li>
+      <li><strong>Raise
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max_tokens</code>.</strong>
+        Thinking now counts toward it, and a response can start with a thinking block. Read blocks by type, not by
+        position.</li>
+      <li><strong>Default effort is
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code>.</strong> Set
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> explicitly if
+        you relied on the old default.</li>
+      <li><strong>Edited history</strong> returns a 400 by default if you change
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">system</code>,
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">tools</code> or past
+        messages while sending thinking blocks back.</li>
+      <li><strong>Structured outputs</strong> can end with
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">schema_enforcement_failed</code>,
+        and nonstandard keywords such as
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">nullable</code> are
+        rejected.</li>
+      <li><strong>Advisor tool.</strong> Sonnet 5.5 is no longer accepted as an advisor.</li>
+      <li><strong>MCP server names</strong> with a colon return a 400, and the 300K batch output header has no
+        effect.</li>
+      <li><strong>Computer use on Amazon Bedrock</strong> needs
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">computer_toolset_20260801</code>.</li>
+    </ul>
+
+    <p>
+      If you ran Sonnet 5.5 without thinking for latency, this is the closest equivalent:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+const response = await client.messages.create({
+  model: "claude-sonnet-5-6",
+  max_tokens: 8000, // thinking counts toward this limit
+  output_config: { effort: "low" },
+  messages: [{ role: "user", content: "Extract the invoice number and total." }],
+});
+
+const text = response.content
+  .filter((block) =&gt; block.type === "text")
+  .map((block) =&gt; block.text)
+  .join("");</code></pre>
+    </div>
+
+    <p>
+      Sonnet 5.6 also reads thinking blocks from Opus 5.5 and Opus 5, and Opus 5.6 reads the ones from Sonnet 5.6.
+      Starting a task on Sonnet and escalating to Opus 5.6 keeps the reasoning. Going the other way drops it.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Which Setup Should You Use?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Your situation</th>
+            <th>Start with</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bug fixes, small features, tests</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>46.6% on FrontierCode for $0.59, close to Opus 5.5 at max</td></tr>
+          <tr><td>Extraction, inbox and spreadsheet checks</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>$0.56 per task. One of Anthropic's testers saw it find 94% of planted errors in 540 pages (effort not stated)</td></tr>
+          <tr><td>Business automation</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>AutomationBench-AA 74.1%, up from 49.6%</td></tr>
+          <tr><td>Subagents under an Opus 5.6 lead</td><td>Sonnet 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code></td><td>Cheapest setting, level with Sonnet 5.5 at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code></td></tr>
+          <tr><td>Long debugging, migrations, architecture</td><td>Opus 5.6, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> or <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td><td>Better score than Sonnet at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> for the same money</td></tr>
+          <tr><td>Slides, reports, documents for clients</td><td>Test Sonnet 5.6 at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> first</td><td>Office scores dropped, most of all at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code></td></tr>
+          <tr><td>Classification at very high volume</td><td>Haiku 5.5</td><td>$0.10 / $0.50 per 1M tokens for short prompts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">FAQ</h2>
+
+    <h3 class="exo mt-4">Is Sonnet 5.6 better than Sonnet 5.5?</h3>
+
+    <p>
+      Yes for coding, automation, vision and factual work. It wins 18 of 24 benchmarks and scores 59 against 52 on the
+      Intelligence Index at max effort. Sonnet 5.5 still does better on office deliverables and clinical actions.
+    </p>
+
+    <h3 class="exo mt-4">Is Sonnet 5.6 more expensive than Sonnet 5.5?</h3>
+
+    <p>
+      The token price is the same. Per task, Artificial Analysis measures it as 11% to 43% cheaper at equal effort. On
+      short coding tasks it can cost more, because it loads more tools and does more checking.
+    </p>
+
+    <h3 class="exo mt-4">Is Sonnet 5.6 as good as Opus 5.5?</h3>
+
+    <p>
+      About the same overall, for half the token price. Sonnet 5.6 leads on the Intelligence Index (59 against 55). Opus
+      5.5 is ahead on office tasks and slightly ahead on terminal work.
+    </p>
+
+    <h3 class="exo mt-4">Should I use Sonnet 5.6 or Opus 5.6?</h3>
+
+    <p>
+      Sonnet 5.6 at <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> or
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> for
+      well-defined, high-volume work. Opus 5.6 as soon as you would need Sonnet at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code>: at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code>, it scores 5 points
+      higher for about the same cost per task.
+    </p>
+
+    <h3 class="exo mt-4">Is Sonnet 5.6 free?</h3>
+
+    <p>
+      Yes in the Claude apps, where it is the default model on the free plan. The API is billed at $2 per million input
+      tokens and $10 per million output tokens.
+    </p>
+
+    <h3 class="exo mt-4">What effort level should I use with Sonnet 5.6?</h3>
+
+    <p>
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> for most work
+      and <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> for simple,
+      repeated tasks. Use
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">high</code> for documents that
+      people will read, and switch to Opus 5.6 rather than going to
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">xhigh</code> or
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max</code>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Summary</h2>
+
+    <p>
+      Sonnet 5.6 is close to Opus 5.5 at half the token price, and it beats Sonnet 5.5 at every effort level on cost,
+      speed and index score. Set
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">effort</code> yourself,
+      because the default changed. Keep it at
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">low</code> or
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">medium</code> and hand harder
+      work to Opus 5.6. If your product turns out reports or slides, compare both versions on your own files before you
+      switch. For the wider picture, see how
+      <a href="/blog/llm/opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra/" class="text-blue text-underline">Opus 5.6, Fable 5.2
+      and GPT-6.3 Astra</a> compare.
+    </p>
+
+    <p>
+      Sources, read on December 22, 2026:
+      <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Anthropic
+      launch post</a>,
+      <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">system
+      card</a>,
+      <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">what's
+      new in Sonnet 5.6</a>,
+      <a href="https://artificialanalysis.ai/leaderboards/models" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Artificial
+      Analysis</a>,
+      <a href="https://bito.ai/blog/claude-opus-5-6-sonnet-5-6-vs-opus-5-5-sonnet-5-5/" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">Bito</a>,
+      <a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">CodeRabbit</a>.
+    </p>
+  </article>
+</div>
+
+
+  <div class="col-md2 d-flex fx-col h100 hide-sm-down">
+    
+
+    <div class="categories p-3 mt-5 rounded-2 bd-3 bd-solid bd-dark-3 shadow-1 fit-content-height mb-3">
+      <h2 class="exo font-s3 font-w400 mt-0">Categories</h2>
+
+      <div class="d-flex fx-wrap">
+        <a class="d-flex text-grey" href='/blog/'>
+          All Posts
+        </a>
+
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/android/">
+          Android (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/angular/">
+          Angular (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/axentix/">
+          Axentix (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/axios/">
+          Axios (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/css/">
+          CSS (3)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/cursor/">
+          Cursor (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/http/">
+          Http (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/javascript/">
+          JavaScript (16)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/llm/">
+          LLM (7)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/miscellaneous/">
+          Miscellaneous (8)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/nativewind/">
+          NativeWind (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/network/">
+          Network (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/responsive/">
+          Responsive (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/shacdn/">
+          Shacdn (2)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/tamagui/">
+          Tamagui (5)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/ux/">
+          UX (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/vue/">
+          Vue (1)
+        </a>
+        
+        <div class="divider grey dark-2 my-3"></div>
+        <a class="d-flex text-grey" href="/blog/websockets/">
+          WebSockets (1)
+        </a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="background-light my-5 py-5">
+  <h2 class="text-center font-s7 mx-2">
+    Start Building with Axentix
+  </h2>
+
+  <p class="text-center font-s3 mx-2">
+    Ready to create amazing websites? Get started with Axentix framework today.
+  </p>
+
+  <a href="/docs/getting-started/"
+    class="d-block btn btn-large orange-gradient text-white mx-auto rounded-4 d-flex vcenter font-w600">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" class="mr-2 hide-md" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2l3.09 6.26L22 9.27l-5 4.87l1.18 6.88L12 17.77l-6.18 3.25L7 14.14L2 9.27l6.91-1.01L12 2z" />
+    </svg>
+    Get Started
+  </a>
+</section>
+
+<section class="container">
+  
+  
+  
+  
+  
+  <h2 class="h3">Related Posts</h2>
+
+  <div class="grix sm2 md3 gutter-xs7 vstretch related-posts">
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/blog/vue/vue-nexttick/" aria-label="Vue nextTick(): What It Does and When to Use It (Vue 3 Examples) article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/vue/vue-nexttick/vue-nexttick-banner.webp" loading="lazy"
+      alt="Vue nextTick(): What It Does and When to Use It (Vue 3 Examples) recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/blog/vue/vue-nexttick/">
+        Vue nextTick(): What It Does and When to Use It (Vue 3 Examples)
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        13 Nov 2026
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/blog/vue/">Vue
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Understand Vue nextTick() in a few minutes: why the DOM is not updated right after a state change, how to use await nextTick() and this.$nextTick(), and real examples like focusing an input or scrolling a chat.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/blog/vue/vue-nexttick/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/blog/css/css-position-sticky-not-working/" aria-label="CSS Position Sticky Not Working: Common Issues and Solutions article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/css/css-position-sticky-not-working/css-position-sticky-not-working.webp" loading="lazy"
+      alt="CSS Position Sticky Not Working: Common Issues and Solutions recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/blog/css/css-position-sticky-not-working/">
+        CSS Position Sticky Not Working: Common Issues and Solutions
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        02 Oct 2025
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/blog/css/">Css
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Learn why CSS position sticky fails and how to fix it. Complete guide covering browser compatibility, overflow issues, and practical solutions.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/blog/css/css-position-sticky-not-working/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+    <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
+  
+
+  <a href="/blog/miscellaneous/from-pretty-to-profitable-scientific-cro/" aria-label="From Pretty to Profitable: Why Front-End Teams Need Scientific CRO article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/miscellaneous/from-pretty-to-profitable-scientific-cro/banner.webp" loading="lazy"
+      alt="From Pretty to Profitable: Why Front-End Teams Need Scientific CRO recommended article" />
+  </a>
+
+  <div class="p-3 d-flex fx-col fx-grow">
+    <h3 class="exo mt-0 mb-2 font-s3">
+      <a href="/blog/miscellaneous/from-pretty-to-profitable-scientific-cro/">
+        From Pretty to Profitable: Why Front-End Teams Need Scientific CRO
+      </a>
+    </h3>
+
+    <ul class="p-0">
+      <li class="d-inline-block">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+          <path fill="currentColor"
+            d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+        </svg>
+        15 Oct 2026
+        <br>
+        <span class="mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+            <path fill="currentColor"
+              d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+          </svg>
+        </span>
+        
+        
+        <a href="/blog/miscellaneous/">Miscellaneous
+        </a>
+        
+      </li>
+    </ul>
+
+    <p class="mt-0">Learn why a well-built interface is not enough, how scientific conversion rate optimization works, and how to make your front end experiment-ready.</p>
+
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/blog/miscellaneous/from-pretty-to-profitable-scientific-cro/">
+      Read article
+    </a>
+  </div>
+</div>
+    
+  </div>
+  
+</section>
+
+<div data-ea-publisher="useaxentix-com" data-ea-type="text" data-ea-style="fixedfooter" id="ads-blog-text"></div>
+
+    </main><footer class="footer fx-center fx-col text-center mt-5 mb-3">
+  <div class="d-flex mb-3">
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://github.com/axentix/axentix"
+      target="_blank"
+      rel="noopener"
+      aria-label="Github"
+    >
+      <span class="iconify-inline" data-icon="mdi:github"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://twitter.com/UseAxentix"
+      target="_blank"
+      rel="noopener"
+      aria-label="Twitter"
+    >
+      <span class="iconify-inline" data-icon="mdi:twitter"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1 mr-2"
+      href="https://discord.useaxentix.com/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Discord"
+    >
+      <span class="iconify-inline" data-icon="mdi:discord"></span>
+    </a>
+
+    <a
+      class="btn btn-circle btn-large orange-gradient light-hoverable-1"
+      href="https://www.linkedin.com/company/axentix/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Linkedin"
+    >
+      <span class="iconify-inline" data-icon="mdi:linkedin"></span>
+    </a>
+  </div>
+
+  <p class="m-0 mb-3">
+    <a href="/tools/speedtest-internet-health-test/" class="text-underline text-grey">Internet Health Test</a>
+  </p>
+
+  <p class="m-0">
+    Axentix Framework - Made with ♥ by Axel SIMONET &amp; Vincent LEVEQUE<br>
+    Creators of <a href="https://axenthost.com/" class="text-underline">AxentHost</a> at <a href="https://axentsoftware.com/" class="text-underline">AxentSoftware</a>
+  </p>
+</footer>
+
+    
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/@iconify/iconify@2.1.2/dist/iconify.min.js"
+        integrity="sha256-yjIu0AqCpNVrJGG7vGaQ3Vh31hkcPFqOl+gdQQ8jrdg=" crossorigin="anonymous"></script>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+    <script src="/axentix/axentix.min.6cd648faa67284e23f7a653026ae00bff76a5b3084ee8fdddee4bd43cd9c5a55.js"></script>
+    <script src="/js/prism.32401309884c0530c9aa9096b445eccdbe489242c7c5061ce5b3c51f9a500460.js"></script>
+    <script src="/js/common.min.fb1e9577493c265bfdb4174aa4cb84cb9afa37d16ab82f37f14321e4b8f3b76c.js"></script>
+
+    
+    
+    <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MBCE9VSGDN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-MBCE9VSGDN');
+    </script>
+    
+</body>
+
+</html>
