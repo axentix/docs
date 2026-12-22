@@ -12,11 +12,7 @@
     <meta property="og:title" content="{{ $title }}" />
     {{- end }}
 
-    {{ if ne .Page.Params.noTranslate true }}
-    <link rel="alternate" href='{{ .Permalink }}' hreflang="x-default">
-    <link rel="alternate" href='{{ .Permalink }}' hreflang="en">
-    <link rel="alternate" href='{{ .Site.BaseURL }}fr{{ .RelPermalink }}' hreflang="fr">
-    {{ end }}
+    {{- partial "hreflang.html" . }}
 
     {{"<!-- f7909df766e4c1194f88a6264e4d2f47 -->" | safeHTML }}
 
