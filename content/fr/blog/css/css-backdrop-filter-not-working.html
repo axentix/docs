@@ -1,0 +1,238 @@
+---
+title: "backdrop-filter ne fonctionne pas : 4 causes et solutions"
+description: "backdrop-filter: blur() ne fait rien ? Les coupables : un fond opaque, un parent avec opacity ou son propre flou, Safari, ou votre build CSS."
+date: 2026-12-31
+author: "Axentix Team"
+image: "/img/blog/css/css-backdrop-filter-not-working/css-backdrop-filter-not-working-fr.webp"
+categories: ["CSS"]
+summary: "Pourquoi backdrop-filter: blur() ne fait rien : fond opaque, parent qui isole l'élément, Safari ou build CSS. Chaque cause est testée, avec sa solution."
+---
+
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    backdrop-filter ne fonctionne pas&nbsp;: 4 causes et solutions
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/fr/blog/css/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      CSS
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-31" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      31/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s3">
+    Aucun flou, ou un menu déroulant qui reste transparent dans une barre en verre dépoli&nbsp;? Il y a quatre causes,
+    et chacune se corrige vite.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="backdrop-filter ne fonctionne pas : 4 causes et solutions"
+      src='{{< link url="img/blog/css/css-backdrop-filter-not-working/css-backdrop-filter-not-working-fr.webp" >}}'
+      alt="Un menu déroulant dans une barre floutée : sans flou à gauche, avec flou à droite après avoir déplacé le flou de la barre sur un pseudo-élément" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Même menu, même flou. À gauche, la barre a son propre <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code>.</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <p>
+      Voici la version qui fonctionne. Comparez-la d'abord avec la vôtre&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">.glass {
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}</code></pre>
+    </div>
+
+    <p>
+      Si votre code est identique et que rien n'est flouté, vérifiez ces quatre causes dans l'ordre.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">1. Le fond est opaque</h2>
+
+    <p>
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> floute
+      ce qui se trouve <strong>derrière</strong> l'élément. Avec
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">background: white</code>, vous
+      ne voyez que du blanc. Utilisez une couleur semi-transparente, comme
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">rgb(255 255 255 / 0.3)</code>.
+    </p>
+
+    <p>
+      N'utilisez pas <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity:
+      0.3</code> pour ça&nbsp;: le flou s'estompe aussi, et la page nette apparaît au travers.
+    </p>
+
+    <p>
+      Vérifiez aussi qu'il y a quelque chose à flouter&nbsp;: sur un fond uni, le résultat est le même avec ou sans le
+      filtre.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">2. Un parent coupe l'élément du reste de la page</h2>
+
+    <p>
+      C'est le cas classique du menu déroulant dans une barre en verre dépoli. Certaines propriétés sur un parent
+      obligent le navigateur à dessiner son contenu comme un groupe à part. L'enfant floute alors ce qui est dans ce
+      groupe, pas la page derrière.
+    </p>
+
+    <p>
+      Nous avons mis chaque propriété sur un parent et mesuré le flou de l'enfant dans Chrome 159&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sur le parent</th>
+            <th>Flou de l'enfant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity</code> inférieure à 1, même <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">0.99</code></td><td><strong>Cassé</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">filter</code>, même <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">blur(0)</code></td><td><strong>Cassé</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code></td><td><strong>Cassé</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">mask-image</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">clip-path</code></td><td><strong>Cassé</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">mix-blend-mode</code></td><td><strong>Cassé</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change: opacity</code></td><td><strong>Cassé</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change: transform</code></td><td>Fonctionne</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">overflow: hidden</code> avec <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">border-radius</code></td><td>Fonctionne</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">z-index</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">isolation: isolate</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">contain: paint</code></td><td>Fonctionne</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>La solution&nbsp;:</strong> déplacez le flou du parent sur un pseudo-élément
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">::before</code>. Le menu n'est
+      plus à l'intérieur d'un élément flouté.
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">.navbar {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Le flou passe de .navbar à ce pseudo-élément */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Le menu dans .navbar peut maintenant flouter la page */
+.navbar .dropdown {
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}</code></pre>
+    </div>
+
+    <p>
+      Pour un parent qui apparaît en fondu avec
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity</code>, animez
+      l'élément en verre lui-même plutôt que son parent.
+    </p>
+
+    <p>
+      Pour trouver le parent en cause, sélectionnez votre élément dans l'onglet Éléments des DevTools, puis collez ceci
+      dans la console&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">let el = $0.parentElement;
+
+while (el &amp;&amp; el !== document.documentElement) {
+  const s = getComputedStyle(el);
+  const found = Object.entries({
+    opacity: s.opacity !== '1',
+    filter: s.filter !== 'none',
+    'backdrop-filter': (s.backdropFilter ?? 'none') !== 'none',
+    'mask-image': s.maskImage !== 'none',
+    'clip-path': s.clipPath !== 'none',
+    'mix-blend-mode': s.mixBlendMode !== 'normal',
+    'will-change': /opacity|filter|mask|clip-path/.test(s.willChange),
+  }).filter(([, isSet]) =&gt; isSet).map(([name]) =&gt; name);
+
+  if (found.length) console.log(found.join(', '), el);
+  el = el.parentElement;
+}</code></pre>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">3. Le problème n'apparaît que dans Safari</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Safari 17 et les versions antérieures</strong> ont besoin de
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-backdrop-filter</code>.
+        La version sans préfixe est
+        <a href="https://webkit.org/blog/15443/news-from-wwdc24-webkit-in-safari-18-beta/#css" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">arrivée
+        avec Safari 18</a>.</li>
+      <li><strong>Les variables CSS</strong> peuvent poser problème sur macOS Sonoma&nbsp;:
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">blur(var(--blur))</code>
+        n'affiche rien dans Safari 18.6, d'après un
+        <a href="https://bugs.webkit.org/show_bug.cgi?id=297620" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">bug
+        WebKit encore ouvert</a>. Écrivez la valeur directement&nbsp;:
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">blur(12px)</code>.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">4. Ça marche en local, mais pas en production</h2>
+
+    <p>
+      Votre build supprime peut-être l'une des deux lignes. Nous avons lancé Lightning CSS 1.33, le compilateur de
+      Tailwind CSS 4, en ciblant Chrome 111, Firefox 111 et Safari 16.4&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Vous écrivez</th>
+            <th>Le build produit</th>
+            <th>Flou dans Chrome et Firefox</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> seul</td><td>Les deux lignes, préfixe ajouté</td><td>Oui</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code> d'abord, ligne standard en dernier</td><td>Les deux lignes</td><td>Oui</td></tr>
+          <tr><td>Ligne standard d'abord, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code> en dernier</td><td>Seulement la ligne <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code></td><td><strong>Non</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Chrome et Firefox ignorent la ligne
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code>, donc le flou
+      disparaît. <strong>Écrivez toujours la ligne standard en dernier.</strong>
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Un effet secondaire à connaître</h2>
+
+    <p>
+      Un élément avec
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> piège
+      aussi ses enfants en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position:
+      fixed</code>&nbsp;: un menu plein écran placé dans un header flouté reste coincé dans le header. Voir
+      <a href="/fr/blog/css/css-position-fixed-not-working/" class="text-blue text-underline">pourquoi position: fixed
+      ne fonctionne plus</a>.
+    </p>
+  </article>
+</div>
