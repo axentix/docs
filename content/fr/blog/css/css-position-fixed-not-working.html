@@ -1,0 +1,229 @@
+---
+title: "position: fixed ne fonctionne pas : trouver le parent fautif"
+description: "Un élément en position: fixed qui défile avec la page a presque toujours un parent avec transform, filter ou will-change. Comment le trouver et corriger."
+date: 2026-12-31
+author: "Axentix Team"
+image: "/img/blog/css/css-position-fixed-not-working/css-position-fixed-not-working-fr.webp"
+categories: ["CSS"]
+summary: "Un élément fixe qui défile a presque toujours un parent avec transform, filter ou will-change. Un script pour trouver ce parent, et trois façons de corriger."
+---
+
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    position: fixed ne fonctionne pas&nbsp;: trouver le parent fautif
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/fr/blog/css/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      CSS
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-31" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      31/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s3">
+    Votre élément fixe défile avec la page, ou se colle à son parent au lieu de l'écran&nbsp;? Le problème ne vient
+    presque jamais de l'élément lui-même&nbsp;: regardez ses parents.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="position: fixed ne fonctionne pas : trouver le parent fautif"
+      src='{{< link url="img/blog/css/css-position-fixed-not-working/css-position-fixed-not-working-fr.webp" >}}'
+      alt="Un bouton fixe qui défile avec un parent transformé à gauche, et qui reste en bas de l'écran à droite" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Même bouton, même défilement. À gauche, son parent a un <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code>.</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <p>
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position: fixed</code> place
+      un élément par rapport à l'écran, <strong>sauf si l'un de ses parents a un
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code>, un
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">filter</code> ou une propriété
+      du même genre</strong>. Ce parent prend alors la place de l'écran, et l'élément défile avec lui.
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">/* Casse tous les éléments en position: fixed dans .page */
+.page {
+  transform: translateX(0);
+}</code></pre>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Trouver le parent</h2>
+
+    <p>
+      Sélectionnez votre élément fixe dans l'onglet Éléments des DevTools, puis collez ceci dans la console. Le script
+      affiche chaque parent qui peut poser problème, avec la propriété à regarder&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">let el = $0.parentElement;
+
+while (el) {
+  const s = getComputedStyle(el);
+  const props = ['transform', 'translate', 'rotate', 'scale', 'perspective', 'filter', 'backdropFilter', 'contain'];
+  const found = props.filter((name) =&gt; s[name] &amp;&amp; s[name] !== 'none');
+
+  if (/transform|translate|rotate|scale|perspective|filter/.test(s.willChange)) found.push('willChange');
+  if (s.contentVisibility === 'auto') found.push('contentVisibility');
+  if (s.transformStyle === 'preserve-3d') found.push('transformStyle');
+
+  if (found.length) console.log(found.join(', '), el);
+  el = el.parentElement;
+}</code></pre>
+    </div>
+
+    <p>
+      Nous avons testé chaque propriété sur un parent dans Chrome 159&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sur le parent</th>
+            <th>Enfant en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position: fixed</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code>, même <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">translateX(0)</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">translate</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">rotate</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">scale</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">filter</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">perspective</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform-style: preserve-3d</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change: transform</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change: filter</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">contain: paint</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">layout</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">strict</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">content</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">content-visibility: auto</code></td><td><strong>Défile avec la page</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">overflow: hidden</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">clip-path</code></td><td>Fonctionne</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position: relative</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">z-index</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">display: flex</code></td><td>Fonctionne</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      MDN cite aussi
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">container-type</code>. Il n'a
+      posé aucun problème dans notre test, mais des navigateurs plus anciens peuvent se comporter autrement.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Corriger le problème</h2>
+
+    <h3 class="exo mt-4">1. Sortir l'élément de ce parent</h3>
+
+    <p>
+      C'est la solution la plus fiable. Placez votre modale, votre header ou votre bouton directement dans
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;body&gt;</code>. En React,
+      utilisez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">createPortal(children,
+      document.body)</code>. En Vue,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;Teleport
+      to="body"&gt;</code>.
+    </p>
+
+    <h3 class="exo mt-4">2. Retirer la propriété</h3>
+
+    <p>
+      Est-ce un reste d'astuce de performance, comme
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">translateZ(0)</code> ou
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change:
+      transform</code>&nbsp;? Supprimez-la.
+    </p>
+
+    <p>
+      Attention aux transitions de page. Avec
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">animation-fill-mode:
+      forwards</code> ou
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">both</code>, le parent
+      continue de bloquer l'élément une fois l'animation terminée, <strong>même si la dernière image est
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform:
+      none</code></strong>. Retirez ce mode&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">/* Casse encore position: fixed une fois l'animation terminée */
+.page { animation: slide-in 0.3s both; }
+
+/* Fonctionne à nouveau dès la fin de l'animation */
+.page { animation: slide-in 0.3s; }</code></pre>
+    </div>
+
+    <h3 class="exo mt-4">3. Utiliser un dialog ou un popover</h3>
+
+    <p>
+      Un <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;dialog&gt;</code>
+      ouvert avec <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">showModal()</code>
+      et un élément avec l'attribut
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">popover</code> s'affichent
+      au-dessus de toute la page. Un
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code> sur un parent
+      n'a plus d'effet sur leur position.
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-html">&lt;button popovertarget="menu"&gt;Menu&lt;/button&gt;
+&lt;div id="menu" popover&gt;…&lt;/div&gt;</code></pre>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Le problème n'apparaît que sur mobile</h2>
+
+    <p>
+      Si votre bouton fixe est absent ou coupé sur téléphone, cherchez un élément <strong>plus large que
+      l'écran</strong>. Avec un bloc de 780px sur un écran de 390px, l'émulation mobile de Chrome a placé un bouton en
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">bottom: 0; right: 0</code> à
+      780px, hors de la zone visible.
+    </p>
+
+    <p>
+      Ce script affiche les éléments qui dépassent&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">document.querySelectorAll('*').forEach((el) =&gt; {
+  if (el.getBoundingClientRect().right &gt; document.documentElement.clientWidth) console.log(el);
+});</code></pre>
+    </div>
+
+    <p>
+      Donnez-leur <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">max-width:
+      100%</code>, ou mettez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">overflow-x: clip</code> sur le
+      bloc qui les contient. Évitez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">overflow-x: hidden</code> à la
+      fois sur <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">html</code> et
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">body</code>&nbsp;: le bouton
+      revient, mais <a href="/fr/blog/css/css-position-sticky-not-working/" class="text-blue text-underline">position:
+      sticky ne marche plus</a>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Fixe, mais mal placé ou caché</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Mal placé&nbsp;:</strong> sans
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">top</code>,
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">right</code>,
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">bottom</code> ou
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">left</code>, l'élément reste
+        là où il aurait été dans la page. Ajoutez par exemple
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">top: 0</code>.</li>
+      <li><strong>Caché derrière un autre élément&nbsp;:</strong> ajoutez un
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">z-index</code>. Si rien ne
+        change, un parent a un
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">z-index</code> plus bas que
+        l'élément qui recouvre le vôtre&nbsp;: augmentez celui du parent.</li>
+      <li><strong>Il doit rester dans son conteneur&nbsp;:</strong> utilisez plutôt
+        <a href="/fr/blog/css/css-position-sticky-not-working/" class="text-blue text-underline">position:
+        sticky</a>.</li>
+    </ul>
+  </article>
+</div>
