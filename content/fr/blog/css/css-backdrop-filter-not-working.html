@@ -230,9 +230,9 @@ while (el &amp;&amp; el !== document.documentElement) {
       Un élément avec
       <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> piège
       aussi ses enfants en <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position:
-      fixed</code>&nbsp;: un menu plein écran placé dans un header flouté reste coincé dans le header. Voir
-      <a href="/fr/blog/css/css-position-fixed-not-working/" class="text-blue text-underline">pourquoi position: fixed
-      ne fonctionne plus</a>.
+      fixed</code>&nbsp;: un menu plein écran placé dans un header flouté reste coincé dans le header. La solution avec
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">::before</code> ci-dessus
+      règle aussi ce problème.
     </p>
   </article>
 </div>
