@@ -5,10 +5,10 @@
     
     
     
-    <title>Attendre et dormir dans Node.js : guide complet avec 4 méthodes</title>
-    <meta name="description" content="Apprenez à implémenter des fonctions d’attente et de pause dans Node.js. Guide complet couvrant setTimeout, la pause basée sur Promises, le package sleep-promise et execSync avec des exemples pratiques." />
-    <meta property="og:description" content="Apprenez à implémenter des fonctions d’attente et de pause dans Node.js. Guide complet couvrant setTimeout, la pause basée sur Promises, le package sleep-promise et execSync avec des exemples pratiques." />
-    <meta property="og:title" content="Attendre et dormir dans Node.js : guide complet avec 4 méthodes" />
+    <title>JavaScript sleep : attendre dans Node.js et le navigateur</title>
+    <meta name="description" content="Faites une pause en JavaScript avec une seule ligne de code, dans Node.js et le navigateur. Comparez setTimeout, timers/promises, Atomics.wait et execSync." />
+    <meta property="og:description" content="Faites une pause en JavaScript avec une seule ligne de code, dans Node.js et le navigateur. Comparez setTimeout, timers/promises, Atomics.wait et execSync." />
+    <meta property="og:title" content="JavaScript sleep : attendre dans Node.js et le navigateur" />
     <link rel="alternate" hreflang="en" href="https://useaxentix.com/blog/javascript/wait-sleep-in-nodejs-complete-guide/" />
     <link rel="alternate" hreflang="x-default" href="https://useaxentix.com/blog/javascript/wait-sleep-in-nodejs-complete-guide/" />
     <link rel="alternate" hreflang="fr" href="https://useaxentix.com/fr/blog/javascript/wait-sleep-in-nodejs-complete-guide/" />
@@ -307,11 +307,15 @@
     
       
     
+      
+    
     </div>
   </div>
   <span class="sidenav-link" data-target="components-menu">Components</span>
   <div>
     <div class="collapsible" id="components-menu">
+    
+      
     
       
     
@@ -505,6 +509,8 @@
       
         
       
+        
+      
     </div>
   </div>
   
@@ -512,6 +518,8 @@
   <div>
     <div class="collapsible" id="trends-menu">
       <a class="sidenav-link" target="_blank" rel="noopener" href="https://neu.useaxentix.com/">Neumorphism</a>
+      
+        
       
         
       
@@ -704,9 +712,13 @@
       
         
       
+        
+      
     </div>
   </div>
   
+  
+    
   
     
   
@@ -847,7 +859,7 @@
   
 <div class="col-md5">
   <h1 class="exo mt-5 mb-4" itemprop="title">
-    Attendre et dormir dans Node.js : guide complet avec 4 méthodes
+    JavaScript sleep : attendre dans Node.js et le navigateur
   </h1>
 
   <div class="text-grey text-light-1">
@@ -869,32 +881,142 @@
   </div>
 
   <p class="mb-5 font-s3">
-    Maîtrisez les fonctions de pause et d’attente dans Node.js avec 4 méthodes différentes. De setTimeout aux solutions
-    basées sur Promises, avec des exemples pratiques et les bonnes pratiques.
+    JavaScript n'a pas de fonction
+    <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep()</code>, mais une ligne
+    suffit, dans Node.js comme dans le navigateur. Copiez-la ci-dessous, ou comparez les autres méthodes.
   </p>
 
   <figure class="mt-5 d-flex fx-col fit-content mx-0">
     <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
-      title="Attendre et dormir dans Node.js : guide complet avec 4 méthodes"
+      title="JavaScript sleep : attendre dans Node.js et le navigateur"
       src='https://useaxentix.com//img/blog/javascript/wait-sleep-in-nodejs-complete-guide/sleep-node-js.webp'
-      alt="Attendre et dormir dans Node.js : guide complet avec 4 méthodes" />
+      alt="JavaScript sleep : attendre dans Node.js et le navigateur" />
 
-    <figcaption class="text-center text-grey mb-5 mt-2">Attendre et dormir dans Node.js : guide complet avec 4
-      méthodes
+    <figcaption class="text-center text-grey mb-5 mt-2">JavaScript sleep : attendre dans Node.js et le navigateur
     </figcaption>
   </figure>
 
   <article class="lh-3 font-s2-5 mb-5">
     <p>
-      Contrairement aux langages de programmation traditionnels, Node.js ne propose pas de fonction <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep()</code> intégrée en raison
-      de sa nature asynchrone. Cependant, il existe plusieurs façons efficaces d’implémenter des fonctions d’attente et
-      de pause dans Node.js. Ce guide explore 4 méthodes différentes pour suspendre l’exécution, de la simple <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code> aux solutions
-      modernes basées sur Promises. Que vous ayez besoin d’appliquer une limitation de débit, de simuler des délais ou
-      de créer des boucles basées sur le temps, comprendre ces patterns de pause dans Node.js vous aidera à écrire un
-      code plus efficace et plus maintenable.
+      Pour attendre 1 seconde en JavaScript, utilisez cette ligne dans une fonction
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">async</code> ou un module
+      ES&nbsp;:
     </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">await new Promise((resolve) =&gt; setTimeout(resolve, 1000));</code></pre>
+    </div>
+
+    <p>
+      Elle fonctionne <strong>dans Node.js et dans le navigateur</strong>. La durée est en millisecondes&nbsp;:
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">1000</code> pour 1 seconde,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">5000</code> pour 5 secondes.
+      Si vous en avez besoin plusieurs fois, faites-en une fonction&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const sleep = (ms) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));
+
+async function demo() {
+  console.log('Début');
+  await sleep(5000); // Attend 5 secondes
+  console.log('5 secondes plus tard');
+}
+
+demo();</code></pre>
+    </div>
+
+    <p>
+      N'oubliez pas
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code>&nbsp;: sans lui,
+      le code continue tout de suite.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Quelle méthode choisir&nbsp;?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Méthode</th>
+            <th>Navigateur</th>
+            <th>Node.js</th>
+            <th>Bloque le thread&nbsp;?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code> + <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout</code></td><td>Oui</td><td>Oui</td><td>Non</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">timers/promises</code></td><td>Non</td><td>Oui</td><td>Non</td></tr>
+          <tr><td>Package <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep-promise</code></td><td>Oui</td><td>Oui</td><td>Non</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code></td><td>Web Workers seulement</td><td>Oui</td><td><strong>Oui</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync</code></td><td>Non</td><td>Oui</td><td><strong>Oui</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Dans Node.js, le module natif <a href="#timers-promises" class="text-blue text-underline">timers/promises</a>
+      donne le même résultat sans écrire la fonction vous-même. Les méthodes qui bloquent le thread sont faites pour des
+      scripts, pas pour un serveur ou une page web.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sleep JavaScript dans le navigateur</h2>
+
+    <p>
+      Utilisez la fonction
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep()</code> ci-dessus.
+      Pendant l'attente, la page reste réactive&nbsp;: l'utilisateur peut toujours défiler, cliquer et écrire.
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const button = document.querySelector('#save');
+
+button.addEventListener('click', async () =&gt; {
+  button.textContent = 'Enregistré !';
+  await sleep(2000);
+  button.textContent = 'Enregistrer';
+});</code></pre>
+    </div>
+
+    <p>
+      Deux choses à savoir&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>On ne peut pas bloquer la page.</strong>
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code> lève une
+        erreur sur le thread principal et ne fonctionne que dans un Web Worker. Une boucle
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">while</code> vide bloque
+        bien la page, mais elle fige tout, clics compris.</li>
+      <li><strong>Les timers ralentissent dans les onglets en arrière-plan.</strong> Quand l'onglet est caché, une
+        pause peut durer plus longtemps que prévu. Pour un compte à rebours, comparez des dates au lieu d'additionner
+        les pauses.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Faire une pause dans une boucle</h2>
+
+    <p>
+      Utilisez <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">for...of</code>.
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">forEach</code> n'attend pas
+      les <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code>, donc toutes
+      les itérations démarrent en même temps&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const items = ['a', 'b', 'c'];
+
+// Attend 1 seconde entre chaque élément
+for (const item of items) {
+  console.log(item);
+  await sleep(1000);
+}
+
+// N'attend PAS : affiche les trois éléments d'un coup
+items.forEach(async (item) =&gt; {
+  await sleep(1000);
+  console.log(item);
+});</code></pre>
+    </div>
 
     <h2 class="exo mt-5" itemprop="subtitle">Pourquoi avoir besoin de dormir dans Node.js ?</h2>
 
@@ -992,7 +1114,82 @@ async function retryWithSleep(operation, maxRetries = 3) {
 }</code></pre>
     </div>
 
-    <h2 class="exo mt-5" itemprop="subtitle">Méthode 3 : utiliser le package sleep-promise</h2>
+    <h2 id="timers-promises" class="exo mt-5" itemprop="subtitle">Méthode 3&nbsp;: utiliser timers/promises (natif)</h2>
+
+    <p>
+      Depuis la version 15, Node.js a son propre
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout</code> basé sur les
+      Promises. Rien à écrire, rien à installer&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">import { setTimeout as sleep } from 'node:timers/promises';
+
+await sleep(2000); // Attend 2 secondes</code></pre>
+    </div>
+
+    <p>
+      En CommonJS, l'import devient&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const { setTimeout: sleep } = require('node:timers/promises');</code></pre>
+    </div>
+
+    <p>
+      Vous pouvez aussi annuler la pause avec un
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">AbortController</code>&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const controller = new AbortController();
+setTimeout(() =&gt; controller.abort(), 1000);
+
+try {
+  await sleep(10000, undefined, { signal: controller.signal });
+} catch (error) {
+  console.log(error.name); // AbortError, au bout d'une seconde
+}</code></pre>
+    </div>
+
+    <p>
+      <strong>Avantages&nbsp;:</strong> natif, sans dépendance, annulable
+    </p>
+
+    <p>
+      <strong>Inconvénients&nbsp;:</strong> Node.js seulement, n'existe pas dans le navigateur
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Méthode 4&nbsp;: utiliser Atomics.wait (synchrone)</h2>
+
+    <p>
+      Si vous avez besoin d'une pause qui arrête vraiment le script, sans
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">async</code> ni
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code>, utilisez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code>&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+console.log('Début');
+sleepSync(2000); // Bloque pendant 2 secondes
+console.log('Fin');</code></pre>
+    </div>
+
+    <p>
+      <strong>Avantages&nbsp;:</strong> synchrone, fonctionne sur tous les systèmes, plus rapide que de lancer un
+      processus avec <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync</code>
+    </p>
+
+    <p>
+      <strong>Inconvénients&nbsp;:</strong> bloque tout le reste. Parfait dans un script en ligne de commande, jamais
+      dans un serveur&nbsp;: aucune requête ne reçoit de réponse pendant la pause.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Méthode 5 : utiliser le package sleep-promise</h2>
 
     <p>
       Pour ceux qui préfèrent ne pas implémenter leur propre fonction de pause, le package <code
@@ -1016,7 +1213,7 @@ demo();</code></pre>
     <p><strong>Avantages :</strong> pas besoin d’implémenter votre propre fonction, bien testé</p>
     <p><strong>Inconvénients :</strong> ajoute une dépendance externe</p>
 
-    <h2 class="exo mt-5" itemprop="subtitle">Méthode 4 : utiliser execSync</h2>
+    <h2 class="exo mt-5" itemprop="subtitle">Méthode 6 : utiliser execSync</h2>
 
     <p>
       Vous pouvez utiliser <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync()</code>
@@ -1152,28 +1349,20 @@ await showProgress('Processing data', 5000);</code></pre>
     <h2 class="exo mt-5" itemprop="subtitle">Conclusion</h2>
 
     <p>
-      Implémenter des fonctions d’attente et de pause dans Node.js est essentiel pour de nombreuses applications. Même
-      si Node.js ne fournit pas de fonction sleep intégrée, l’approche basée sur Promise avec <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code> est la méthode
-      la plus recommandée pour les applications modernes. Elle fournit un code clair et lisible avec la syntaxe
-      async/await tout en conservant la nature non bloquante de Node.js.
+      En JavaScript, une ligne suffit pour attendre&nbsp;: un
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code> sur une Promise
+      résolue par
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code>. Elle
+      fonctionne partout, dans Node.js et dans le navigateur, sans bloquer la boucle d'événements.
     </p>
 
     <p>
-      Pour les cas simples, l’approche de base avec <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code> fonctionne
-      bien, tandis que le package <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep-promise</code> offre une
-      alternative pratique pour ceux qui préfèrent des dépendances externes. Évitez toujours les méthodes bloquantes
-      comme <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync()</code> dans
-      les environnements de production.
-    </p>
-
-    <p>
-      En suivant les méthodes et les bonnes pratiques présentées dans ce guide, vous pouvez implémenter une
-      fonctionnalité de pause fiable dans Node.js qui améliore les performances et l’expérience utilisateur de votre
-      application. Que vous développiez des API, des outils CLI ou des applications web, comprendre ces patterns de
-      pause vous aidera à créer un code Node.js plus robuste et plus maintenable.
+      Dans Node.js,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">timers/promises</code> fait la
+      même chose nativement, et la pause peut être annulée. Gardez les méthodes bloquantes,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code> et
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync()</code>, pour les
+      scripts en ligne de commande.
     </p>
   </article>
 </div>
@@ -1213,7 +1402,7 @@ await showProgress('Processing data', 5000);</code></pre>
         
         <div class="divider grey dark-2 my-3"></div>
         <a class="d-flex text-grey" href="/fr/blog/css/">
-          CSS (3)
+          CSS (4)
         </a>
         
         <div class="divider grey dark-2 my-3"></div>
@@ -1303,15 +1492,15 @@ await showProgress('Processing data', 5000);</code></pre>
     <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
   
 
-  <a href="/fr/blog/network/xgpon-10-gigabit-fiber-standard-explained/" aria-label="XG-PON : la norme fibre 10 gigabits expliquée article image">
-    <img class="blog-card-image" src="https://useaxentix.com//img/blog/network/xgpon-10-gigabit-fiber-standard-explained/xgpon-fiber-explained.webp" loading="lazy"
-      alt="XG-PON : la norme fibre 10 gigabits expliquée recommended article" />
+  <a href="/fr/blog/tamagui/what-is-tamagui-and-how-to-use-it/" aria-label="Qu&#39;est-ce que Tamagui et comment l&#39;utiliser : la solution universelle de style pour React article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/tamagui/what-is-tamagui-and-how-to-use-it/banner.png" loading="lazy"
+      alt="Qu&#39;est-ce que Tamagui et comment l&#39;utiliser : la solution universelle de style pour React recommended article" />
   </a>
 
   <div class="p-3 d-flex fx-col fx-grow">
     <h3 class="exo mt-0 mb-2 font-s3">
-      <a href="/fr/blog/network/xgpon-10-gigabit-fiber-standard-explained/">
-        XG-PON : la norme fibre 10 gigabits expliquée
+      <a href="/fr/blog/tamagui/what-is-tamagui-and-how-to-use-it/">
+        Qu&#39;est-ce que Tamagui et comment l&#39;utiliser : la solution universelle de style pour React
       </a>
     </h3>
 
@@ -1321,7 +1510,7 @@ await showProgress('Processing data', 5000);</code></pre>
           <path fill="currentColor"
             d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
         </svg>
-        10 Apr 2026
+        29 Sep 2025
         <br>
         <span class="mt-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
@@ -1331,15 +1520,15 @@ await showProgress('Processing data', 5000);</code></pre>
         </span>
         
         
-        <a href="/fr/blog/network/">Network
+        <a href="/fr/blog/tamagui/">Tamagui
         </a>
         
       </li>
     </ul>
 
-    <p class="mt-0">Le XG-PON (ITU-T G.987.x) porte l&rsquo;accès fibre passif à 10 Gbit/s en descendant. Bases OLT/ONU/ODN, longueurs d&rsquo;onde, coexistence avec le GPON, comparaison avec NG-PON2 et XGS-PON.</p>
+    <p class="mt-0">Découvrez Tamagui, la puissante bibliothèque de style et le kit UI qui permet un développement multiplateforme fluide pour React et React Native grâce à une technologie de compilateur d&rsquo;optimisation.</p>
 
-    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/network/xgpon-10-gigabit-fiber-standard-explained/">
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/tamagui/what-is-tamagui-and-how-to-use-it/">
       Read article
     </a>
   </div>
@@ -1348,15 +1537,15 @@ await showProgress('Processing data', 5000);</code></pre>
     <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
   
 
-  <a href="/fr/blog/javascript/typescript-function-type/" aria-label="TypeScript function type : guide complet avec exemples article image">
-    <img class="blog-card-image" src="https://useaxentix.com//img/blog/javascript/typescript-function-type/typescript-function-type-banner.webp" loading="lazy"
-      alt="TypeScript function type : guide complet avec exemples recommended article" />
+  <a href="/fr/blog/nativewind/what-is-nativewind-and-how-to-use-it/" aria-label="Qu&#39;est-ce que NativeWind et comment l&#39;utiliser : Tailwind CSS pour React Native article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/nativewind/what-is-nativewind-and-how-to-use-it/nativewing-banner.webp" loading="lazy"
+      alt="Qu&#39;est-ce que NativeWind et comment l&#39;utiliser : Tailwind CSS pour React Native recommended article" />
   </a>
 
   <div class="p-3 d-flex fx-col fx-grow">
     <h3 class="exo mt-0 mb-2 font-s3">
-      <a href="/fr/blog/javascript/typescript-function-type/">
-        TypeScript function type : guide complet avec exemples
+      <a href="/fr/blog/nativewind/what-is-nativewind-and-how-to-use-it/">
+        Qu&#39;est-ce que NativeWind et comment l&#39;utiliser : Tailwind CSS pour React Native
       </a>
     </h3>
 
@@ -1366,7 +1555,7 @@ await showProgress('Processing data', 5000);</code></pre>
           <path fill="currentColor"
             d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
         </svg>
-        09 Oct 2026
+        02 Mar 2026
         <br>
         <span class="mt-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
@@ -1376,15 +1565,15 @@ await showProgress('Processing data', 5000);</code></pre>
         </span>
         
         
-        <a href="/fr/blog/javascript/">Java script
+        <a href="/fr/blog/nativewind/">Native wind
         </a>
         
       </li>
     </ul>
 
-    <p class="mt-0">Tout sur le TypeScript function type : syntaxe, declare function, method type, call signatures, callbacks, génériques, surcharges, this et les règles d&rsquo;assignabilité qui piègent tout le monde.</p>
+    <p class="mt-0">Découvrez NativeWind, la bibliothèque qui apporte le flux de travail utilitaire de Tailwind CSS à React Native pour un style cohérent et intuitif sur le web et le mobile.</p>
 
-    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/javascript/typescript-function-type/">
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/nativewind/what-is-nativewind-and-how-to-use-it/">
       Read article
     </a>
   </div>
@@ -1393,15 +1582,15 @@ await showProgress('Processing data', 5000);</code></pre>
     <div class="blog-card d-flex fx-col bd-3 bd-solid bd-dark-3">
   
 
-  <a href="/fr/blog/javascript/get-current-array-index-in-javascript-foreach/" aria-label="Obtenir l&#39;indice actuel du tableau dans JavaScript forEach() : guide complet article image">
-    <img class="blog-card-image" src="https://useaxentix.com//img/blog/javascript/get-current-array-index-in-javascript-foreach/js-foreach-index.webp" loading="lazy"
-      alt="Obtenir l&#39;indice actuel du tableau dans JavaScript forEach() : guide complet recommended article" />
+  <a href="/fr/blog/axentix/tailwind-css-framework-alternative-with-utility-classes-based-components/" aria-label="Axentix : une alternative serieuse a Tailwind CSS avec classes utilitaires et composants personnalisables article image">
+    <img class="blog-card-image" src="https://useaxentix.com//img/blog/tailwind-css-framework-alternative-with-utility-classes-based-components/axentix-tailwind-alternative-banner.jpg" loading="lazy"
+      alt="Axentix : une alternative serieuse a Tailwind CSS avec classes utilitaires et composants personnalisables recommended article" />
   </a>
 
   <div class="p-3 d-flex fx-col fx-grow">
     <h3 class="exo mt-0 mb-2 font-s3">
-      <a href="/fr/blog/javascript/get-current-array-index-in-javascript-foreach/">
-        Obtenir l&#39;indice actuel du tableau dans JavaScript forEach() : guide complet
+      <a href="/fr/blog/axentix/tailwind-css-framework-alternative-with-utility-classes-based-components/">
+        Axentix : une alternative serieuse a Tailwind CSS avec classes utilitaires et composants personnalisables
       </a>
     </h3>
 
@@ -1411,7 +1600,7 @@ await showProgress('Processing data', 5000);</code></pre>
           <path fill="currentColor"
             d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
         </svg>
-        13 Oct 2025
+        24 Aug 2025
         <br>
         <span class="mt-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
@@ -1421,15 +1610,15 @@ await showProgress('Processing data', 5000);</code></pre>
         </span>
         
         
-        <a href="/fr/blog/javascript/">Java script
+        <a href="/fr/blog/axentix/">Axentix
         </a>
         
       </li>
     </ul>
 
-    <p class="mt-0">Apprenez à obtenir l&rsquo;indice actuel du tableau dans la méthode JavaScript forEach(). Guide complet avec exemples, comparaisons de performance et bonnes pratiques pour les opérations basées sur l&rsquo;index.</p>
+    <p class="mt-0">Decouvrez pourquoi Axentix est une alternative convaincante a Tailwind CSS, avec une approche utility-first et des composants integres que vous pouvez personnaliser selon vos besoins.</p>
 
-    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/javascript/get-current-array-index-in-javascript-foreach/">
+    <a class="btn shadow-1 rounded-2 orange-gradient mt-auto" href="/fr/blog/axentix/tailwind-css-framework-alternative-with-utility-classes-based-components/">
       Read article
     </a>
   </div>
