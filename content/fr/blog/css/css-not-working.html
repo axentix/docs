@@ -1,0 +1,286 @@
+---
+title: "CSS ne fonctionne pas : trouver la cause et corriger"
+description: "Votre CSS ne fonctionne pas ou ne s'applique pas au HTML ? Une ligne suffit pour savoir où chercher : chemin, cache, faute de frappe, sélecteur ou priorité."
+date: 2026-12-31
+author: "Axentix Team"
+image: "/img/blog/css/css-not-working/css-not-working-fr.webp"
+categories: ["CSS"]
+summary: "Votre CSS ne fonctionne pas ou ne s'applique pas au HTML ? Une ligne de CSS dit où chercher. Trouvez ensuite votre cas : chemin, cache, faute, sélecteur ou priorité."
+---
+
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    CSS ne fonctionne pas&nbsp;: trouver la cause et corriger
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/fr/blog/css/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      CSS
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-31" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      31/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s3">
+    Votre CSS ne s'applique pas, ou seulement en partie&nbsp;? Un test rapide vous dit quelle moitié de cette page lire.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="CSS ne fonctionne pas : trouver la cause et corriger"
+      src='{{< link url="img/blog/css/css-not-working/css-not-working-fr.webp" >}}'
+      alt="La même page avant et après le test du contour rouge : sans contour, le fichier CSS n'est pas chargé ; avec des contours, il est chargé" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Le test en une ligne&nbsp;: des contours partout, donc votre fichier est chargé.</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <h2 class="exo mt-5" itemprop="subtitle">Commencez par ce test en une ligne</h2>
+
+    <p>
+      Ajoutez cette ligne <strong>tout en haut</strong> de votre fichier CSS, enregistrez, puis rechargez la page&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">* { outline: 1px solid red; }</code></pre>
+    </div>
+
+    <p>
+      Si le fichier commence par des lignes
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">@import</code>, ajoutez-la
+      juste en dessous.
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>Aucun contour rouge&nbsp;?</strong> Le navigateur ne charge pas votre fichier. Allez à la
+        <a href="#not-loaded" class="text-blue text-underline">partie 1</a>.</li>
+      <li><strong>Des contours rouges partout&nbsp;?</strong> Le fichier est chargé, donc le problème vient de votre
+        règle. Allez à la <a href="#rule-ignored" class="text-blue text-underline">partie 2</a>.</li>
+    </ul>
+
+    <h2 id="not-loaded" class="exo mt-5" itemprop="subtitle">1. Le fichier CSS n'est pas chargé</h2>
+
+    <p>
+      Ouvrez les DevTools avec F12, allez dans l'onglet <strong>Réseau</strong>, cliquez sur <strong>CSS</strong> et
+      rechargez la page. Trouvez ensuite votre cas&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Ce que montrent les DevTools</th>
+            <th>Cause</th>
+            <th>Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Le fichier CSS n'est pas dans l'onglet Réseau</td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">rel="stylesheet"</code> est absent ou mal écrit</td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;link rel="stylesheet" href="/css/style.css"&gt;</code></td></tr>
+          <tr><td>Statut 404</td><td>Mauvais chemin ou mauvais nom de fichier</td><td>Ouvrez l'URL du fichier dans un nouvel onglet jusqu'à ce qu'elle marche</td></tr>
+          <tr><td>404 en ligne, mais pas sur votre ordinateur</td><td>Majuscules&nbsp;: <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Style.css</code> n'est pas <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">style.css</code> sur la plupart des serveurs</td><td>Mettez tous les noms en minuscules</td></tr>
+          <tr><td>404 sur GitHub Pages</td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">/css/style.css</code> oublie le nom de votre dépôt</td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">css/style.css</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">/mon-depot/css/style.css</code></td></tr>
+          <tr><td>Statut 200, mais le type est <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">html</code></td><td>Le serveur renvoie une page web à la place du fichier CSS</td><td>Corrigez le chemin&nbsp;: c'est une 404 cachée</td></tr>
+          <tr><td>Statut 200, avec l'ancien CSS</td><td>Cache du navigateur</td><td>Ctrl + Maj + R (Cmd + Maj + R sur Mac)</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Refused to apply</code> ou <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Content Security Policy</code> dans la console</td><td>Mauvais type de fichier, ou blocage par une règle de sécurité</td><td>Lisez le message&nbsp;: il cite le fichier ou la règle</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Pour vérifier tous vos fichiers d'un coup, collez ceci dans la console. Un fichier avec 0 règle (« 0 rules ») est
+      vide ou n'a pas été chargé&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">[...document.querySelectorAll('link[href*=".css"], style')].forEach((el) =&gt; {
+  const name = el.href || '&lt;style&gt; tag';
+
+  if (el.localName === 'link' &amp;&amp; el.rel !== 'stylesheet') {
+    console.log('Not a stylesheet, check rel:', name);
+    return;
+  }
+
+  try {
+    console.log(`${el.sheet?.cssRules.length ?? 0} rules:`, name);
+  } catch {
+    console.log('Loaded from another domain:', name);
+  }
+});</code></pre>
+    </div>
+
+    <p>
+      Une page qui fonctionne ressemble à ceci, avec le
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;link&gt;</code> dans
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;head&gt;</code>&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+    &lt;link rel="stylesheet" href="css/style.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bonjour&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <p>
+      Si seuls vos <strong>styles mobiles</strong> sont ignorés, vérifiez la ligne
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">viewport</code>. Sans elle,
+      les téléphones affichent la version ordinateur.
+    </p>
+
+    <h2 id="rule-ignored" class="exo mt-5" itemprop="subtitle">2. Le fichier est chargé, mais votre règle est ignorée</h2>
+
+    <p>
+      Faites un clic droit sur l'élément, choisissez <strong>Inspecter</strong>, et cherchez votre règle dans le panneau
+      <strong>Styles</strong>.
+    </p>
+
+    <h3 class="exo mt-4">Votre règle n'est pas dans la liste</h3>
+
+    <p>
+      Soit le sélecteur ne correspond pas à l'élément, soit une faute plus haut dans le fichier la casse.
+    </p>
+
+    <p>
+      Vérifiez d'abord le sélecteur. Un espace change tout&nbsp;:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">/* Un élément avec les deux classes : &lt;div class="card title"&gt; */
+.card.title { color: red; }
+
+/* Un .title à l'intérieur d'un .card */
+.card .title { color: red; }</code></pre>
+    </div>
+
+    <p>
+      Un élément ne peut avoir qu'un seul attribut
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">class</code>. Dans
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;div class="card"
+      class="title"&gt;</code>, le navigateur ignore le second. Écrivez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">class="card title"</code>.
+    </p>
+
+    <p>
+      Cherchez ensuite une faute <strong>juste au-dessus</strong> de la règle qui ne marche pas&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Erreur</th>
+            <th>Ce qui ne marche plus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Un <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">;</code> oublié</td><td>Cette ligne et la suivante</td></tr>
+          <tr><td>Un <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">}</code> oublié</td><td>Toutes les règles qui suivent, jusqu'à ce que les accolades s'équilibrent</td></tr>
+          <tr><td>Un <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">}</code> en trop</td><td>La règle suivante</td></tr>
+          <tr><td>Un commentaire <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">//</code></td><td>La ligne suivante, ou la règle suivante</td></tr>
+          <tr><td>Un <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">/&#42;</code> sans <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&#42;/</code></td><td>Le reste du fichier, ou jusqu'au prochain <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&#42;/</code></td></tr>
+          <tr><td>Une balise <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;style&gt;</code> dans le fichier <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">.css</code></td><td>La première règle</td></tr>
+          <tr><td>Un espace avant l'unité&nbsp;: <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">20 px</code></td><td>Cette ligne</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Les commentaires <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">//</code>
+      n'existent pas en CSS. Utilisez
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">/&#42; … &#42;/</code>.
+    </p>
+
+    <h3 class="exo mt-4">Votre règle est barrée</h3>
+
+    <p>
+      Une autre règle gagne. Le navigateur choisit dans cet ordre&nbsp;:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">!important</code></strong>
+        passe avant tout le reste.</li>
+      <li><strong>Les styles inline</strong>
+        (<code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">style="…"</code>) passent
+        avant votre fichier CSS.</li>
+      <li><strong>Le sélecteur le plus précis</strong> gagne&nbsp;: un
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">#id</code> bat n'importe
+        quel nombre de
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">.classes</code>, et une
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">.class</code> bat une balise
+        comme <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">h1</code>.</li>
+      <li><strong>La dernière règle</strong> du CSS gagne en cas d'égalité. L'ordre des classes dans votre HTML ne
+        change rien.</li>
+    </ul>
+
+    <p>
+      Rendez votre sélecteur un peu plus précis, par exemple
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">.card .title</code> au lieu de
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">.title</code>, avant de sortir
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">!important</code>.
+    </p>
+
+    <p>
+      <strong>Avec Tailwind CSS 4&nbsp;:</strong> ses classes sont dans un
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">@layer</code>, et tout CSS
+      écrit hors d'un layer passe avant. Un simple
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&#42; { margin: 0; }</code>
+      dans votre fichier annule toutes les classes de marge. Mettez-le dans
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">@layer base { … }</code>.
+    </p>
+
+    <h3 class="exo mt-4">Votre règle a une icône d'avertissement</h3>
+
+    <p>
+      Le navigateur ne comprend pas la propriété ou la valeur. Cherchez une faute de frappe, comme
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">colr: red</code> ou
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">20 px</code>.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">3. La règle s'applique, mais rien ne change</h2>
+
+    <p>
+      La propriété a besoin d'autre chose pour marcher. Chrome l'affiche souvent en gris, avec une icône d'information
+      qui explique pourquoi. Les cas les plus courants&nbsp;:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Propriété</th>
+            <th>Elle ne marche que si…</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">width</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">height</code></td><td>l'élément n'est pas inline (<code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;span&gt;</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">&lt;a&gt;</code>)</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">height: 100%</code></td><td>le parent a une hauteur</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">margin: 0 auto</code></td><td>l'élément a une largeur plus petite que son parent</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">top</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">left</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position</code> est définie</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">z-index</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position</code> est définie, ou le parent est un conteneur flex ou grid</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">background-image</code></td><td>l'élément a une hauteur</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position: sticky</code></td><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">top</code> est défini, et <a href="/fr/blog/css/css-position-sticky-not-working/" class="text-blue text-underline">aucun parent n'a overflow: hidden</a></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position: fixed</code></td><td>aucun parent n'a de <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">overflow: hidden</code></td><td>le parent est positionné, pour les enfants en absolute</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code></td><td>le fond est semi-transparent</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</div>
