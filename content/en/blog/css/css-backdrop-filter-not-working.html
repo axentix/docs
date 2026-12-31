@@ -157,22 +157,14 @@ summary: "Why backdrop-filter: blur() does nothing: an opaque background, a pare
     </p>
 
     <div class="code-block">
-      <pre><code class="language-javascript">let el = $0.parentElement;
+      <pre><code class="language-javascript">const defaults = { opacity: '1', filter: 'none', backdropFilter: 'none', maskImage: 'none', clipPath: 'none', mixBlendMode: 'normal' };
 
-while (el &amp;&amp; el !== document.documentElement) {
-  const s = getComputedStyle(el);
-  const found = Object.entries({
-    opacity: s.opacity !== '1',
-    filter: s.filter !== 'none',
-    'backdrop-filter': (s.backdropFilter ?? 'none') !== 'none',
-    'mask-image': s.maskImage !== 'none',
-    'clip-path': s.clipPath !== 'none',
-    'mix-blend-mode': s.mixBlendMode !== 'normal',
-    'will-change': /opacity|filter|mask|clip-path/.test(s.willChange),
-  }).filter(([, isSet]) =&gt; isSet).map(([name]) =&gt; name);
+for (let el = $0.parentElement; el &amp;&amp; el !== document.documentElement; el = el.parentElement) {
+  const style = getComputedStyle(el);
+  const found = Object.keys(defaults).filter((name) =&gt; (style[name] ?? defaults[name]) !== defaults[name]);
 
+  if (/opacity|filter|mask|clip-path/.test(style.willChange)) found.push('willChange');
   if (found.length) console.log(found.join(', '), el);
-  el = el.parentElement;
 }</code></pre>
     </div>
 
