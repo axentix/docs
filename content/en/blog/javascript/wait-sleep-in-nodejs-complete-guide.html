@@ -1,18 +1,17 @@
 ---
-title: 'Wait & Sleep in NodeJS: Sleep for JavaScript in 4 Methods'
-description: "Learn how to implement wait and sleep functionality in NodeJS. Complete guide covering setTimeout,
-Promise-based sleep, sleep-promise package, and execSync with practical examples."
+title: "JavaScript Sleep: How to Wait in Node.js and the Browser"
+description: "Sleep in JavaScript with one line of code, in Node.js and in the browser. Then compare setTimeout, timers/promises, Atomics.wait and execSync."
 date: 2025-10-16
+lastmod: 2026-12-31
 author: "Axentix Team"
 image: "/img/blog/javascript/wait-sleep-in-nodejs-complete-guide/sleep-node-js.webp"
 categories: ["JavaScript"]
-summary: "Master NodeJS sleep and wait functionality with 4 different methods. From setTimeout to Promise-based
-solutions with practical examples and best practices."
+summary: "Sleep in JavaScript with one line of code, in Node.js and in the browser. Then compare setTimeout, timers/promises, Atomics.wait and execSync."
 ---
 
 <div class="col-md5">
   <h1 class="exo mt-5 mb-4" itemprop="title">
-    Wait & Sleep in NodeJS: Complete Guide with 4 Methods
+    JavaScript Sleep: How to Wait in Node.js and the Browser
   </h1>
 
   <div class="text-grey text-light-1">
@@ -34,31 +33,138 @@ solutions with practical examples and best practices."
   </div>
 
   <p class="mb-5 font-s3">
-    Master NodeJS sleep and wait functionality with 4 different methods. From setTimeout to Promise-based solutions with
-    practical examples and best practices.
+    JavaScript has no <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep()</code>
+    function, but one line does the job, in Node.js and in the browser. Copy it below, or compare the other methods.
   </p>
 
   <figure class="mt-5 d-flex fx-col fit-content mx-0">
     <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
-      title="Wait & Sleep in NodeJS: Complete Guide with 4 Methods"
+      title="JavaScript Sleep: How to Wait in Node.js and the Browser"
       src='{{< link url="img/blog/javascript/wait-sleep-in-nodejs-complete-guide/sleep-node-js.webp" >}}'
-      alt="Wait & Sleep in NodeJS: Complete Guide with 4 Methods" />
+      alt="JavaScript Sleep: How to Wait in Node.js and the Browser" />
 
-    <figcaption class="text-center text-grey mb-5 mt-2">Wait & Sleep in NodeJS: Complete Guide with 4 Methods
+    <figcaption class="text-center text-grey mb-5 mt-2">JavaScript Sleep: How to Wait in Node.js and the Browser
     </figcaption>
   </figure>
 
   <article class="lh-3 font-s2-5 mb-5">
     <p>
-      Unlike traditional programming languages, NodeJS doesn't have a built-in <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep()</code> function due to its
-      asynchronous nature. However, there are several effective ways to implement wait and sleep functionality in
-      NodeJS.
-      This guide explores 4 different methods to pause execution, from simple <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code> to modern
-      Promise-based solutions. Whether you need to implement rate limiting, simulate delays, or create time-based loops,
-      understanding these NodeJS sleep patterns will help you write more efficient and maintainable code.
+      To sleep for 1 second in JavaScript, use this line inside an
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">async</code> function or an ES
+      module:
     </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">await new Promise((resolve) =&gt; setTimeout(resolve, 1000));</code></pre>
+    </div>
+
+    <p>
+      It works in <strong>Node.js and in the browser</strong>. The time is in milliseconds:
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">1000</code> for 1 second,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">5000</code> for 5 seconds. If
+      you need it more than once, turn it into a function:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const sleep = (ms) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));
+
+async function demo() {
+  console.log('Start');
+  await sleep(5000); // Sleep for 5 seconds
+  console.log('5 seconds later');
+}
+
+demo();</code></pre>
+    </div>
+
+    <p>
+      Don't forget <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code>:
+      without it, the code continues right away.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Which Method Should You Use?</h2>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Browser</th>
+            <th>Node.js</th>
+            <th>Blocks the thread?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code> + <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout</code></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">timers/promises</code></td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep-promise</code> package</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code></td><td>Web Workers only</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync</code></td><td>No</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      In Node.js, the native <a href="#timers-promises" class="text-blue text-underline">timers/promises</a> gives you
+      the same result without writing the function yourself. The methods that block the thread are for scripts, not for
+      servers or web pages.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">JavaScript Sleep in the Browser</h2>
+
+    <p>
+      Use the <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep()</code>
+      function above. While it waits, the page stays responsive: the user can still scroll, click and type.
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const button = document.querySelector('#save');
+
+button.addEventListener('click', async () =&gt; {
+  button.textContent = 'Saved!';
+  await sleep(2000);
+  button.textContent = 'Save';
+});</code></pre>
+    </div>
+
+    <p>
+      Two things to know:
+    </p>
+
+    <ul class="lh-rem-4">
+      <li><strong>You can't block the page.</strong>
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code> throws
+        an error on the main thread and only works in a Web Worker. An empty
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">while</code> loop does block
+        the page, but it freezes everything, clicks included.</li>
+      <li><strong>Timers slow down in background tabs.</strong> When the tab is hidden, a sleep can last longer than
+        planned. For a countdown, compare dates instead of adding up the sleeps.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Sleep in a Loop</h2>
+
+    <p>
+      Use <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">for...of</code>.
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">forEach</code> does not wait
+      for <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code>, so all the
+      iterations start at once:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const items = ['a', 'b', 'c'];
+
+// Waits 1 second between each item
+for (const item of items) {
+  console.log(item);
+  await sleep(1000);
+}
+
+// Does NOT wait: logs the three items at once
+items.forEach(async (item) =&gt; {
+  await sleep(1000);
+  console.log(item);
+});</code></pre>
+    </div>
 
     <h2 class="exo mt-5" itemprop="subtitle">Why Do You Need Sleep in NodeJS?</h2>
 
@@ -155,7 +261,82 @@ async function retryWithSleep(operation, maxRetries = 3) {
 }</code></pre>
     </div>
 
-    <h2 class="exo mt-5" itemprop="subtitle">Method 3: Using sleep-promise Package</h2>
+    <h2 id="timers-promises" class="exo mt-5" itemprop="subtitle">Method 3: Using timers/promises (Native)</h2>
+
+    <p>
+      Since version 15, Node.js has its own promise-based
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout</code>. There is
+      nothing to write and nothing to install:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">import { setTimeout as sleep } from 'node:timers/promises';
+
+await sleep(2000); // Wait for 2 seconds</code></pre>
+    </div>
+
+    <p>
+      With CommonJS, the import becomes:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const { setTimeout: sleep } = require('node:timers/promises');</code></pre>
+    </div>
+
+    <p>
+      You can also cancel the sleep with an
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">AbortController</code>:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const controller = new AbortController();
+setTimeout(() =&gt; controller.abort(), 1000);
+
+try {
+  await sleep(10000, undefined, { signal: controller.signal });
+} catch (error) {
+  console.log(error.name); // AbortError, after 1 second
+}</code></pre>
+    </div>
+
+    <p>
+      <strong>Pros:</strong> Native, no dependency, can be cancelled
+    </p>
+
+    <p>
+      <strong>Cons:</strong> Node.js only, does not exist in the browser
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Method 4: Using Atomics.wait (Synchronous)</h2>
+
+    <p>
+      If you need a sleep that really stops the script, without
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">async</code> or
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code>, use
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code>:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+console.log('Start');
+sleepSync(2000); // Blocks for 2 seconds
+console.log('End');</code></pre>
+    </div>
+
+    <p>
+      <strong>Pros:</strong> Synchronous, works on every system, faster than starting a process with
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync</code>
+    </p>
+
+    <p>
+      <strong>Cons:</strong> Blocks everything else. Fine in a command-line script, never in a server: no request is
+      answered during the sleep.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">Method 5: Using sleep-promise Package</h2>
 
     <p>
       For those who prefer not to implement their own sleep function, the <code
@@ -179,7 +360,7 @@ demo();</code></pre>
     <p><strong>Pros:</strong> No need to implement your own function, well-tested</p>
     <p><strong>Cons:</strong> Adds external dependency</p>
 
-    <h2 class="exo mt-5" itemprop="subtitle">Method 4: Using execSync</h2>
+    <h2 class="exo mt-5" itemprop="subtitle">Method 6: Using execSync</h2>
 
     <p>
       You can use <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync()</code>
@@ -314,28 +495,20 @@ await showProgress('Processing data', 5000);</code></pre>
     <h2 class="exo mt-5" itemprop="subtitle">Conclusion</h2>
 
     <p>
-      Implementing wait and sleep functionality in NodeJS is essential for many applications. While NodeJS doesn't
-      provide a built-in sleep function, the Promise-based approach with <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code> is the most
-      recommended method for modern applications. It provides clean, readable code with async/await syntax while
-      maintaining NodeJS's non-blocking nature.
+      Sleeping in JavaScript takes one line:
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">await</code> a Promise
+      resolved by
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code>. It works
+      everywhere, in Node.js and in the browser, and it does not block the event loop.
     </p>
 
     <p>
-      For simple use cases, the basic <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">setTimeout()</code> approach
-      works well, while the <code
-        class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">sleep-promise</code> package
-      offers a convenient alternative for those who prefer external dependencies. Always avoid blocking methods like
-      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync()</code> in
-      production environments.
-    </p>
-
-    <p>
-      By following the methods and best practices outlined in this guide, you can implement reliable NodeJS sleep
-      functionality that enhances your application's performance and user experience. Whether you're building APIs,
-      CLI tools, or web applications, understanding these sleep patterns will help you create more robust and
-      maintainable NodeJS code.
+      In Node.js,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">timers/promises</code> does
+      the same thing natively, and it can be cancelled. Keep the blocking methods,
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">Atomics.wait</code> and
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">execSync()</code>, for
+      command-line scripts.
     </p>
   </article>
 </div>

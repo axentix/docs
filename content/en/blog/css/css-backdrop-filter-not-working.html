@@ -1,0 +1,228 @@
+---
+title: "CSS backdrop-filter Not Working? 4 Causes and Fixes"
+description: "backdrop-filter: blur() does nothing? The usual culprits are an opaque background, a parent with opacity or its own blur, Safari, or your CSS build."
+date: 2026-12-31
+author: "Axentix Team"
+image: "/img/blog/css/css-backdrop-filter-not-working/css-backdrop-filter-not-working.webp"
+categories: ["CSS"]
+summary: "Why backdrop-filter: blur() does nothing: an opaque background, a parent that isolates the element, Safari or your CSS build. Each cause tested, with its fix."
+---
+
+<div class="col-md5">
+  <h1 class="exo mt-5 mb-4" itemprop="title">
+    CSS backdrop-filter Not Working? 4 Causes and Fixes
+  </h1>
+
+  <div class="text-grey text-light-1">
+    <a href="/blog/css/">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="icon">
+        <path fill="currentColor"
+          d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z" />
+      </svg>
+      CSS
+    </a>
+
+    <time itemprop="datePublished" datetime="2026-12-31" class="ml-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" class="icon">
+        <path fill="currentColor"
+          d="M5.673 0a.7.7 0 0 1 .7.7v1.309h7.517v-1.3a.7.7 0 0 1 1.4 0v1.3H18a2 2 0 0 1 2 1.999v13.993A2 2 0 0 1 18 20H2a2 2 0 0 1-2-1.999V4.008a2 2 0 0 1 2-1.999h2.973V.699a.7.7 0 0 1 .7-.699M1.4 7.742v10.259a.6.6 0 0 0 .6.6h16a.6.6 0 0 0 .6-.6V7.756zm5.267 6.877v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zm-8.333-3.977v1.666H5v-1.666zm4.166 0v1.666H9.167v-1.666zm4.167 0v1.666h-1.667v-1.666zM4.973 3.408H2a.6.6 0 0 0-.6.6v2.335l17.2.014V4.008a.6.6 0 0 0-.6-.6h-2.71v.929a.7.7 0 0 1-1.4 0v-.929H6.373v.92a.7.7 0 0 1-1.4 0z" />
+      </svg>
+      31/12/2026
+    </time>
+  </div>
+
+  <p class="mb-5 font-s3">
+    No blur at all, or a dropdown that stays transparent inside a glass navbar? There are four causes, and each one has
+    a short fix.
+  </p>
+
+  <figure class="mt-5 d-flex fx-col fit-content mx-0">
+    <img class="responsive-media rounded-2 shadow-3 bd-grey bd-dark-4 bd-1 bd-solid w100" loading="lazy"
+      title="CSS backdrop-filter Not Working? 4 Causes and Fixes"
+      src='{{< link url="img/blog/css/css-backdrop-filter-not-working/css-backdrop-filter-not-working.webp" >}}'
+      alt="A dropdown inside a blurred navbar: without blur on the left, with blur on the right after moving the navbar blur to a pseudo-element" />
+
+    <figcaption class="text-center text-grey mb-5 mt-2">Same dropdown, same blur. On the left, the navbar has its own <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code>.</figcaption>
+  </figure>
+
+  <article class="lh-3 font-s2-5 mb-5">
+    <p>
+      This is the version that works. Compare it with yours first:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">.glass {
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}</code></pre>
+    </div>
+
+    <p>
+      If your code looks the same and nothing is blurred, go through these four causes in order.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">1. The Background Is Opaque</h2>
+
+    <p>
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> blurs
+      what is <strong>behind</strong> the element. With
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">background: white</code>, you
+      only see white. Use a semi-transparent color, such as
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">rgb(255 255 255 / 0.3)</code>.
+    </p>
+
+    <p>
+      Don't use <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity: 0.3</code>
+      for this. It fades the blur too, and the sharp page shows through.
+    </p>
+
+    <p>
+      Also check that there is something to blur: on a plain background, the result looks the same with or without the
+      filter.
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">2. A Parent Cuts the Element Off From the Page</h2>
+
+    <p>
+      This is the classic dropdown in a glass navbar. Some properties on a parent make the browser paint its content as
+      a separate group. The child then blurs what is inside that group, not the page behind it.
+    </p>
+
+    <p>
+      We put each property on a parent and measured the blur of the child in Chrome 159:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>On the parent</th>
+            <th>Blur of the child</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity</code> below 1, even <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">0.99</code></td><td><strong>Broken</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">filter</code>, even <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">blur(0)</code></td><td><strong>Broken</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code></td><td><strong>Broken</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">mask-image</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">clip-path</code></td><td><strong>Broken</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">mix-blend-mode</code></td><td><strong>Broken</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change: opacity</code></td><td><strong>Broken</strong></td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">transform</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">will-change: transform</code></td><td>Works</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">overflow: hidden</code> with <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">border-radius</code></td><td>Works</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">z-index</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">isolation: isolate</code>, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">contain: paint</code></td><td>Works</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <strong>The fix:</strong> move the parent's blur to a
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">::before</code>
+      pseudo-element. The dropdown is no longer inside a blurred element.
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-css">.navbar {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The blur moves from .navbar to this pseudo-element */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* The dropdown inside .navbar can now blur the page */
+.navbar .dropdown {
+  background: rgb(255 255 255 / 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}</code></pre>
+    </div>
+
+    <p>
+      For a parent that fades in with
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">opacity</code>, animate the
+      glass element itself instead of its parent.
+    </p>
+
+    <p>
+      To find the parent to blame, select your element in the DevTools Elements panel, then paste this in the Console:
+    </p>
+
+    <div class="code-block">
+      <pre><code class="language-javascript">const defaults = { opacity: '1', filter: 'none', backdropFilter: 'none', maskImage: 'none', clipPath: 'none', mixBlendMode: 'normal' };
+
+for (let el = $0.parentElement; el &amp;&amp; el !== document.documentElement; el = el.parentElement) {
+  const style = getComputedStyle(el);
+  const found = Object.keys(defaults).filter((name) =&gt; (style[name] ?? defaults[name]) !== defaults[name]);
+
+  if (/opacity|filter|mask|clip-path/.test(style.willChange)) found.push('willChange');
+  if (found.length) console.log(found.join(', '), el);
+}</code></pre>
+    </div>
+
+    <h2 class="exo mt-5" itemprop="subtitle">3. It Only Fails in Safari</h2>
+
+    <ul class="lh-rem-4">
+      <li><strong>Safari 17 and older</strong> need
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-backdrop-filter</code>.
+        The version without the prefix
+        <a href="https://webkit.org/blog/15443/news-from-wwdc24-webkit-in-safari-18-beta/#css" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">arrived
+        in Safari 18</a>.</li>
+      <li><strong>CSS variables</strong> can break it on macOS Sonoma:
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">blur(var(--blur))</code>
+        draws nothing in Safari 18.6, according to an
+        <a href="https://bugs.webkit.org/show_bug.cgi?id=297620" class="text-blue text-underline" rel="noopener noreferrer" target="_blank">open
+        WebKit bug</a>. Write the value directly:
+        <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">blur(12px)</code>.</li>
+    </ul>
+
+    <h2 class="exo mt-5" itemprop="subtitle">4. It Works Locally but Not in Production</h2>
+
+    <p>
+      Your build may delete one of the two lines. We ran Lightning CSS 1.33, the compiler behind Tailwind CSS 4, with
+      Chrome 111, Firefox 111 and Safari 16.4 as targets:
+    </p>
+
+    <div class="table-responsive mt-4 mb-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>You write</th>
+            <th>The build outputs</th>
+            <th>Blur in Chrome and Firefox</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> only</td><td>Both lines, prefix added</td><td>Yes</td></tr>
+          <tr><td><code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code> first, standard line last</td><td>Both lines</td><td>Yes</td></tr>
+          <tr><td>Standard line first, <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code> last</td><td>Only the <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code> line</td><td><strong>No</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Chrome and Firefox ignore the
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">-webkit-</code> line, so the
+      blur disappears. <strong>Always write the standard line last.</strong>
+    </p>
+
+    <h2 class="exo mt-5" itemprop="subtitle">One Side Effect to Know</h2>
+
+    <p>
+      An element with
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">backdrop-filter</code> also
+      traps its <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">position:
+      fixed</code> children: a full-screen menu inside a glass header stays stuck in the header. The
+      <code class="m-0 p-1 airforce dark-4 bd-airforce bd-dark-3 bd-1 bd-solid rounded-1">::before</code> fix above
+      solves this too.
+    </p>
+  </article>
+</div>
